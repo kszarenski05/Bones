@@ -1,0 +1,12 @@
+D:\Bones\core\bin\ExportRelease\net8.0\Bones.Core.deps.json
+D:\Bones\core\bin\ExportRelease\net8.0\Bones.Core.dll
+D:\Bones\core\bin\ExportRelease\net8.0\Bones.Core.pdb
+D:\Bones\core\obj\ExportRelease\net8.0\Bones.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\Bones\core\obj\ExportRelease\net8.0\Bones.Core.AssemblyInfoInputs.cache
+D:\Bones\core\obj\ExportRelease\net8.0\Bones.Core.AssemblyInfo.cs
+D:\Bones\core\obj\ExportRelease\net8.0\Bones.Core.csproj.CoreCompileInputs.cache
+D:\Bones\core\obj\ExportRelease\net8.0\Bones.Core.dll
+D:\Bones\core\obj\ExportRelease\net8.0\refint\Bones.Core.dll
+D:\Bones\core\obj\ExportRelease\net8.0\Bones.Core.pdb
+D:\Bones\core\obj\ExportRelease\net8.0\ref\Bones.Core.dll
+D:\Bones\core\obj\ExportRelease\net8.0\Bones.Core.csproj.Up2Date
