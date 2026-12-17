@@ -1,10 +1,7 @@
-===========================================================================
 BONES
-Learn the human skeleton from real 3D scans of real bone.
-===========================================================================
 
 Copyright (c) 2026 David Szarenski and Kaitlyn Szarenski
-Original authors:     David Szarenski, Kaitlyn Szarenski
+Original authors: David Szarenski, Kaitlyn Szarenski
 Contributing authors: see app/CONTRIBUTORS.txt
 
 Licence: CC BY-NC-SA 4.0, with the authors' notice in LICENSE.txt.
