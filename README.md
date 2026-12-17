@@ -33,7 +33,7 @@ surface scan, CT or micro-CT), each credited to its source, and with a
 generic model of every bone and tooth from BodyParts3D, a reference model
 made from one adult's MRI, so that every bone has a model to look at. The
 app always says which is which: a bone's real scans come first, and a
-generic model is always called generic, never a scan of real bone. The
+generic model is always called generic. The
 whole skeleton, used as a map to find any bone, comes from the same
 reference model and is labelled "a map, not bone".
 
