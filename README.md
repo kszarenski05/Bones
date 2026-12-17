@@ -12,7 +12,7 @@ CONTENTS
 
    1. What Bones is
    2. Licence: what you may and may not do
-   3. Using Bones (students and teachers)
+   3. Using Bones
    4. What you need to build it (all free)
    5. Getting the source and running it
    6. Running the tests
@@ -116,14 +116,15 @@ rights it gives end automatically for anyone who breaks its terms.
 
 
 ---------------------------------------------------------------------------
-3. USING BONES (STUDENTS AND TEACHERS)
+3. USING BONES
 ---------------------------------------------------------------------------
 
 Installing a build
-  1. Unzip the Windows build into a folder of your own.
-  2. Keep the "packs" folder beside Bones.exe: it holds the bone list and
+  1. 
+  2. Unzip the Windows build into a folder of your own.
+  3. Keep the "packs" folder beside Bones.exe: it holds the bone list and
      the scans.
-  3. Run Bones.exe. There is nothing to install and nothing is sent over the
+  4. Run Bones.exe. There is nothing to install and nothing is sent over the
      internet, except when you import a scan from a web page yourself.
 
 Getting about
