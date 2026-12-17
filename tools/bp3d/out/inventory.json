@@ -1,0 +1,8045 @@
+{
+ "source": "BodyParts3D 4.0 (Database Center for Life Science), IS-A set isa_BP3D_4.0_obj_99.zip; CC BY 4.0",
+ "units": "mm, Z up (the source's own)",
+ "counts": {
+  "present": 225,
+  "missing": 10,
+  "duplicate": 1,
+  "inside-another": 1,
+  "several": 1
+ },
+ "bones": [
+  {
+   "id": "frontal",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Frontal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3200.obj",
+     "fma": "FMA52734",
+     "name": "Frontal bone",
+     "boundsMm": [
+      [
+       -63.3025,
+       -177.385,
+       1520.89
+      ],
+      [
+       61.9921,
+       -106.639,
+       1629.9399
+      ]
+     ],
+     "volumeCm3": 95.5732,
+     "sizeMm": [
+      125.3,
+      70.7,
+      109.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "occipital",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Occipital bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3309.obj",
+     "fma": "FMA52735",
+     "name": "Occipital bone",
+     "boundsMm": [
+      [
+       -61.9612,
+       -100.959,
+       1477.77
+      ],
+      [
+       60.7053,
+       18.001,
+       1584.51
+      ]
+     ],
+     "volumeCm3": 84.8706,
+     "sizeMm": [
+      122.7,
+      119.0,
+      106.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sphenoid",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Sphenoid bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3394.obj",
+     "fma": "FMA52736",
+     "name": "Sphenoid bone",
+     "boundsMm": [
+      [
+       -56.3198,
+       -145.019,
+       1478.91
+      ],
+      [
+       55.0329,
+       -90.4127,
+       1548.46
+      ]
+     ],
+     "volumeCm3": 47.2253,
+     "sizeMm": [
+      111.4,
+      54.6,
+      69.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ethmoid",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Ethmoid"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3199.obj",
+     "fma": "FMA52740",
+     "name": "Ethmoid",
+     "boundsMm": [
+      [
+       -21.5099,
+       -167.2,
+       1497.28
+      ],
+      [
+       20.2014,
+       -119.816,
+       1532.34
+      ]
+     ],
+     "volumeCm3": 16.4796,
+     "sizeMm": [
+      41.7,
+      47.4,
+      35.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "parietal_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left parietal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3274.obj",
+     "fma": "FMA52789",
+     "name": "Left parietal bone",
+     "boundsMm": [
+      [
+       -7.8677,
+       -131.686,
+       1517.8001
+      ],
+      [
+       74.8565,
+       14.9522,
+       1636.27
+      ]
+     ],
+     "volumeCm3": 79.438,
+     "sizeMm": [
+      82.7,
+      146.6,
+      118.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "parietal_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right parietal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3380.obj",
+     "fma": "FMA52788",
+     "name": "Right parietal bone",
+     "boundsMm": [
+      [
+       -76.1885,
+       -127.886,
+       1517.88
+      ],
+      [
+       5.0024,
+       14.8314,
+       1636.27
+      ]
+     ],
+     "volumeCm3": 77.9083,
+     "sizeMm": [
+      81.2,
+      142.7,
+      118.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "temporal_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left temporal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3281.obj",
+     "fma": "FMA52739",
+     "name": "Left temporal bone",
+     "boundsMm": [
+      [
+       11.6242,
+       -133.567,
+       1475.48
+      ],
+      [
+       72.5853,
+       -35.0704,
+       1551.46
+      ]
+     ],
+     "volumeCm3": 36.8576,
+     "sizeMm": [
+      61.0,
+      98.5,
+      76.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "temporal_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right temporal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3386.obj",
+     "fma": "FMA52738",
+     "name": "Right temporal bone",
+     "boundsMm": [
+      [
+       -73.9894,
+       -133.736,
+       1475.57
+      ],
+      [
+       -12.6951,
+       -35.0126,
+       1551.53
+      ]
+     ],
+     "volumeCm3": 37.2599,
+     "sizeMm": [
+      61.3,
+      98.7,
+      76.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mandible",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Mandible"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3289.obj",
+     "fma": "FMA52748",
+     "name": "Mandible",
+     "boundsMm": [
+      [
+       -53.8459,
+       -173.832,
+       1421.63
+      ],
+      [
+       52.5541,
+       -89.8537,
+       1506.1
+      ]
+     ],
+     "volumeCm3": 52.4041,
+     "sizeMm": [
+      106.4,
+      84.0,
+      84.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vomer",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Vomer"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3395.obj",
+     "fma": "FMA9710",
+     "name": "Vomer",
+     "boundsMm": [
+      [
+       -6.1112,
+       -165.807,
+       1474.59
+      ],
+      [
+       4.811,
+       -110.747,
+       1518.11
+      ]
+     ],
+     "volumeCm3": 2.3542,
+     "sizeMm": [
+      10.9,
+      55.1,
+      43.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maxilla_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left maxilla"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3269.obj",
+     "fma": "FMA53650",
+     "name": "Left maxilla",
+     "boundsMm": [
+      [
+       -3.0679,
+       -182.88,
+       1463.99
+      ],
+      [
+       45.7952,
+       -126.814,
+       1533.29
+      ]
+     ],
+     "volumeCm3": 24.7645,
+     "sizeMm": [
+      48.9,
+      56.1,
+      69.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maxilla_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right maxilla"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3375.obj",
+     "fma": "FMA53649",
+     "name": "Right maxilla",
+     "boundsMm": [
+      [
+       -47.6107,
+       -184.029,
+       1463.99
+      ],
+      [
+       -0.251,
+       -129.374,
+       1533.35
+      ]
+     ],
+     "volumeCm3": 23.3476,
+     "sizeMm": [
+      47.4,
+      54.7,
+      69.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zygomatic_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left zygomatic bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3287.obj",
+     "fma": "FMA52893",
+     "name": "Left zygomatic bone",
+     "boundsMm": [
+      [
+       31.8933,
+       -161.432,
+       1480.62
+      ],
+      [
+       63.2444,
+       -121.743,
+       1536.74
+      ]
+     ],
+     "volumeCm3": 5.6695,
+     "sizeMm": [
+      31.4,
+      39.7,
+      56.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zygomatic_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right zygomatic bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3392.obj",
+     "fma": "FMA52892",
+     "name": "Right zygomatic bone",
+     "boundsMm": [
+      [
+       -64.5779,
+       -161.453,
+       1480.64
+      ],
+      [
+       -33.2346,
+       -121.774,
+       1536.64
+      ]
+     ],
+     "volumeCm3": 5.6386,
+     "sizeMm": [
+      31.3,
+      39.7,
+      56.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nasal_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left nasal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3272.obj",
+     "fma": "FMA53648",
+     "name": "Left nasal bone",
+     "boundsMm": [
+      [
+       -2.5224,
+       -189.467,
+       1501.85
+      ],
+      [
+       7.1999,
+       -169.29,
+       1533.49
+      ]
+     ],
+     "volumeCm3": 0.8439,
+     "sizeMm": [
+      9.7,
+      20.2,
+      31.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nasal_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right nasal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3378.obj",
+     "fma": "FMA53647",
+     "name": "Right nasal bone",
+     "boundsMm": [
+      [
+       -9.1487,
+       -190.833,
+       1501.17
+      ],
+      [
+       -0.7414,
+       -169.585,
+       1533.1899
+      ]
+     ],
+     "volumeCm3": 0.7378,
+     "sizeMm": [
+      8.4,
+      21.2,
+      32.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lacrimal_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left lacrimal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3265.obj",
+     "fma": "FMA53646",
+     "name": "Left lacrimal bone",
+     "boundsMm": [
+      [
+       7.3194,
+       -164.732,
+       1497.87
+      ],
+      [
+       17.9311,
+       -150.764,
+       1526.88
+      ]
+     ],
+     "volumeCm3": 1.0725,
+     "sizeMm": [
+      10.6,
+      14.0,
+      29.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lacrimal_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right lacrimal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3371.obj",
+     "fma": "FMA53645",
+     "name": "Right lacrimal bone",
+     "boundsMm": [
+      [
+       -18.0419,
+       -165.51,
+       1501.88
+      ],
+      [
+       -7.4865,
+       -150.947,
+       1527.35
+      ]
+     ],
+     "volumeCm3": 0.9579,
+     "sizeMm": [
+      10.6,
+      14.6,
+      25.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "palatine_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left palatine bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3273.obj",
+     "fma": "FMA53656",
+     "name": "Left palatine bone",
+     "boundsMm": [
+      [
+       -1.5432,
+       -149.962,
+       1470.16
+      ],
+      [
+       27.4584,
+       -103.322,
+       1513.4
+      ]
+     ],
+     "volumeCm3": 4.3295,
+     "sizeMm": [
+      29.0,
+      46.6,
+      43.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "palatine_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right palatine bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3379.obj",
+     "fma": "FMA53655",
+     "name": "Right palatine bone",
+     "boundsMm": [
+      [
+       -28.8104,
+       -149.907,
+       1470.45
+      ],
+      [
+       0.1472,
+       -103.313,
+       1513.34
+      ]
+     ],
+     "volumeCm3": 4.3522,
+     "sizeMm": [
+      29.0,
+      46.6,
+      42.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inferior_nasal_concha_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left inferior nasal concha"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3263.obj",
+     "fma": "FMA54738",
+     "name": "Left inferior nasal concha",
+     "boundsMm": [
+      [
+       4.5912,
+       -169.48,
+       1482.66
+      ],
+      [
+       15.9399,
+       -133.951,
+       1498.0501
+      ]
+     ],
+     "volumeCm3": 1.0023,
+     "sizeMm": [
+      11.3,
+      35.5,
+      15.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inferior_nasal_concha_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right inferior nasal concha"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3369.obj",
+     "fma": "FMA54737",
+     "name": "Right inferior nasal concha",
+     "boundsMm": [
+      [
+       -16.5321,
+       -166.327,
+       1478.52
+      ],
+      [
+       -6.6882,
+       -129.961,
+       1498.48
+      ]
+     ],
+     "volumeCm3": 0.8803,
+     "sizeMm": [
+      9.8,
+      36.4,
+      20.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "malleus_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left malleus"
+   ],
+   "status": "missing",
+   "meshes": []
+  },
+  {
+   "id": "malleus_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right malleus"
+   ],
+   "status": "missing",
+   "meshes": []
+  },
+  {
+   "id": "incus_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left incus"
+   ],
+   "status": "missing",
+   "meshes": []
+  },
+  {
+   "id": "incus_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right incus"
+   ],
+   "status": "missing",
+   "meshes": []
+  },
+  {
+   "id": "stapes_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left stapes"
+   ],
+   "status": "missing",
+   "meshes": []
+  },
+  {
+   "id": "stapes_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right stapes"
+   ],
+   "status": "missing",
+   "meshes": []
+  },
+  {
+   "id": "hyoid",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Hyoid bone"
+   ],
+   "status": "duplicate",
+   "note": "2 identical meshes (same bounds and volume): FJ2772.obj is used.",
+   "meshes": [
+    {
+     "file": "FJ2772.obj",
+     "fma": "FMA52749",
+     "name": "Hyoid bone",
+     "boundsMm": [
+      [
+       -19.5242,
+       -129.0,
+       1422.37
+      ],
+      [
+       18.2825,
+       -94.4187,
+       1440.86
+      ]
+     ],
+     "volumeCm3": 1.6538,
+     "sizeMm": [
+      37.8,
+      34.6,
+      18.5
+     ]
+    },
+    {
+     "file": "FJ3201.obj",
+     "fma": "FMA52749",
+     "name": "Hyoid bone",
+     "boundsMm": [
+      [
+       -19.5242,
+       -129.0,
+       1422.37
+      ],
+      [
+       18.2825,
+       -94.4187,
+       1440.86
+      ]
+     ],
+     "volumeCm3": 1.6538,
+     "sizeMm": [
+      37.8,
+      34.6,
+      18.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1_atlas",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Atlas"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3176.obj",
+     "fma": "FMA12519",
+     "name": "Atlas",
+     "boundsMm": [
+      [
+       -41.3646,
+       -87.6442,
+       1462.21
+      ],
+      [
+       40.2307,
+       -40.5958,
+       1481.4301
+      ]
+     ],
+     "volumeCm3": 9.8657,
+     "sizeMm": [
+      81.6,
+      47.0,
+      19.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2_axis",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Axis"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3177.obj",
+     "fma": "FMA12520",
+     "name": "Axis",
+     "boundsMm": [
+      [
+       -25.9616,
+       -86.5391,
+       1433.17
+      ],
+      [
+       24.5742,
+       -36.6709,
+       1478.35
+      ]
+     ],
+     "volumeCm3": 12.0906,
+     "sizeMm": [
+      50.5,
+      49.9,
+      45.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Third cervical vertebra"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3161.obj",
+     "fma": "FMA12521",
+     "name": "Third cervical vertebra",
+     "boundsMm": [
+      [
+       -29.8428,
+       -87.8132,
+       1417.0
+      ],
+      [
+       28.5393,
+       -38.1331,
+       1445.74
+      ]
+     ],
+     "volumeCm3": 9.121,
+     "sizeMm": [
+      58.4,
+      49.7,
+      28.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Fourth cervical vertebra"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3164.obj",
+     "fma": "FMA12522",
+     "name": "Fourth cervical vertebra",
+     "boundsMm": [
+      [
+       -27.7534,
+       -89.1081,
+       1404.6
+      ],
+      [
+       26.3775,
+       -40.6936,
+       1432.14
+      ]
+     ],
+     "volumeCm3": 8.5041,
+     "sizeMm": [
+      54.1,
+      48.4,
+      27.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Fifth cervical vertebra"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3167.obj",
+     "fma": "FMA12523",
+     "name": "Fifth cervical vertebra",
+     "boundsMm": [
+      [
+       -29.6978,
+       -90.7726,
+       1393.77
+      ],
+      [
+       28.3332,
+       -36.0825,
+       1417.99
+      ]
+     ],
+     "volumeCm3": 9.863,
+     "sizeMm": [
+      58.0,
+      54.7,
+      24.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Sixth cervical vertebra"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3170.obj",
+     "fma": "FMA12524",
+     "name": "Sixth cervical vertebra",
+     "boundsMm": [
+      [
+       -31.2652,
+       -91.671,
+       1381.59
+      ],
+      [
+       29.9477,
+       -29.1794,
+       1404.74
+      ]
+     ],
+     "volumeCm3": 10.0122,
+     "sizeMm": [
+      61.2,
+      62.5,
+      23.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Seventh cervical vertebra"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3172.obj",
+     "fma": "FMA12525",
+     "name": "Seventh cervical vertebra",
+     "boundsMm": [
+      [
+       -33.2293,
+       -90.0319,
+       1364.71
+      ],
+      [
+       31.9316,
+       -21.2664,
+       1391.84
+      ]
+     ],
+     "volumeCm3": 12.72,
+     "sizeMm": [
+      65.2,
+      68.8,
+      27.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t1",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "First thoracic vertebra"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3158.obj",
+     "fma": "FMA9165",
+     "name": "First thoracic vertebra",
+     "boundsMm": [
+      [
+       -37.383,
+       -86.8719,
+       1347.22
+      ],
+      [
+       35.9162,
+       -17.0867,
+       1376.9
+      ]
+     ],
+     "volumeCm3": 15.1069,
+     "sizeMm": [
+      73.3,
+      69.8,
+      29.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Second thoracic vertebra"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3160.obj",
+     "fma": "FMA9187",
+     "name": "Second thoracic vertebra",
+     "boundsMm": [
+      [
+       -35.9221,
+       -82.6758,
+       1326.59
+      ],
+      [
+       34.5784,
+       -12.1205,
+       1360.36
+      ]
+     ],
+     "volumeCm3": 17.5238,
+     "sizeMm": [
+      70.5,
+      70.6,
+      33.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Third thoracic vertebra"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3163.obj",
+     "fma": "FMA9209",
+     "name": "Third thoracic vertebra",
+     "boundsMm": [
+      [
+       -32.9661,
+       -76.7363,
+       1302.23
+      ],
+      [
+       31.8409,
+       -1.3601,
+       1341.85
+      ]
+     ],
+     "volumeCm3": 18.6273,
+     "sizeMm": [
+      64.8,
+      75.4,
+      39.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Fourth thoracic vertebra"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3166.obj",
+     "fma": "FMA9248",
+     "name": "Fourth thoracic vertebra",
+     "boundsMm": [
+      [
+       -35.4617,
+       -69.6049,
+       1277.74
+      ],
+      [
+       34.282,
+       -0.1979,
+       1321.41
+      ]
+     ],
+     "volumeCm3": 18.9942,
+     "sizeMm": [
+      69.7,
+      69.4,
+      43.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Fifth thoracic vertebra"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3169.obj",
+     "fma": "FMA9922",
+     "name": "Fifth thoracic vertebra",
+     "boundsMm": [
+      [
+       -36.1515,
+       -66.009,
+       1239.77
+      ],
+      [
+       34.8897,
+       0.0186,
+       1297.27
+      ]
+     ],
+     "volumeCm3": 21.3119,
+     "sizeMm": [
+      71.0,
+      66.0,
+      57.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Sixth thoracic vertebra"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3171.obj",
+     "fma": "FMA9945",
+     "name": "Sixth thoracic vertebra",
+     "boundsMm": [
+      [
+       -36.4227,
+       -65.2209,
+       1209.38
+      ],
+      [
+       35.0339,
+       -1.1924,
+       1269.08
+      ]
+     ],
+     "volumeCm3": 23.5493,
+     "sizeMm": [
+      71.5,
+      64.0,
+      59.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t7",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Seventh thoracic vertebra"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3173.obj",
+     "fma": "FMA9968",
+     "name": "Seventh thoracic vertebra",
+     "boundsMm": [
+      [
+       -37.2263,
+       -66.9792,
+       1179.3001
+      ],
+      [
+       36.3206,
+       -0.6715,
+       1241.8001
+      ]
+     ],
+     "volumeCm3": 27.7271,
+     "sizeMm": [
+      73.5,
+      66.3,
+      62.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t8",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Eighth thoracic vertebra"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3174.obj",
+     "fma": "FMA9991",
+     "name": "Eighth thoracic vertebra",
+     "boundsMm": [
+      [
+       -33.6594,
+       -72.0276,
+       1153.75
+      ],
+      [
+       32.1527,
+       -0.9318,
+       1213.0501
+      ]
+     ],
+     "volumeCm3": 27.7706,
+     "sizeMm": [
+      65.8,
+      71.1,
+      59.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t9",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Ninth thoracic vertebra"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3175.obj",
+     "fma": "FMA10014",
+     "name": "Ninth thoracic vertebra",
+     "boundsMm": [
+      [
+       -34.3948,
+       -77.6529,
+       1126.63
+      ],
+      [
+       32.998,
+       -6.1561,
+       1184.84
+      ]
+     ],
+     "volumeCm3": 31.9777,
+     "sizeMm": [
+      67.4,
+      71.5,
+      58.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Tenth thoracic vertebra"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3154.obj",
+     "fma": "FMA10037",
+     "name": "Tenth thoracic vertebra",
+     "boundsMm": [
+      [
+       -33.6568,
+       -84.0578,
+       1099.77
+      ],
+      [
+       32.2452,
+       -7.8225,
+       1157.13
+      ]
+     ],
+     "volumeCm3": 36.282,
+     "sizeMm": [
+      65.9,
+      76.2,
+      57.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Eleventh thoracic vertebra"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3155.obj",
+     "fma": "FMA10059",
+     "name": "Eleventh thoracic vertebra",
+     "boundsMm": [
+      [
+       -26.761,
+       -92.5324,
+       1075.72
+      ],
+      [
+       25.5593,
+       -13.0089,
+       1129.27
+      ]
+     ],
+     "volumeCm3": 37.4416,
+     "sizeMm": [
+      52.3,
+      79.5,
+      53.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Twelfth thoracic vertebra"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3156.obj",
+     "fma": "FMA10081",
+     "name": "Twelfth thoracic vertebra",
+     "boundsMm": [
+      [
+       -22.3864,
+       -101.385,
+       1049.96
+      ],
+      [
+       21.0548,
+       -22.5609,
+       1101.59
+      ]
+     ],
+     "volumeCm3": 38.4605,
+     "sizeMm": [
+      43.4,
+      78.8,
+      51.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l1",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "First lumbar vertebra"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3157.obj",
+     "fma": "FMA13072",
+     "name": "First lumbar vertebra",
+     "boundsMm": [
+      [
+       -35.7798,
+       -109.48,
+       1015.2
+      ],
+      [
+       34.4614,
+       -29.2224,
+       1071.98
+      ]
+     ],
+     "volumeCm3": 41.1582,
+     "sizeMm": [
+      70.2,
+      80.3,
+      56.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Second lumbar vertebra"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3159.obj",
+     "fma": "FMA13073",
+     "name": "Second lumbar vertebra",
+     "boundsMm": [
+      [
+       -40.3509,
+       -114.72,
+       992.316
+      ],
+      [
+       39.0608,
+       -34.3488,
+       1039.76
+      ]
+     ],
+     "volumeCm3": 43.4968,
+     "sizeMm": [
+      79.4,
+      80.4,
+      47.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Third lumbar vertebra"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3162.obj",
+     "fma": "FMA13074",
+     "name": "Third lumbar vertebra",
+     "boundsMm": [
+      [
+       -40.2029,
+       -115.353,
+       967.693
+      ],
+      [
+       38.841,
+       -29.514,
+       1009.73
+      ]
+     ],
+     "volumeCm3": 47.3069,
+     "sizeMm": [
+      79.0,
+      85.8,
+      42.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Fourth lumbar vertebra"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3165.obj",
+     "fma": "FMA13075",
+     "name": "Fourth lumbar vertebra",
+     "boundsMm": [
+      [
+       -42.7661,
+       -110.405,
+       938.664
+      ],
+      [
+       41.4154,
+       -26.1562,
+       983.402
+      ]
+     ],
+     "volumeCm3": 46.2789,
+     "sizeMm": [
+      84.2,
+      84.2,
+      44.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Fifth lumbar vertebra"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3168.obj",
+     "fma": "FMA13076",
+     "name": "Fifth lumbar vertebra",
+     "boundsMm": [
+      [
+       -51.0007,
+       -99.0765,
+       904.595
+      ],
+      [
+       49.5736,
+       -18.245,
+       954.833
+      ]
+     ],
+     "volumeCm3": 52.0194,
+     "sizeMm": [
+      100.6,
+      80.8,
+      50.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sacrum",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Sacrum"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3393.obj",
+     "fma": "FMA16202",
+     "name": "Sacrum",
+     "boundsMm": [
+      [
+       -59.5912,
+       -81.3964,
+       782.837
+      ],
+      [
+       58.2029,
+       7.2538,
+       927.2
+      ]
+     ],
+     "volumeCm3": 179.221,
+     "sizeMm": [
+      117.8,
+      88.7,
+      144.4
+     ]
+    }
+   ],
+   "fma": "FMA16202",
+   "cut": "cut.json",
+   "note": "The source's sacrum mesh carries the coccyx below the sacral apex; it is cut at the sacrococcygeal joint (cut.json) and the sacrum is the part above, capped.",
+   "landmarks": [
+    "sacrum.base",
+    "sacrum.promontory",
+    "sacrum.ala",
+    "sacrum.superior_articular_process",
+    "sacrum.lateral_part",
+    "sacrum.auricular_surface",
+    "sacrum.sacral_tuberosity",
+    "sacrum.pelvic_surface",
+    "sacrum.transverse_ridges",
+    "sacrum.intervertebral_foramina",
+    "sacrum.anterior_sacral_foramina",
+    "sacrum.dorsal_surface",
+    "sacrum.median_sacral_crest",
+    "sacrum.posterior_sacral_foramina",
+    "sacrum.intermediate_sacral_crest",
+    "sacrum.lateral_sacral_crest",
+    "sacrum.sacral_horn",
+    "sacrum.sacral_canal",
+    "sacrum.sacral_hiatus",
+    "sacrum.apex"
+   ]
+  },
+  {
+   "id": "coccyx",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Coccyx"
+   ],
+   "status": "inside-another",
+   "inside": "sacrum",
+   "note": "Cut from the source's sacrum mesh at the sacrococcygeal joint (cut.json), capped. Four segments can be made out (the number varies from three to five in people); the lowest two are small and hard to tell apart in this mesh.",
+   "meshes": [],
+   "fma": "FMA20229",
+   "cut": "cut.json",
+   "landmarks": [
+    "coccyx.base",
+    "coccyx.coccygeal_horn",
+    "coccyx.apex"
+   ]
+  },
+  {
+   "id": "sternum",
+   "kind": "bone",
+   "side": "midline",
+   "names": [
+    "Manubrium",
+    "Body of sternum",
+    "Xiphoid process"
+   ],
+   "status": "several",
+   "meshes": [
+    {
+     "file": "FJ3290.obj",
+     "fma": "FMA7486",
+     "name": "Manubrium",
+     "boundsMm": [
+      [
+       -27.4497,
+       -178.588,
+       1280.27
+      ],
+      [
+       27.4497,
+       -130.801,
+       1325.25
+      ]
+     ],
+     "volumeCm3": 35.9176,
+     "sizeMm": [
+      54.9,
+      47.8,
+      45.0
+     ]
+    },
+    {
+     "file": "FJ3178.obj",
+     "fma": "FMA7487",
+     "name": "Body of sternum",
+     "boundsMm": [
+      [
+       -23.6149,
+       -213.832,
+       1179.65
+      ],
+      [
+       23.9556,
+       -165.166,
+       1289.64
+      ]
+     ],
+     "volumeCm3": 56.3729,
+     "sizeMm": [
+      47.6,
+      48.7,
+      110.0
+     ]
+    },
+    {
+     "file": "FJ3153.obj",
+     "fma": "FMA7488",
+     "name": "Xiphoid process",
+     "boundsMm": [
+      [
+       -10.3378,
+       -213.353,
+       1164.02
+      ],
+      [
+       10.6039,
+       -198.509,
+       1184.5
+      ]
+     ],
+     "volumeCm3": 2.4336,
+     "sizeMm": [
+      20.9,
+      14.8,
+      20.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_1_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left first rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3228.obj",
+     "fma": "FMA7987",
+     "name": "Left first rib",
+     "boundsMm": [
+      [
+       13.8004,
+       -130.42,
+       1310.07
+      ],
+      [
+       68.4546,
+       -64.417,
+       1370.48
+      ]
+     ],
+     "volumeCm3": 6.0722,
+     "sizeMm": [
+      54.7,
+      66.0,
+      60.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_1_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right first rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3334.obj",
+     "fma": "FMA7857",
+     "name": "Right first rib",
+     "boundsMm": [
+      [
+       -69.7641,
+       -130.424,
+       1310.07
+      ],
+      [
+       -15.1109,
+       -64.4146,
+       1370.48
+      ]
+     ],
+     "volumeCm3": 6.081,
+     "sizeMm": [
+      54.7,
+      66.0,
+      60.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_2_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left second rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3229.obj",
+     "fma": "FMA8012",
+     "name": "Left second rib",
+     "boundsMm": [
+      [
+       14.7349,
+       -167.127,
+       1273.51
+      ],
+      [
+       95.661,
+       -50.6468,
+       1359.03
+      ]
+     ],
+     "volumeCm3": 14.2738,
+     "sizeMm": [
+      80.9,
+      116.5,
+      85.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_2_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right second rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3336.obj",
+     "fma": "FMA7882",
+     "name": "Right second rib",
+     "boundsMm": [
+      [
+       -96.9721,
+       -167.157,
+       1273.5501
+      ],
+      [
+       -16.0495,
+       -50.6529,
+       1359.03
+      ]
+     ],
+     "volumeCm3": 14.2837,
+     "sizeMm": [
+      80.9,
+      116.5,
+      85.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_3_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left third rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3230.obj",
+     "fma": "FMA8039",
+     "name": "Left third rib",
+     "boundsMm": [
+      [
+       12.7243,
+       -179.257,
+       1243.84
+      ],
+      [
+       107.633,
+       -36.8579,
+       1335.98
+      ]
+     ],
+     "volumeCm3": 17.9061,
+     "sizeMm": [
+      94.9,
+      142.4,
+      92.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_3_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right third rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3338.obj",
+     "fma": "FMA7909",
+     "name": "Right third rib",
+     "boundsMm": [
+      [
+       -108.947,
+       -179.268,
+       1243.82
+      ],
+      [
+       -14.024,
+       -36.829,
+       1335.97
+      ]
+     ],
+     "volumeCm3": 17.8959,
+     "sizeMm": [
+      94.9,
+      142.4,
+      92.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_4_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left fourth rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3231.obj",
+     "fma": "FMA8148",
+     "name": "Left fourth rib",
+     "boundsMm": [
+      [
+       12.9057,
+       -192.195,
+       1211.1
+      ],
+      [
+       116.281,
+       -23.1919,
+       1315.35
+      ]
+     ],
+     "volumeCm3": 24.8144,
+     "sizeMm": [
+      103.4,
+      169.0,
+      104.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_4_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right fourth rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3340.obj",
+     "fma": "FMA7957",
+     "name": "Right fourth rib",
+     "boundsMm": [
+      [
+       -117.593,
+       -192.192,
+       1211.1
+      ],
+      [
+       -15.0119,
+       -23.1945,
+       1315.35
+      ]
+     ],
+     "volumeCm3": 24.7752,
+     "sizeMm": [
+      102.6,
+      169.0,
+      104.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_5_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left fifth rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3232.obj",
+     "fma": "FMA8093",
+     "name": "Left fifth rib",
+     "boundsMm": [
+      [
+       14.0045,
+       -197.688,
+       1172.17
+      ],
+      [
+       125.768,
+       -12.7227,
+       1291.32
+      ]
+     ],
+     "volumeCm3": 29.952,
+     "sizeMm": [
+      111.8,
+      185.0,
+      119.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_5_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right fifth rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3342.obj",
+     "fma": "FMA8066",
+     "name": "Right fifth rib",
+     "boundsMm": [
+      [
+       -127.079,
+       -197.651,
+       1172.16
+      ],
+      [
+       -15.3142,
+       -12.7276,
+       1291.32
+      ]
+     ],
+     "volumeCm3": 29.9546,
+     "sizeMm": [
+      111.8,
+      184.9,
+      119.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_6_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left sixth rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3233.obj",
+     "fma": "FMA8202",
+     "name": "Left sixth rib",
+     "boundsMm": [
+      [
+       12.7754,
+       -193.495,
+       1137.9
+      ],
+      [
+       133.054,
+       -3.6444,
+       1266.83
+      ]
+     ],
+     "volumeCm3": 31.3154,
+     "sizeMm": [
+      120.3,
+      189.9,
+      128.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_6_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right sixth rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3344.obj",
+     "fma": "FMA8175",
+     "name": "Right sixth rib",
+     "boundsMm": [
+      [
+       -134.349,
+       -193.505,
+       1137.91
+      ],
+      [
+       -14.8373,
+       -3.6414,
+       1265.7
+      ]
+     ],
+     "volumeCm3": 31.2673,
+     "sizeMm": [
+      119.5,
+      189.9,
+      127.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_7_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left seventh rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3234.obj",
+     "fma": "FMA8256",
+     "name": "Left seventh rib",
+     "boundsMm": [
+      [
+       12.3825,
+       -180.208,
+       1105.1899
+      ],
+      [
+       135.778,
+       -4.4979,
+       1240.25
+      ]
+     ],
+     "volumeCm3": 31.8623,
+     "sizeMm": [
+      123.4,
+      175.7,
+      135.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_7_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right seventh rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3346.obj",
+     "fma": "FMA8229",
+     "name": "Right seventh rib",
+     "boundsMm": [
+      [
+       -137.085,
+       -180.203,
+       1105.1899
+      ],
+      [
+       -13.6897,
+       -4.4869,
+       1240.27
+      ]
+     ],
+     "volumeCm3": 31.8704,
+     "sizeMm": [
+      123.4,
+      175.7,
+      135.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_8_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left eighth rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3235.obj",
+     "fma": "FMA8310",
+     "name": "Left eighth rib",
+     "boundsMm": [
+      [
+       12.3704,
+       -162.675,
+       1074.65
+      ],
+      [
+       131.638,
+       -4.5696,
+       1211.32
+      ]
+     ],
+     "volumeCm3": 24.0261,
+     "sizeMm": [
+      119.3,
+      158.1,
+      136.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_8_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right eighth rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3347.obj",
+     "fma": "FMA8283",
+     "name": "Right eighth rib",
+     "boundsMm": [
+      [
+       -132.968,
+       -162.678,
+       1074.66
+      ],
+      [
+       -13.6765,
+       -4.5645,
+       1211.33
+      ]
+     ],
+     "volumeCm3": 24.0261,
+     "sizeMm": [
+      119.3,
+      158.1,
+      136.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_9_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left ninth rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3236.obj",
+     "fma": "FMA8391",
+     "name": "Left ninth rib",
+     "boundsMm": [
+      [
+       14.5582,
+       -135.602,
+       1050.09
+      ],
+      [
+       127.783,
+       -7.5277,
+       1185.36
+      ]
+     ],
+     "volumeCm3": 21.0065,
+     "sizeMm": [
+      113.2,
+      128.1,
+      135.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_9_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right ninth rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3348.obj",
+     "fma": "FMA8364",
+     "name": "Right ninth rib",
+     "boundsMm": [
+      [
+       -129.098,
+       -135.632,
+       1050.09
+      ],
+      [
+       -15.8646,
+       -7.5291,
+       1185.37
+      ]
+     ],
+     "volumeCm3": 21.0024,
+     "sizeMm": [
+      113.2,
+      128.1,
+      135.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_10_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left tenth rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3225.obj",
+     "fma": "FMA8472",
+     "name": "Left tenth rib",
+     "boundsMm": [
+      [
+       15.5623,
+       -117.715,
+       1022.96
+      ],
+      [
+       122.349,
+       -11.3545,
+       1158.99
+      ]
+     ],
+     "volumeCm3": 17.0286,
+     "sizeMm": [
+      106.8,
+      106.4,
+      136.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_10_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right tenth rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3330.obj",
+     "fma": "FMA8445",
+     "name": "Right tenth rib",
+     "boundsMm": [
+      [
+       -123.648,
+       -117.687,
+       1022.98
+      ],
+      [
+       -16.8729,
+       -11.3593,
+       1158.98
+      ]
+     ],
+     "volumeCm3": 17.0087,
+     "sizeMm": [
+      106.8,
+      106.3,
+      136.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_11_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left eleventh rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3226.obj",
+     "fma": "FMA8532",
+     "name": "Left eleventh rib",
+     "boundsMm": [
+      [
+       16.279,
+       -96.0117,
+       1008.06
+      ],
+      [
+       110.054,
+       -17.9614,
+       1121.74
+      ]
+     ],
+     "volumeCm3": 11.3067,
+     "sizeMm": [
+      93.8,
+      78.1,
+      113.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_11_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right eleventh rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3331.obj",
+     "fma": "FMA8531",
+     "name": "Right eleventh rib",
+     "boundsMm": [
+      [
+       -111.353,
+       -96.0183,
+       1008.08
+      ],
+      [
+       -17.5963,
+       -17.962,
+       1121.73
+      ]
+     ],
+     "volumeCm3": 11.2957,
+     "sizeMm": [
+      93.8,
+      78.1,
+      113.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_12_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left twelfth rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3227.obj",
+     "fma": "FMA8534",
+     "name": "Left twelfth rib",
+     "boundsMm": [
+      [
+       16.8903,
+       -66.0698,
+       1011.33
+      ],
+      [
+       85.2211,
+       -28.0149,
+       1089.16
+      ]
+     ],
+     "volumeCm3": 6.4031,
+     "sizeMm": [
+      68.3,
+      38.1,
+      77.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rib_12_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right twelfth rib"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3332.obj",
+     "fma": "FMA8533",
+     "name": "Right twelfth rib",
+     "boundsMm": [
+      [
+       -86.5332,
+       -66.0973,
+       1011.34
+      ],
+      [
+       -18.2125,
+       -27.9922,
+       1089.17
+      ]
+     ],
+     "volumeCm3": 6.4127,
+     "sizeMm": [
+      68.3,
+      38.1,
+      77.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clavicle_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left clavicle"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3237.obj",
+     "fma": "FMA13323",
+     "name": "Left clavicle",
+     "boundsMm": [
+      [
+       8.3787,
+       -147.078,
+       1308.53
+      ],
+      [
+       143.942,
+       -54.3875,
+       1355.1801
+      ]
+     ],
+     "volumeCm3": 26.8125,
+     "sizeMm": [
+      135.6,
+      92.7,
+      46.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clavicle_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right clavicle"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3362.obj",
+     "fma": "FMA13322",
+     "name": "Right clavicle",
+     "boundsMm": [
+      [
+       -145.277,
+       -146.948,
+       1308.62
+      ],
+      [
+       -9.6616,
+       -54.4125,
+       1355.4399
+      ]
+     ],
+     "volumeCm3": 26.8414,
+     "sizeMm": [
+      135.6,
+      92.5,
+      46.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scapula_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left scapula"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3279.obj",
+     "fma": "FMA13396",
+     "name": "Left scapula",
+     "boundsMm": [
+      [
+       57.0614,
+       -102.845,
+       1183.95
+      ],
+      [
+       166.464,
+       5.0764,
+       1349.86
+      ]
+     ],
+     "volumeCm3": 73.1745,
+     "sizeMm": [
+      109.4,
+      107.9,
+      165.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scapula_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right scapula"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3384.obj",
+     "fma": "FMA13395",
+     "name": "Right scapula",
+     "boundsMm": [
+      [
+       -166.464,
+       -102.856,
+       1183.96
+      ],
+      [
+       -57.0538,
+       5.0828,
+       1349.86
+      ]
+     ],
+     "volumeCm3": 73.1196,
+     "sizeMm": [
+      109.4,
+      107.9,
+      165.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "humerus_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left humerus"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3262.obj",
+     "fma": "FMA23131",
+     "name": "Left humerus",
+     "boundsMm": [
+      [
+       140.073,
+       -100.229,
+       1029.21
+      ],
+      [
+       240.76,
+       -51.0559,
+       1336.52
+      ]
+     ],
+     "volumeCm3": 154.5014,
+     "sizeMm": [
+      100.7,
+      49.2,
+      307.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "humerus_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right humerus"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3368.obj",
+     "fma": "FMA23130",
+     "name": "Right humerus",
+     "boundsMm": [
+      [
+       -240.841,
+       -100.219,
+       1029.2
+      ],
+      [
+       -140.09,
+       -51.0391,
+       1336.54
+      ]
+     ],
+     "volumeCm3": 154.5462,
+     "sizeMm": [
+      100.8,
+      49.2,
+      307.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "radius_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left radius"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3277.obj",
+     "fma": "FMA23465",
+     "name": "Left radius",
+     "boundsMm": [
+      [
+       219.836,
+       -127.252,
+       806.163
+      ],
+      [
+       279.143,
+       -61.4693,
+       1035.01
+      ]
+     ],
+     "volumeCm3": 48.9702,
+     "sizeMm": [
+      59.3,
+      65.8,
+      228.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "radius_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right radius"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3349.obj",
+     "fma": "FMA23464",
+     "name": "Right radius",
+     "boundsMm": [
+      [
+       -279.535,
+       -126.908,
+       805.835
+      ],
+      [
+       -219.833,
+       -61.1026,
+       1035.0501
+      ]
+     ],
+     "volumeCm3": 39.0014,
+     "sizeMm": [
+      59.7,
+      65.8,
+      229.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ulna_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left ulna"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3286.obj",
+     "fma": "FMA23468",
+     "name": "Left ulna",
+     "boundsMm": [
+      [
+       196.892,
+       -123.279,
+       805.016
+      ],
+      [
+       247.12,
+       -44.5523,
+       1052.47
+      ]
+     ],
+     "volumeCm3": 44.2288,
+     "sizeMm": [
+      50.2,
+      78.7,
+      247.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ulna_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right ulna"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3391.obj",
+     "fma": "FMA23467",
+     "name": "Right ulna",
+     "boundsMm": [
+      [
+       -247.179,
+       -123.494,
+       805.173
+      ],
+      [
+       -196.881,
+       -44.7992,
+       1052.45
+      ]
+     ],
+     "volumeCm3": 36.6679,
+     "sizeMm": [
+      50.3,
+      78.7,
+      247.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scaphoid_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left scaphoid"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3278.obj",
+     "fma": "FMA24436",
+     "name": "Left scaphoid",
+     "boundsMm": [
+      [
+       249.452,
+       -126.444,
+       796.22
+      ],
+      [
+       272.977,
+       -111.527,
+       811.682
+      ]
+     ],
+     "volumeCm3": 1.5912,
+     "sizeMm": [
+      23.5,
+      14.9,
+      15.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scaphoid_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right scaphoid"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3383.obj",
+     "fma": "FMA24435",
+     "name": "Right scaphoid",
+     "boundsMm": [
+      [
+       -273.06,
+       -126.663,
+       796.354
+      ],
+      [
+       -249.332,
+       -111.574,
+       811.79
+      ]
+     ],
+     "volumeCm3": 1.5987,
+     "sizeMm": [
+      23.7,
+      15.1,
+      15.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lunate_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left lunate"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3268.obj",
+     "fma": "FMA24438",
+     "name": "Left lunate",
+     "boundsMm": [
+      [
+       236.339,
+       -127.131,
+       797.222
+      ],
+      [
+       252.883,
+       -110.628,
+       809.888
+      ]
+     ],
+     "volumeCm3": 1.2045,
+     "sizeMm": [
+      16.5,
+      16.5,
+      12.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lunate_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right lunate"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3374.obj",
+     "fma": "FMA24437",
+     "name": "Right lunate",
+     "boundsMm": [
+      [
+       -252.724,
+       -126.924,
+       797.461
+      ],
+      [
+       -236.202,
+       -110.635,
+       809.82
+      ]
+     ],
+     "volumeCm3": 1.1982,
+     "sizeMm": [
+      16.5,
+      16.3,
+      12.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "triquetrum_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left triquetral"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3285.obj",
+     "fma": "FMA24440",
+     "name": "Left triquetral",
+     "boundsMm": [
+      [
+       231.821,
+       -129.807,
+       788.949
+      ],
+      [
+       242.731,
+       -114.425,
+       802.52
+      ]
+     ],
+     "volumeCm3": 0.9936,
+     "sizeMm": [
+      10.9,
+      15.4,
+      13.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "triquetrum_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right triquetral"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3390.obj",
+     "fma": "FMA24439",
+     "name": "Right triquetral",
+     "boundsMm": [
+      [
+       -242.766,
+       -129.736,
+       788.769
+      ],
+      [
+       -232.157,
+       -114.631,
+       802.59
+      ]
+     ],
+     "volumeCm3": 0.9493,
+     "sizeMm": [
+      10.6,
+      15.1,
+      13.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pisiform_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left pisiform"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3276.obj",
+     "fma": "FMA24442",
+     "name": "Left pisiform",
+     "boundsMm": [
+      [
+       231.838,
+       -137.589,
+       789.725
+      ],
+      [
+       240.03,
+       -127.031,
+       801.277
+      ]
+     ],
+     "volumeCm3": 0.4425,
+     "sizeMm": [
+      8.2,
+      10.6,
+      11.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pisiform_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right pisiform"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3382.obj",
+     "fma": "FMA24441",
+     "name": "Right pisiform",
+     "boundsMm": [
+      [
+       -240.22,
+       -137.658,
+       789.675
+      ],
+      [
+       -231.956,
+       -127.249,
+       801.325
+      ]
+     ],
+     "volumeCm3": 0.4442,
+     "sizeMm": [
+      8.3,
+      10.4,
+      11.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trapezium_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left trapezium"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3283.obj",
+     "fma": "FMA24444",
+     "name": "Left trapezium",
+     "boundsMm": [
+      [
+       264.781,
+       -134.554,
+       785.747
+      ],
+      [
+       281.795,
+       -117.71,
+       805.793
+      ]
+     ],
+     "volumeCm3": 1.4884,
+     "sizeMm": [
+      17.0,
+      16.8,
+      20.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trapezium_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right trapezium"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3388.obj",
+     "fma": "FMA24443",
+     "name": "Right trapezium",
+     "boundsMm": [
+      [
+       -281.722,
+       -134.576,
+       785.805
+      ],
+      [
+       -264.938,
+       -117.73,
+       805.733
+      ]
+     ],
+     "volumeCm3": 1.509,
+     "sizeMm": [
+      16.8,
+      16.8,
+      19.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trapezoid_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left trapezoid"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3284.obj",
+     "fma": "FMA24445",
+     "name": "Left trapezoid",
+     "boundsMm": [
+      [
+       262.253,
+       -128.45,
+       782.722
+      ],
+      [
+       273.289,
+       -113.645,
+       795.27
+      ]
+     ],
+     "volumeCm3": 0.8086,
+     "sizeMm": [
+      11.0,
+      14.8,
+      12.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trapezoid_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right trapezoid"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3389.obj",
+     "fma": "FMA23725",
+     "name": "Right trapezoid",
+     "boundsMm": [
+      [
+       -273.261,
+       -128.388,
+       782.865
+      ],
+      [
+       -262.14,
+       -113.527,
+       795.311
+      ]
+     ],
+     "volumeCm3": 0.775,
+     "sizeMm": [
+      11.1,
+      14.9,
+      12.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "capitate_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left capitate"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3257.obj",
+     "fma": "FMA24447",
+     "name": "Left capitate",
+     "boundsMm": [
+      [
+       248.61,
+       -127.351,
+       782.164
+      ],
+      [
+       264.288,
+       -110.573,
+       804.588
+      ]
+     ],
+     "volumeCm3": 2.2593,
+     "sizeMm": [
+      15.7,
+      16.8,
+      22.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "capitate_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right capitate"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3361.obj",
+     "fma": "FMA24446",
+     "name": "Right capitate",
+     "boundsMm": [
+      [
+       -264.482,
+       -127.492,
+       782.191
+      ],
+      [
+       -248.401,
+       -110.534,
+       804.597
+      ]
+     ],
+     "volumeCm3": 2.3434,
+     "sizeMm": [
+      16.1,
+      17.0,
+      22.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hamate_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left hamate"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3261.obj",
+     "fma": "FMA24449",
+     "name": "Left hamate",
+     "boundsMm": [
+      [
+       236.597,
+       -133.982,
+       781.256
+      ],
+      [
+       251.57,
+       -111.322,
+       800.631
+      ]
+     ],
+     "volumeCm3": 1.7938,
+     "sizeMm": [
+      15.0,
+      22.7,
+      19.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hamate_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right hamate"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3367.obj",
+     "fma": "FMA24448",
+     "name": "Right hamate",
+     "boundsMm": [
+      [
+       -251.928,
+       -133.931,
+       781.293
+      ],
+      [
+       -236.6,
+       -111.406,
+       800.653
+      ]
+     ],
+     "volumeCm3": 1.8529,
+     "sizeMm": [
+      15.3,
+      22.5,
+      19.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metacarpal_1_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left first metacarpal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3240.obj",
+     "fma": "FMA24465",
+     "name": "Left first metacarpal bone",
+     "boundsMm": [
+      [
+       272.353,
+       -153.782,
+       760.295
+      ],
+      [
+       309.625,
+       -123.406,
+       797.407
+      ]
+     ],
+     "volumeCm3": 4.1856,
+     "sizeMm": [
+      37.3,
+      30.4,
+      37.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metacarpal_1_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right first metacarpal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3350.obj",
+     "fma": "FMA24464",
+     "name": "Right first metacarpal bone",
+     "boundsMm": [
+      [
+       -309.577,
+       -153.861,
+       760.281
+      ],
+      [
+       -272.236,
+       -123.627,
+       797.238
+      ]
+     ],
+     "volumeCm3": 4.094,
+     "sizeMm": [
+      37.3,
+      30.2,
+      37.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metacarpal_2_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left second metacarpal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3243.obj",
+     "fma": "FMA24467",
+     "name": "Left second metacarpal bone",
+     "boundsMm": [
+      [
+       261.841,
+       -142.433,
+       719.042
+      ],
+      [
+       292.613,
+       -117.117,
+       786.869
+      ]
+     ],
+     "volumeCm3": 5.7699,
+     "sizeMm": [
+      30.8,
+      25.3,
+      67.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metacarpal_2_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right second metacarpal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3352.obj",
+     "fma": "FMA24466",
+     "name": "Right second metacarpal bone",
+     "boundsMm": [
+      [
+       -292.687,
+       -142.787,
+       718.871
+      ],
+      [
+       -261.82,
+       -117.057,
+       786.869
+      ]
+     ],
+     "volumeCm3": 5.8365,
+     "sizeMm": [
+      30.9,
+      25.7,
+      68.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metacarpal_3_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left third metacarpal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3246.obj",
+     "fma": "FMA24469",
+     "name": "Left third metacarpal bone",
+     "boundsMm": [
+      [
+       252.36,
+       -142.813,
+       720.649
+      ],
+      [
+       272.252,
+       -112.41,
+       785.025
+      ]
+     ],
+     "volumeCm3": 5.5513,
+     "sizeMm": [
+      19.9,
+      30.4,
+      64.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metacarpal_3_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right third metacarpal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3354.obj",
+     "fma": "FMA24468",
+     "name": "Right third metacarpal bone",
+     "boundsMm": [
+      [
+       -272.346,
+       -142.733,
+       720.84
+      ],
+      [
+       -252.486,
+       -112.326,
+       785.262
+      ]
+     ],
+     "volumeCm3": 5.5153,
+     "sizeMm": [
+      19.9,
+      30.4,
+      64.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metacarpal_4_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left fourth metacarpal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3249.obj",
+     "fma": "FMA24471",
+     "name": "Left fourth metacarpal bone",
+     "boundsMm": [
+      [
+       241.356,
+       -141.911,
+       725.253
+      ],
+      [
+       253.774,
+       -115.898,
+       785.218
+      ]
+     ],
+     "volumeCm3": 3.6096,
+     "sizeMm": [
+      12.4,
+      26.0,
+      60.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metacarpal_4_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right fourth metacarpal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3356.obj",
+     "fma": "FMA24470",
+     "name": "Right fourth metacarpal bone",
+     "boundsMm": [
+      [
+       -253.741,
+       -141.971,
+       725.279
+      ],
+      [
+       -241.426,
+       -115.917,
+       785.158
+      ]
+     ],
+     "volumeCm3": 3.5854,
+     "sizeMm": [
+      12.3,
+      26.1,
+      59.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metacarpal_5_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left fifth metacarpal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3252.obj",
+     "fma": "FMA24473",
+     "name": "Left fifth metacarpal bone",
+     "boundsMm": [
+      [
+       225.27,
+       -144.42,
+       732.031
+      ],
+      [
+       245.394,
+       -120.224,
+       786.759
+      ]
+     ],
+     "volumeCm3": 3.3728,
+     "sizeMm": [
+      20.1,
+      24.2,
+      54.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metacarpal_5_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right fifth metacarpal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3358.obj",
+     "fma": "FMA24472",
+     "name": "Right fifth metacarpal bone",
+     "boundsMm": [
+      [
+       -245.314,
+       -144.52,
+       732.016
+      ],
+      [
+       -225.202,
+       -120.076,
+       786.919
+      ]
+     ],
+     "volumeCm3": 3.3275,
+     "sizeMm": [
+      20.1,
+      24.4,
+      54.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_proximal_phalanx_1_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Proximal phalanx of left thumb"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3318.obj",
+     "fma": "FMA65470",
+     "name": "Proximal phalanx of left thumb",
+     "boundsMm": [
+      [
+       298.694,
+       -164.753,
+       735.529
+      ],
+      [
+       318.619,
+       -142.629,
+       767.168
+      ]
+     ],
+     "volumeCm3": 1.7827,
+     "sizeMm": [
+      19.9,
+      22.1,
+      31.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_proximal_phalanx_1_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Proximal phalanx of right thumb"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3327.obj",
+     "fma": "FMA24450",
+     "name": "Proximal phalanx of right thumb",
+     "boundsMm": [
+      [
+       -318.809,
+       -164.883,
+       735.607
+      ],
+      [
+       -298.649,
+       -142.653,
+       767.198
+      ]
+     ],
+     "volumeCm3": 1.8086,
+     "sizeMm": [
+      20.2,
+      22.2,
+      31.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_proximal_phalanx_2_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Proximal phalanx of left index finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3313.obj",
+     "fma": "FMA71915",
+     "name": "Proximal phalanx of left index finger",
+     "boundsMm": [
+      [
+       280.814,
+       -157.057,
+       685.721
+      ],
+      [
+       302.81,
+       -134.089,
+       723.356
+      ]
+     ],
+     "volumeCm3": 2.0562,
+     "sizeMm": [
+      22.0,
+      23.0,
+      37.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_proximal_phalanx_2_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Proximal phalanx of right index finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3322.obj",
+     "fma": "FMA24451",
+     "name": "Proximal phalanx of right index finger",
+     "boundsMm": [
+      [
+       -302.765,
+       -156.758,
+       685.819
+      ],
+      [
+       -280.952,
+       -134.093,
+       723.197
+      ]
+     ],
+     "volumeCm3": 2.4438,
+     "sizeMm": [
+      21.8,
+      22.7,
+      37.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_proximal_phalanx_3_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Proximal phalanx of left middle finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3316.obj",
+     "fma": "FMA71908",
+     "name": "Proximal phalanx of left middle finger",
+     "boundsMm": [
+      [
+       259.201,
+       -164.096,
+       684.299
+      ],
+      [
+       277.38,
+       -135.192,
+       724.966
+      ]
+     ],
+     "volumeCm3": 3.062,
+     "sizeMm": [
+      18.2,
+      28.9,
+      40.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_proximal_phalanx_3_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Proximal phalanx of right middle finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3325.obj",
+     "fma": "FMA24452",
+     "name": "Proximal phalanx of right middle finger",
+     "boundsMm": [
+      [
+       -277.414,
+       -164.201,
+       684.281
+      ],
+      [
+       -259.208,
+       -135.112,
+       724.861
+      ]
+     ],
+     "volumeCm3": 3.0584,
+     "sizeMm": [
+      18.2,
+      29.1,
+      40.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_proximal_phalanx_4_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Proximal phalanx of left ring finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3317.obj",
+     "fma": "FMA71916",
+     "name": "Proximal phalanx of left ring finger",
+     "boundsMm": [
+      [
+       240.492,
+       -161.93,
+       690.052
+      ],
+      [
+       253.886,
+       -135.709,
+       728.958
+      ]
+     ],
+     "volumeCm3": 2.2852,
+     "sizeMm": [
+      13.4,
+      26.2,
+      38.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_proximal_phalanx_4_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Proximal phalanx of right ring finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3326.obj",
+     "fma": "FMA24453",
+     "name": "Proximal phalanx of right ring finger",
+     "boundsMm": [
+      [
+       -253.824,
+       -161.977,
+       689.968
+      ],
+      [
+       -240.591,
+       -135.658,
+       728.932
+      ]
+     ],
+     "volumeCm3": 2.2799,
+     "sizeMm": [
+      13.2,
+      26.3,
+      39.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_proximal_phalanx_5_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Proximal phalanx of left little finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3314.obj",
+     "fma": "FMA66791",
+     "name": "Proximal phalanx of left little finger",
+     "boundsMm": [
+      [
+       222.227,
+       -159.461,
+       703.385
+      ],
+      [
+       236.294,
+       -138.668,
+       735.79
+      ]
+     ],
+     "volumeCm3": 1.501,
+     "sizeMm": [
+      14.1,
+      20.8,
+      32.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_proximal_phalanx_5_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Proximal phalanx of right little finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3323.obj",
+     "fma": "FMA24454",
+     "name": "Proximal phalanx of right little finger",
+     "boundsMm": [
+      [
+       -236.329,
+       -159.523,
+       703.356
+      ],
+      [
+       -222.152,
+       -138.721,
+       735.956
+      ]
+     ],
+     "volumeCm3": 1.483,
+     "sizeMm": [
+      14.2,
+      20.8,
+      32.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_middle_phalanx_2_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Middle phalanx of left index finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3296.obj",
+     "fma": "FMA23938",
+     "name": "Middle phalanx of left index finger",
+     "boundsMm": [
+      [
+       294.389,
+       -172.057,
+       670.975
+      ],
+      [
+       309.001,
+       -151.256,
+       691.453
+      ]
+     ],
+     "volumeCm3": 0.8276,
+     "sizeMm": [
+      14.6,
+      20.8,
+      20.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_middle_phalanx_2_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Middle phalanx of right index finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3303.obj",
+     "fma": "FMA24455",
+     "name": "Middle phalanx of right index finger",
+     "boundsMm": [
+      [
+       -309.0,
+       -172.083,
+       671.006
+      ],
+      [
+       -294.4,
+       -151.309,
+       691.476
+      ]
+     ],
+     "volumeCm3": 0.8403,
+     "sizeMm": [
+      14.6,
+      20.8,
+      20.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_middle_phalanx_3_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Middle phalanx of left middle finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3299.obj",
+     "fma": "FMA23940",
+     "name": "Middle phalanx of left middle finger",
+     "boundsMm": [
+      [
+       266.517,
+       -180.876,
+       662.409
+      ],
+      [
+       280.205,
+       -157.858,
+       687.767
+      ]
+     ],
+     "volumeCm3": 1.1427,
+     "sizeMm": [
+      13.7,
+      23.0,
+      25.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_middle_phalanx_3_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Middle phalanx of right middle finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3306.obj",
+     "fma": "FMA24456",
+     "name": "Middle phalanx of right middle finger",
+     "boundsMm": [
+      [
+       -280.202,
+       -180.934,
+       662.457
+      ],
+      [
+       -266.588,
+       -157.799,
+       687.807
+      ]
+     ],
+     "volumeCm3": 1.17,
+     "sizeMm": [
+      13.6,
+      23.1,
+      25.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_middle_phalanx_4_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Middle phalanx of left ring finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3291.obj",
+     "fma": "FMA23942",
+     "name": "Middle phalanx of left ring finger",
+     "boundsMm": [
+      [
+       242.782,
+       -180.547,
+       669.821
+      ],
+      [
+       254.532,
+       -156.794,
+       693.684
+      ]
+     ],
+     "volumeCm3": 0.998,
+     "sizeMm": [
+      11.8,
+      23.8,
+      23.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_middle_phalanx_4_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Middle phalanx of right ring finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3292.obj",
+     "fma": "FMA24457",
+     "name": "Middle phalanx of right ring finger",
+     "boundsMm": [
+      [
+       -254.293,
+       -180.567,
+       669.704
+      ],
+      [
+       -242.763,
+       -156.536,
+       693.604
+      ]
+     ],
+     "volumeCm3": 0.965,
+     "sizeMm": [
+      11.5,
+      24.0,
+      23.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_middle_phalanx_5_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Middle phalanx of left little finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3297.obj",
+     "fma": "FMA23944",
+     "name": "Middle phalanx of left little finger",
+     "boundsMm": [
+      [
+       218.921,
+       -171.479,
+       687.466
+      ],
+      [
+       230.299,
+       -154.912,
+       707.061
+      ]
+     ],
+     "volumeCm3": 0.5497,
+     "sizeMm": [
+      11.4,
+      16.6,
+      19.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_middle_phalanx_5_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Middle phalanx of right little finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3304.obj",
+     "fma": "FMA24458",
+     "name": "Middle phalanx of right little finger",
+     "boundsMm": [
+      [
+       -230.545,
+       -171.439,
+       687.57
+      ],
+      [
+       -218.935,
+       -154.823,
+       707.155
+      ]
+     ],
+     "volumeCm3": 0.5985,
+     "sizeMm": [
+      11.6,
+      16.6,
+      19.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_distal_phalanx_1_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Distal phalanx of left thumb"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3188.obj",
+     "fma": "FMA23951",
+     "name": "Distal phalanx of left thumb",
+     "boundsMm": [
+      [
+       310.838,
+       -173.273,
+       719.243
+      ],
+      [
+       323.935,
+       -157.241,
+       742.231
+      ]
+     ],
+     "volumeCm3": 0.7178,
+     "sizeMm": [
+      13.1,
+      16.0,
+      23.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_distal_phalanx_1_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Distal phalanx of right thumb"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3198.obj",
+     "fma": "FMA24459",
+     "name": "Distal phalanx of right thumb",
+     "boundsMm": [
+      [
+       -323.914,
+       -173.358,
+       719.139
+      ],
+      [
+       -310.263,
+       -157.135,
+       742.166
+      ]
+     ],
+     "volumeCm3": 0.7424,
+     "sizeMm": [
+      13.7,
+      16.2,
+      23.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_distal_phalanx_2_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Distal phalanx of left index finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3183.obj",
+     "fma": "FMA23953",
+     "name": "Distal phalanx of left index finger",
+     "boundsMm": [
+      [
+       301.261,
+       -186.711,
+       661.851
+      ],
+      [
+       311.254,
+       -169.614,
+       675.567
+      ]
+     ],
+     "volumeCm3": 0.3666,
+     "sizeMm": [
+      10.0,
+      17.1,
+      13.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_distal_phalanx_2_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Distal phalanx of right index finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3193.obj",
+     "fma": "FMA24460",
+     "name": "Distal phalanx of right index finger",
+     "boundsMm": [
+      [
+       -311.368,
+       -186.73,
+       661.846
+      ],
+      [
+       -301.425,
+       -169.647,
+       675.689
+      ]
+     ],
+     "volumeCm3": 0.3722,
+     "sizeMm": [
+      9.9,
+      17.1,
+      13.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_distal_phalanx_3_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Distal phalanx of left middle finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3186.obj",
+     "fma": "FMA23955",
+     "name": "Distal phalanx of left middle finger",
+     "boundsMm": [
+      [
+       271.361,
+       -195.089,
+       653.367
+      ],
+      [
+       280.854,
+       -178.084,
+       666.371
+      ]
+     ],
+     "volumeCm3": 0.3535,
+     "sizeMm": [
+      9.5,
+      17.0,
+      13.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_distal_phalanx_3_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Distal phalanx of right middle finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3196.obj",
+     "fma": "FMA24461",
+     "name": "Distal phalanx of right middle finger",
+     "boundsMm": [
+      [
+       -280.912,
+       -195.428,
+       653.067
+      ],
+      [
+       -271.365,
+       -178.205,
+       666.531
+      ]
+     ],
+     "volumeCm3": 0.2774,
+     "sizeMm": [
+      9.5,
+      17.2,
+      13.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_distal_phalanx_4_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Distal phalanx of left ring finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3187.obj",
+     "fma": "FMA23957",
+     "name": "Distal phalanx of left ring finger",
+     "boundsMm": [
+      [
+       245.3,
+       -194.36,
+       664.812
+      ],
+      [
+       253.646,
+       -178.756,
+       673.899
+      ]
+     ],
+     "volumeCm3": 0.2229,
+     "sizeMm": [
+      8.3,
+      15.6,
+      9.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_distal_phalanx_4_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Distal phalanx of right ring finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3197.obj",
+     "fma": "FMA24462",
+     "name": "Distal phalanx of right ring finger",
+     "boundsMm": [
+      [
+       -253.614,
+       -194.38,
+       664.869
+      ],
+      [
+       -245.281,
+       -178.717,
+       674.008
+      ]
+     ],
+     "volumeCm3": 0.2179,
+     "sizeMm": [
+      8.3,
+      15.7,
+      9.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_distal_phalanx_5_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Distal phalanx of left little finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3184.obj",
+     "fma": "FMA23959",
+     "name": "Distal phalanx of left little finger",
+     "boundsMm": [
+      [
+       218.894,
+       -182.284,
+       676.628
+      ],
+      [
+       227.155,
+       -168.42,
+       689.309
+      ]
+     ],
+     "volumeCm3": 0.2195,
+     "sizeMm": [
+      8.3,
+      13.9,
+      12.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand_distal_phalanx_5_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Distal phalanx of right little finger"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3194.obj",
+     "fma": "FMA24463",
+     "name": "Distal phalanx of right little finger",
+     "boundsMm": [
+      [
+       -227.203,
+       -181.873,
+       676.749
+      ],
+      [
+       -218.895,
+       -168.171,
+       689.277
+      ]
+     ],
+     "volumeCm3": 0.2148,
+     "sizeMm": [
+      8.3,
+      13.7,
+      12.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hip_bone_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left hip bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3288.obj",
+     "fma": "FMA16587",
+     "name": "Left hip bone",
+     "boundsMm": [
+      [
+       2.7503,
+       -139.095,
+       751.951
+      ],
+      [
+       144.754,
+       -1.3149,
+       958.09
+      ]
+     ],
+     "volumeCm3": 309.8803,
+     "sizeMm": [
+      142.0,
+      137.8,
+      206.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hip_bone_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right hip bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3152.obj",
+     "fma": "FMA16586",
+     "name": "Right hip bone",
+     "boundsMm": [
+      [
+       -144.872,
+       -139.019,
+       752.153
+      ],
+      [
+       -2.7903,
+       -1.1188,
+       957.869
+      ]
+     ],
+     "volumeCm3": 315.0245,
+     "sizeMm": [
+      142.1,
+      137.9,
+      205.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "femur_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left femur"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3259.obj",
+     "fma": "FMA24475",
+     "name": "Left femur",
+     "boundsMm": [
+      [
+       31.9662,
+       -112.276,
+       368.056
+      ],
+      [
+       150.237,
+       -49.4822,
+       834.239
+      ]
+     ],
+     "volumeCm3": 496.9339,
+     "sizeMm": [
+      118.3,
+      62.8,
+      466.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "femur_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right femur"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3365.obj",
+     "fma": "FMA24474",
+     "name": "Right femur",
+     "boundsMm": [
+      [
+       -150.134,
+       -112.192,
+       368.15
+      ],
+      [
+       -31.8943,
+       -49.5302,
+       834.252
+      ]
+     ],
+     "volumeCm3": 496.7512,
+     "sizeMm": [
+      118.2,
+      62.7,
+      466.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "patella_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left patella"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3275.obj",
+     "fma": "FMA24487",
+     "name": "Left patella",
+     "boundsMm": [
+      [
+       60.5925,
+       -122.751,
+       361.497
+      ],
+      [
+       102.224,
+       -100.901,
+       400.763
+      ]
+     ],
+     "volumeCm3": 11.2202,
+     "sizeMm": [
+      41.6,
+      21.9,
+      39.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "patella_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right patella"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3381.obj",
+     "fma": "FMA24486",
+     "name": "Right patella",
+     "boundsMm": [
+      [
+       -102.288,
+       -122.727,
+       361.486
+      ],
+      [
+       -60.6208,
+       -100.992,
+       400.796
+      ]
+     ],
+     "volumeCm3": 11.1653,
+     "sizeMm": [
+      41.7,
+      21.7,
+      39.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tibia_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left tibia"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3282.obj",
+     "fma": "FMA24478",
+     "name": "Left tibia",
+     "boundsMm": [
+      [
+       35.0342,
+       -114.515,
+       -6.0953
+      ],
+      [
+       109.455,
+       -51.9821,
+       373.862
+      ]
+     ],
+     "volumeCm3": 295.0452,
+     "sizeMm": [
+      74.4,
+      62.5,
+      380.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tibia_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right tibia"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3387.obj",
+     "fma": "FMA24477",
+     "name": "Right tibia",
+     "boundsMm": [
+      [
+       -109.353,
+       -114.835,
+       -6.0372
+      ],
+      [
+       -35.216,
+       -52.0729,
+       373.92
+      ]
+     ],
+     "volumeCm3": 296.3228,
+     "sizeMm": [
+      74.1,
+      62.8,
+      380.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fibula_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left fibula"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3260.obj",
+     "fma": "FMA24481",
+     "name": "Left fibula",
+     "boundsMm": [
+      [
+       84.529,
+       -78.119,
+       -25.1906
+      ],
+      [
+       120.108,
+       -48.534,
+       359.131
+      ]
+     ],
+     "volumeCm3": 54.9706,
+     "sizeMm": [
+      35.6,
+      29.6,
+      384.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fibula_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right fibula"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3366.obj",
+     "fma": "FMA24480",
+     "name": "Right fibula",
+     "boundsMm": [
+      [
+       -120.165,
+       -78.1688,
+       -25.2799
+      ],
+      [
+       -84.3445,
+       -48.4874,
+       359.15
+      ]
+     ],
+     "volumeCm3": 54.9221,
+     "sizeMm": [
+      35.8,
+      29.7,
+      384.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "talus_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left talus"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3280.obj",
+     "fma": "FMA24483",
+     "name": "Left talus",
+     "boundsMm": [
+      [
+       49.6354,
+       -105.677,
+       -31.3056
+      ],
+      [
+       90.1784,
+       -48.814,
+       3.0981
+      ]
+     ],
+     "volumeCm3": 29.1104,
+     "sizeMm": [
+      40.5,
+      56.9,
+      34.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "talus_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right talus"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3385.obj",
+     "fma": "FMA24482",
+     "name": "Right talus",
+     "boundsMm": [
+      [
+       -90.1136,
+       -105.569,
+       -31.1561
+      ],
+      [
+       -49.6273,
+       -48.754,
+       3.1109
+      ]
+     ],
+     "volumeCm3": 29.1489,
+     "sizeMm": [
+      40.5,
+      56.8,
+      34.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calcaneus_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left calcaneus"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3256.obj",
+     "fma": "FMA24498",
+     "name": "Left calcaneus",
+     "boundsMm": [
+      [
+       45.01,
+       -94.1418,
+       -68.4172
+      ],
+      [
+       100.768,
+       -24.2068,
+       -19.0712
+      ]
+     ],
+     "volumeCm3": 52.7819,
+     "sizeMm": [
+      55.8,
+      69.9,
+      49.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calcaneus_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right calcaneus"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3360.obj",
+     "fma": "FMA24497",
+     "name": "Right calcaneus",
+     "boundsMm": [
+      [
+       -100.781,
+       -94.1485,
+       -68.4907
+      ],
+      [
+       -44.8758,
+       -24.0051,
+       -19.1547
+      ]
+     ],
+     "volumeCm3": 52.7383,
+     "sizeMm": [
+      55.9,
+      70.1,
+      49.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "navicular_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Navicular bone of left foot"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3307.obj",
+     "fma": "FMA24501",
+     "name": "Navicular bone of left foot",
+     "boundsMm": [
+      [
+       57.9296,
+       -121.097,
+       -30.9742
+      ],
+      [
+       96.6438,
+       -94.276,
+       -6.2971
+      ]
+     ],
+     "volumeCm3": 7.4979,
+     "sizeMm": [
+      38.7,
+      26.8,
+      24.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "navicular_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Navicular bone of right foot"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3308.obj",
+     "fma": "FMA24500",
+     "name": "Navicular bone of right foot",
+     "boundsMm": [
+      [
+       -96.754,
+       -120.993,
+       -30.7763
+      ],
+      [
+       -58.1896,
+       -94.329,
+       -6.1558
+      ]
+     ],
+     "volumeCm3": 7.5013,
+     "sizeMm": [
+      38.6,
+      26.7,
+      24.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cuboid_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left cuboid bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3258.obj",
+     "fma": "FMA24529",
+     "name": "Left cuboid bone",
+     "boundsMm": [
+      [
+       81.965,
+       -116.685,
+       -51.5223
+      ],
+      [
+       115.134,
+       -83.163,
+       -21.853
+      ]
+     ],
+     "volumeCm3": 11.3921,
+     "sizeMm": [
+      33.2,
+      33.5,
+      29.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cuboid_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right cuboid bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3364.obj",
+     "fma": "FMA24528",
+     "name": "Right cuboid bone",
+     "boundsMm": [
+      [
+       -115.085,
+       -116.768,
+       -51.1216
+      ],
+      [
+       -82.3665,
+       -83.7327,
+       -22.0883
+      ]
+     ],
+     "volumeCm3": 11.5384,
+     "sizeMm": [
+      32.7,
+      33.0,
+      29.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "medial_cuneiform_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left medial cuneiform bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3271.obj",
+     "fma": "FMA24522",
+     "name": "Left medial cuneiform bone",
+     "boundsMm": [
+      [
+       66.0426,
+       -140.519,
+       -45.1444
+      ],
+      [
+       94.1094,
+       -112.061,
+       -14.1921
+      ]
+     ],
+     "volumeCm3": 7.9354,
+     "sizeMm": [
+      28.1,
+      28.5,
+      31.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "medial_cuneiform_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right medial cuneiform bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3377.obj",
+     "fma": "FMA24521",
+     "name": "Right medial cuneiform bone",
+     "boundsMm": [
+      [
+       -94.1276,
+       -140.507,
+       -45.2732
+      ],
+      [
+       -66.0044,
+       -111.982,
+       -14.2296
+      ]
+     ],
+     "volumeCm3": 7.9876,
+     "sizeMm": [
+      28.1,
+      28.5,
+      31.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "intermediate_cuneiform_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left intermediate cuneiform bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3264.obj",
+     "fma": "FMA24524",
+     "name": "Left intermediate cuneiform bone",
+     "boundsMm": [
+      [
+       82.0136,
+       -130.33,
+       -34.4288
+      ],
+      [
+       101.955,
+       -109.632,
+       -11.3104
+      ]
+     ],
+     "volumeCm3": 2.7401,
+     "sizeMm": [
+      19.9,
+      20.7,
+      23.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "intermediate_cuneiform_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right intermediate cuneiform bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3370.obj",
+     "fma": "FMA24523",
+     "name": "Right intermediate cuneiform bone",
+     "boundsMm": [
+      [
+       -102.007,
+       -130.534,
+       -34.4366
+      ],
+      [
+       -81.8595,
+       -109.585,
+       -11.3854
+      ]
+     ],
+     "volumeCm3": 2.7037,
+     "sizeMm": [
+      20.1,
+      20.9,
+      23.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lateral_cuneiform_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left lateral cuneiform bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3267.obj",
+     "fma": "FMA24526",
+     "name": "Left lateral cuneiform bone",
+     "boundsMm": [
+      [
+       87.226,
+       -125.146,
+       -40.6271
+      ],
+      [
+       112.885,
+       -100.898,
+       -14.8154
+      ]
+     ],
+     "volumeCm3": 4.4218,
+     "sizeMm": [
+      25.7,
+      24.2,
+      25.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lateral_cuneiform_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right lateral cuneiform bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3373.obj",
+     "fma": "FMA24525",
+     "name": "Right lateral cuneiform bone",
+     "boundsMm": [
+      [
+       -112.875,
+       -125.232,
+       -40.5644
+      ],
+      [
+       -87.1983,
+       -100.838,
+       -14.8562
+      ]
+     ],
+     "volumeCm3": 4.352,
+     "sizeMm": [
+      25.7,
+      24.4,
+      25.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metatarsal_1_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left first metatarsal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3241.obj",
+     "fma": "FMA24508",
+     "name": "Left first metatarsal bone",
+     "boundsMm": [
+      [
+       74.837,
+       -192.241,
+       -65.3757
+      ],
+      [
+       104.378,
+       -129.971,
+       -22.1406
+      ]
+     ],
+     "volumeCm3": 13.2781,
+     "sizeMm": [
+      29.5,
+      62.3,
+      43.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metatarsal_1_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right first metatarsal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3351.obj",
+     "fma": "FMA24507",
+     "name": "Right first metatarsal bone",
+     "boundsMm": [
+      [
+       -104.365,
+       -192.182,
+       -65.3292
+      ],
+      [
+       -74.8137,
+       -129.944,
+       -22.1202
+      ]
+     ],
+     "volumeCm3": 13.3024,
+     "sizeMm": [
+      29.6,
+      62.2,
+      43.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metatarsal_2_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left second metatarsal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3244.obj",
+     "fma": "FMA24510",
+     "name": "Left second metatarsal bone",
+     "boundsMm": [
+      [
+       90.5894,
+       -187.371,
+       -66.1637
+      ],
+      [
+       121.348,
+       -122.489,
+       -18.3069
+      ]
+     ],
+     "volumeCm3": 5.4398,
+     "sizeMm": [
+      30.8,
+      64.9,
+      47.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metatarsal_2_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right second metatarsal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3353.obj",
+     "fma": "FMA24509",
+     "name": "Right second metatarsal bone",
+     "boundsMm": [
+      [
+       -121.273,
+       -187.406,
+       -66.3178
+      ],
+      [
+       -90.6566,
+       -122.448,
+       -18.3247
+      ]
+     ],
+     "volumeCm3": 5.4782,
+     "sizeMm": [
+      30.6,
+      65.0,
+      48.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metatarsal_3_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left third metatarsal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3247.obj",
+     "fma": "FMA24512",
+     "name": "Left third metatarsal bone",
+     "boundsMm": [
+      [
+       98.3199,
+       -180.795,
+       -66.5048
+      ],
+      [
+       133.61,
+       -118.141,
+       -23.6681
+      ]
+     ],
+     "volumeCm3": 5.4128,
+     "sizeMm": [
+      35.3,
+      62.7,
+      42.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metatarsal_3_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right third metatarsal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3355.obj",
+     "fma": "FMA24511",
+     "name": "Right third metatarsal bone",
+     "boundsMm": [
+      [
+       -133.596,
+       -180.857,
+       -66.3774
+      ],
+      [
+       -98.3222,
+       -118.361,
+       -23.6725
+      ]
+     ],
+     "volumeCm3": 5.425,
+     "sizeMm": [
+      35.3,
+      62.5,
+      42.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metatarsal_4_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left fourth metatarsal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3250.obj",
+     "fma": "FMA24514",
+     "name": "Left fourth metatarsal bone",
+     "boundsMm": [
+      [
+       101.773,
+       -169.425,
+       -67.3905
+      ],
+      [
+       142.638,
+       -106.966,
+       -32.0211
+      ]
+     ],
+     "volumeCm3": 5.2189,
+     "sizeMm": [
+      40.9,
+      62.5,
+      35.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metatarsal_4_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right fourth metatarsal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3357.obj",
+     "fma": "FMA24513",
+     "name": "Right fourth metatarsal bone",
+     "boundsMm": [
+      [
+       -142.67,
+       -169.684,
+       -67.3439
+      ],
+      [
+       -101.867,
+       -106.976,
+       -31.9585
+      ]
+     ],
+     "volumeCm3": 5.2985,
+     "sizeMm": [
+      40.8,
+      62.7,
+      35.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metatarsal_5_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Left fifth metatarsal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3253.obj",
+     "fma": "FMA24516",
+     "name": "Left fifth metatarsal bone",
+     "boundsMm": [
+      [
+       106.437,
+       -155.086,
+       -69.814
+      ],
+      [
+       152.375,
+       -89.2924,
+       -39.7727
+      ]
+     ],
+     "volumeCm3": 7.5702,
+     "sizeMm": [
+      45.9,
+      65.8,
+      30.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metatarsal_5_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Right fifth metatarsal bone"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3359.obj",
+     "fma": "FMA24515",
+     "name": "Right fifth metatarsal bone",
+     "boundsMm": [
+      [
+       -152.331,
+       -155.078,
+       -69.8196
+      ],
+      [
+       -106.458,
+       -89.3821,
+       -39.8794
+      ]
+     ],
+     "volumeCm3": 7.5009,
+     "sizeMm": [
+      45.9,
+      65.7,
+      29.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_proximal_phalanx_1_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Proximal phalanx of left big toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3329.obj",
+     "fma": "FMA43254",
+     "name": "Proximal phalanx of left big toe",
+     "boundsMm": [
+      [
+       86.7033,
+       -219.271,
+       -68.4152
+      ],
+      [
+       117.082,
+       -186.036,
+       -51.5522
+      ]
+     ],
+     "volumeCm3": 4.1661,
+     "sizeMm": [
+      30.4,
+      33.2,
+      16.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_proximal_phalanx_1_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Proximal phalanx of right big toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3310.obj",
+     "fma": "FMA43253",
+     "name": "Proximal phalanx of right big toe",
+     "boundsMm": [
+      [
+       -117.196,
+       -219.289,
+       -68.6391
+      ],
+      [
+       -86.6596,
+       -186.07,
+       -51.4087
+      ]
+     ],
+     "volumeCm3": 4.2294,
+     "sizeMm": [
+      30.5,
+      33.2,
+      17.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_proximal_phalanx_2_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Proximal phalanx of left second toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3328.obj",
+     "fma": "FMA32635",
+     "name": "Proximal phalanx of left second toe",
+     "boundsMm": [
+      [
+       111.449,
+       -211.624,
+       -66.8401
+      ],
+      [
+       133.493,
+       -183.485,
+       -54.4701
+      ]
+     ],
+     "volumeCm3": 1.1962,
+     "sizeMm": [
+      22.0,
+      28.1,
+      12.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_proximal_phalanx_2_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Proximal phalanx of right second toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3319.obj",
+     "fma": "FMA32634",
+     "name": "Proximal phalanx of right second toe",
+     "boundsMm": [
+      [
+       -133.565,
+       -211.68,
+       -66.8736
+      ],
+      [
+       -111.346,
+       -183.555,
+       -54.5464
+      ]
+     ],
+     "volumeCm3": 1.1776,
+     "sizeMm": [
+      22.2,
+      28.1,
+      12.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_proximal_phalanx_3_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Proximal phalanx of left third toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3311.obj",
+     "fma": "FMA32637",
+     "name": "Proximal phalanx of left third toe",
+     "boundsMm": [
+      [
+       125.132,
+       -202.834,
+       -67.6983
+      ],
+      [
+       145.808,
+       -174.617,
+       -55.9134
+      ]
+     ],
+     "volumeCm3": 0.9924,
+     "sizeMm": [
+      20.7,
+      28.2,
+      11.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_proximal_phalanx_3_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Proximal phalanx of right third toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3320.obj",
+     "fma": "FMA32636",
+     "name": "Proximal phalanx of right third toe",
+     "boundsMm": [
+      [
+       -145.902,
+       -202.841,
+       -67.645
+      ],
+      [
+       -125.076,
+       -174.436,
+       -56.2044
+      ]
+     ],
+     "volumeCm3": 0.9944,
+     "sizeMm": [
+      20.8,
+      28.4,
+      11.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_proximal_phalanx_4_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Proximal phalanx of left fourth toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3312.obj",
+     "fma": "FMA32639",
+     "name": "Proximal phalanx of left fourth toe",
+     "boundsMm": [
+      [
+       134.309,
+       -188.425,
+       -69.7053
+      ],
+      [
+       155.9,
+       -164.428,
+       -56.5251
+      ]
+     ],
+     "volumeCm3": 0.867,
+     "sizeMm": [
+      21.6,
+      24.0,
+      13.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_proximal_phalanx_4_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Proximal phalanx of right fourth toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3321.obj",
+     "fma": "FMA32638",
+     "name": "Proximal phalanx of right fourth toe",
+     "boundsMm": [
+      [
+       -155.93,
+       -188.428,
+       -69.741
+      ],
+      [
+       -134.339,
+       -164.379,
+       -56.4986
+      ]
+     ],
+     "volumeCm3": 0.8941,
+     "sizeMm": [
+      21.6,
+      24.0,
+      13.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_proximal_phalanx_5_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Proximal phalanx of left little toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3315.obj",
+     "fma": "FMA32641",
+     "name": "Proximal phalanx of left little toe",
+     "boundsMm": [
+      [
+       142.938,
+       -174.019,
+       -69.8092
+      ],
+      [
+       164.79,
+       -148.775,
+       -59.9871
+      ]
+     ],
+     "volumeCm3": 0.9503,
+     "sizeMm": [
+      21.9,
+      25.2,
+      9.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_proximal_phalanx_5_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Proximal phalanx of right little toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3324.obj",
+     "fma": "FMA32640",
+     "name": "Proximal phalanx of right little toe",
+     "boundsMm": [
+      [
+       -164.837,
+       -174.084,
+       -69.8932
+      ],
+      [
+       -142.885,
+       -148.711,
+       -60.0473
+      ]
+     ],
+     "volumeCm3": 0.9899,
+     "sizeMm": [
+      22.0,
+      25.4,
+      9.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_middle_phalanx_2_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Middle phalanx of left second toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3293.obj",
+     "fma": "FMA32643",
+     "name": "Middle phalanx of left second toe",
+     "boundsMm": [
+      [
+       125.127,
+       -224.629,
+       -67.9536
+      ],
+      [
+       139.212,
+       -207.529,
+       -59.3413
+      ]
+     ],
+     "volumeCm3": 0.4583,
+     "sizeMm": [
+      14.1,
+      17.1,
+      8.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_middle_phalanx_2_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Middle phalanx of right second toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3300.obj",
+     "fma": "FMA32642",
+     "name": "Middle phalanx of right second toe",
+     "boundsMm": [
+      [
+       -139.355,
+       -224.688,
+       -68.0103
+      ],
+      [
+       -125.237,
+       -207.648,
+       -59.4039
+      ]
+     ],
+     "volumeCm3": 0.4742,
+     "sizeMm": [
+      14.1,
+      17.0,
+      8.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_middle_phalanx_3_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Middle phalanx of left third toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3294.obj",
+     "fma": "FMA32645",
+     "name": "Middle phalanx of left third toe",
+     "boundsMm": [
+      [
+       138.915,
+       -215.852,
+       -68.9836
+      ],
+      [
+       151.811,
+       -198.911,
+       -61.1089
+      ]
+     ],
+     "volumeCm3": 0.3964,
+     "sizeMm": [
+      12.9,
+      16.9,
+      7.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_middle_phalanx_3_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Middle phalanx of right third toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3301.obj",
+     "fma": "FMA32644",
+     "name": "Middle phalanx of right third toe",
+     "boundsMm": [
+      [
+       -151.726,
+       -215.745,
+       -68.8311
+      ],
+      [
+       -138.889,
+       -198.867,
+       -60.9144
+      ]
+     ],
+     "volumeCm3": 0.4051,
+     "sizeMm": [
+      12.8,
+      16.9,
+      7.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_middle_phalanx_4_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Middle phalanx of left fourth toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3295.obj",
+     "fma": "FMA32647",
+     "name": "Middle phalanx of left fourth toe",
+     "boundsMm": [
+      [
+       149.044,
+       -198.779,
+       -69.7919
+      ],
+      [
+       161.39,
+       -185.433,
+       -61.9695
+      ]
+     ],
+     "volumeCm3": 0.331,
+     "sizeMm": [
+      12.3,
+      13.3,
+      7.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_middle_phalanx_4_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Middle phalanx of right fourth toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3302.obj",
+     "fma": "FMA32646",
+     "name": "Middle phalanx of right fourth toe",
+     "boundsMm": [
+      [
+       -161.342,
+       -198.806,
+       -69.8888
+      ],
+      [
+       -149.071,
+       -185.435,
+       -61.9355
+      ]
+     ],
+     "volumeCm3": 0.3412,
+     "sizeMm": [
+      12.3,
+      13.4,
+      8.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_middle_phalanx_5_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Middle phalanx of left little toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3298.obj",
+     "fma": "FMA230988",
+     "name": "Middle phalanx of left little toe",
+     "boundsMm": [
+      [
+       158.1,
+       -178.954,
+       -70.0543
+      ],
+      [
+       166.674,
+       -171.552,
+       -63.7796
+      ]
+     ],
+     "volumeCm3": 0.1681,
+     "sizeMm": [
+      8.6,
+      7.4,
+      6.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_middle_phalanx_5_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Middle phalanx of right little toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3305.obj",
+     "fma": "FMA230986",
+     "name": "Middle phalanx of right little toe",
+     "boundsMm": [
+      [
+       -166.69,
+       -178.818,
+       -70.0904
+      ],
+      [
+       -158.08,
+       -171.45,
+       -63.7391
+      ]
+     ],
+     "volumeCm3": 0.1714,
+     "sizeMm": [
+      8.6,
+      7.4,
+      6.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_distal_phalanx_1_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Distal phalanx of left big toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3182.obj",
+     "fma": "FMA32651",
+     "name": "Distal phalanx of left big toe",
+     "boundsMm": [
+      [
+       102.504,
+       -235.919,
+       -70.0065
+      ],
+      [
+       125.056,
+       -210.725,
+       -59.0411
+      ]
+     ],
+     "volumeCm3": 1.7422,
+     "sizeMm": [
+      22.6,
+      25.2,
+      11.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_distal_phalanx_1_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Distal phalanx of right big toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3192.obj",
+     "fma": "FMA32650",
+     "name": "Distal phalanx of right big toe",
+     "boundsMm": [
+      [
+       -125.119,
+       -236.044,
+       -69.8979
+      ],
+      [
+       -102.398,
+       -210.782,
+       -59.0054
+      ]
+     ],
+     "volumeCm3": 1.7062,
+     "sizeMm": [
+      22.7,
+      25.3,
+      10.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_distal_phalanx_2_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Distal phalanx of left second toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3179.obj",
+     "fma": "FMA32653",
+     "name": "Distal phalanx of left second toe",
+     "boundsMm": [
+      [
+       132.153,
+       -234.017,
+       -70.2268
+      ],
+      [
+       143.397,
+       -220.864,
+       -63.0226
+      ]
+     ],
+     "volumeCm3": 0.2944,
+     "sizeMm": [
+      11.2,
+      13.2,
+      7.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_distal_phalanx_2_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Distal phalanx of right second toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3189.obj",
+     "fma": "FMA32652",
+     "name": "Distal phalanx of right second toe",
+     "boundsMm": [
+      [
+       -143.346,
+       -234.096,
+       -70.2885
+      ],
+      [
+       -132.348,
+       -221.012,
+       -63.0534
+      ]
+     ],
+     "volumeCm3": 0.2868,
+     "sizeMm": [
+      11.0,
+      13.1,
+      7.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_distal_phalanx_3_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Distal phalanx of left third toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3180.obj",
+     "fma": "FMA32655",
+     "name": "Distal phalanx of left third toe",
+     "boundsMm": [
+      [
+       145.842,
+       -223.651,
+       -70.2613
+      ],
+      [
+       154.841,
+       -212.314,
+       -64.3681
+      ]
+     ],
+     "volumeCm3": 0.1825,
+     "sizeMm": [
+      9.0,
+      11.3,
+      5.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_distal_phalanx_3_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Distal phalanx of right third toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3190.obj",
+     "fma": "FMA32654",
+     "name": "Distal phalanx of right third toe",
+     "boundsMm": [
+      [
+       -154.825,
+       -223.666,
+       -70.1976
+      ],
+      [
+       -145.891,
+       -212.259,
+       -64.3866
+      ]
+     ],
+     "volumeCm3": 0.186,
+     "sizeMm": [
+      8.9,
+      11.4,
+      5.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_distal_phalanx_4_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Distal phalanx of left fourth toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3181.obj",
+     "fma": "FMA32657",
+     "name": "Distal phalanx of left fourth toe",
+     "boundsMm": [
+      [
+       155.212,
+       -206.553,
+       -70.3093
+      ],
+      [
+       164.075,
+       -195.431,
+       -63.4546
+      ]
+     ],
+     "volumeCm3": 0.2021,
+     "sizeMm": [
+      8.9,
+      11.1,
+      6.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_distal_phalanx_4_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Distal phalanx of right fourth toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3191.obj",
+     "fma": "FMA32656",
+     "name": "Distal phalanx of right fourth toe",
+     "boundsMm": [
+      [
+       -164.127,
+       -206.535,
+       -70.3923
+      ],
+      [
+       -155.335,
+       -195.368,
+       -63.396
+      ]
+     ],
+     "volumeCm3": 0.2043,
+     "sizeMm": [
+      8.8,
+      11.2,
+      7.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_distal_phalanx_5_l",
+   "kind": "bone",
+   "side": "left",
+   "names": [
+    "Distal phalanx of left little toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3185.obj",
+     "fma": "FMA32659",
+     "name": "Distal phalanx of left little toe",
+     "boundsMm": [
+      [
+       161.261,
+       -186.545,
+       -70.4799
+      ],
+      [
+       169.358,
+       -176.16,
+       -65.129
+      ]
+     ],
+     "volumeCm3": 0.132,
+     "sizeMm": [
+      8.1,
+      10.4,
+      5.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foot_distal_phalanx_5_r",
+   "kind": "bone",
+   "side": "right",
+   "names": [
+    "Distal phalanx of right little toe"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ3195.obj",
+     "fma": "FMA32658",
+     "name": "Distal phalanx of right little toe",
+     "boundsMm": [
+      [
+       -169.327,
+       -186.579,
+       -70.3538
+      ],
+      [
+       -161.169,
+       -176.2,
+       -65.1419
+      ]
+     ],
+     "volumeCm3": 0.1246,
+     "sizeMm": [
+      8.2,
+      10.4,
+      5.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_11",
+   "kind": "tooth",
+   "side": "right",
+   "names": [
+    "Right upper central secondary incisor tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1279.obj",
+     "fma": "FMA55681",
+     "name": "Right upper central secondary incisor tooth",
+     "boundsMm": [
+      [
+       -9.6865,
+       -183.3703,
+       1452.3512
+      ],
+      [
+       -0.7987,
+       -170.4499,
+       1478.7795
+      ]
+     ],
+     "volumeCm3": 0.6503,
+     "sizeMm": [
+      8.9,
+      12.9,
+      26.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_12",
+   "kind": "tooth",
+   "side": "right",
+   "names": [
+    "Right upper lateral secondary incisor tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1280.obj",
+     "fma": "FMA55680",
+     "name": "Right upper lateral secondary incisor tooth",
+     "boundsMm": [
+      [
+       -16.8995,
+       -180.2582,
+       1451.6592
+      ],
+      [
+       -7.2846,
+       -168.9257,
+       1480.5996
+      ]
+     ],
+     "volumeCm3": 0.6644,
+     "sizeMm": [
+      9.6,
+      11.3,
+      28.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_13",
+   "kind": "tooth",
+   "side": "right",
+   "names": [
+    "Right upper secondary canine tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1281.obj",
+     "fma": "FMA55798",
+     "name": "Right upper secondary canine tooth",
+     "boundsMm": [
+      [
+       -22.7823,
+       -175.9461,
+       1453.1174
+      ],
+      [
+       -13.4894,
+       -166.6068,
+       1484.5226
+      ]
+     ],
+     "volumeCm3": 0.7198,
+     "sizeMm": [
+      9.3,
+      9.3,
+      31.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_14",
+   "kind": "tooth",
+   "side": "right",
+   "names": [
+    "Right upper first secondary premolar tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1277.obj",
+     "fma": "FMA55689",
+     "name": "Right upper first secondary premolar tooth",
+     "boundsMm": [
+      [
+       -25.9726,
+       -167.5452,
+       1454.7222
+      ],
+      [
+       -16.4202,
+       -159.4765,
+       1483.184
+      ]
+     ],
+     "volumeCm3": 0.8131,
+     "sizeMm": [
+      9.6,
+      8.1,
+      28.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_15",
+   "kind": "tooth",
+   "side": "right",
+   "names": [
+    "Right upper second secondary premolar tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1278.obj",
+     "fma": "FMA55688",
+     "name": "Right upper second secondary premolar tooth",
+     "boundsMm": [
+      [
+       -28.9575,
+       -161.1788,
+       1455.8286
+      ],
+      [
+       -19.6294,
+       -153.5557,
+       1481.7998
+      ]
+     ],
+     "volumeCm3": 0.7775,
+     "sizeMm": [
+      9.3,
+      7.6,
+      26.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_16",
+   "kind": "tooth",
+   "side": "right",
+   "names": [
+    "Right upper first secondary molar tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1276.obj",
+     "fma": "FMA55698",
+     "name": "Right upper first secondary molar tooth",
+     "boundsMm": [
+      [
+       -31.2143,
+       -154.2026,
+       1457.8514
+      ],
+      [
+       -19.592,
+       -142.6491,
+       1482.4426
+      ]
+     ],
+     "volumeCm3": 1.4089,
+     "sizeMm": [
+      11.6,
+      11.6,
+      24.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_17",
+   "kind": "tooth",
+   "side": "right",
+   "names": [
+    "Right upper second secondary molar tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1275.obj",
+     "fma": "FMA55697",
+     "name": "Right upper second secondary molar tooth",
+     "boundsMm": [
+      [
+       -30.8872,
+       -144.6686,
+       1461.4459
+      ],
+      [
+       -18.9433,
+       -134.8119,
+       1484.1556
+      ]
+     ],
+     "volumeCm3": 1.066,
+     "sizeMm": [
+      11.9,
+      9.9,
+      22.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_18",
+   "kind": "tooth",
+   "side": "right",
+   "names": [
+    "Right upper third secondary molar tooth"
+   ],
+   "status": "missing",
+   "meshes": []
+  },
+  {
+   "id": "tooth_21",
+   "kind": "tooth",
+   "side": "left",
+   "names": [
+    "Left upper central secondary incisor tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1265.obj",
+     "fma": "FMA55682",
+     "name": "Left upper central secondary incisor tooth",
+     "boundsMm": [
+      [
+       -0.5047,
+       -183.3727,
+       1452.3442
+      ],
+      [
+       8.3804,
+       -170.4515,
+       1478.7971
+      ]
+     ],
+     "volumeCm3": 0.6497,
+     "sizeMm": [
+      8.9,
+      12.9,
+      26.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_22",
+   "kind": "tooth",
+   "side": "left",
+   "names": [
+    "Left upper lateral secondary incisor tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1266.obj",
+     "fma": "FMA55683",
+     "name": "Left upper lateral secondary incisor tooth",
+     "boundsMm": [
+      [
+       5.9726,
+       -180.6291,
+       1451.6515
+      ],
+      [
+       15.6248,
+       -168.9283,
+       1480.6096
+      ]
+     ],
+     "volumeCm3": 0.6742,
+     "sizeMm": [
+      9.7,
+      11.7,
+      29.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_23",
+   "kind": "tooth",
+   "side": "left",
+   "names": [
+    "Left upper secondary canine tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1267.obj",
+     "fma": "FMA55799",
+     "name": "Left upper secondary canine tooth",
+     "boundsMm": [
+      [
+       12.1931,
+       -175.9497,
+       1453.123
+      ],
+      [
+       21.4736,
+       -166.6044,
+       1484.5239
+      ]
+     ],
+     "volumeCm3": 0.7204,
+     "sizeMm": [
+      9.3,
+      9.3,
+      31.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_24",
+   "kind": "tooth",
+   "side": "left",
+   "names": [
+    "Left upper first secondary premolar tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1262.obj",
+     "fma": "FMA55690",
+     "name": "Left upper first secondary premolar tooth",
+     "boundsMm": [
+      [
+       15.1334,
+       -167.5306,
+       1454.7064
+      ],
+      [
+       24.6502,
+       -159.476,
+       1483.1844
+      ]
+     ],
+     "volumeCm3": 0.8127,
+     "sizeMm": [
+      9.5,
+      8.1,
+      28.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_25",
+   "kind": "tooth",
+   "side": "left",
+   "names": [
+    "Left upper second secondary premolar tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1264.obj",
+     "fma": "FMA55691",
+     "name": "Left upper second secondary premolar tooth",
+     "boundsMm": [
+      [
+       18.31,
+       -161.1791,
+       1455.8394
+      ],
+      [
+       27.6383,
+       -153.5767,
+       1481.8
+      ]
+     ],
+     "volumeCm3": 0.7777,
+     "sizeMm": [
+      9.3,
+      7.6,
+      26.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_26",
+   "kind": "tooth",
+   "side": "left",
+   "names": [
+    "Left upper first secondary molar tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1261.obj",
+     "fma": "FMA55699",
+     "name": "Left upper first secondary molar tooth",
+     "boundsMm": [
+      [
+       18.2747,
+       -154.2152,
+       1457.8451
+      ],
+      [
+       29.8994,
+       -142.632,
+       1482.4458
+      ]
+     ],
+     "volumeCm3": 1.41,
+     "sizeMm": [
+      11.6,
+      11.6,
+      24.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_27",
+   "kind": "tooth",
+   "side": "left",
+   "names": [
+    "Left upper second secondary molar tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1263.obj",
+     "fma": "FMA55700",
+     "name": "Left upper second secondary molar tooth",
+     "boundsMm": [
+      [
+       17.6424,
+       -144.6916,
+       1461.4556
+      ],
+      [
+       29.5554,
+       -134.7778,
+       1484.1465
+      ]
+     ],
+     "volumeCm3": 1.066,
+     "sizeMm": [
+      11.9,
+      9.9,
+      22.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_28",
+   "kind": "tooth",
+   "side": "left",
+   "names": [
+    "Left upper third secondary molar tooth"
+   ],
+   "status": "missing",
+   "meshes": []
+  },
+  {
+   "id": "tooth_31",
+   "kind": "tooth",
+   "side": "left",
+   "names": [
+    "Left lower central secondary incisor tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1258.obj",
+     "fma": "FMA57143",
+     "name": "Left lower central secondary incisor tooth",
+     "boundsMm": [
+      [
+       -0.5057,
+       -178.5015,
+       1428.0741
+      ],
+      [
+       5.4105,
+       -160.2574,
+       1453.5669
+      ]
+     ],
+     "volumeCm3": 0.387,
+     "sizeMm": [
+      5.9,
+      18.2,
+      25.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_32",
+   "kind": "tooth",
+   "side": "left",
+   "names": [
+    "Left lower lateral secondary incisor tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1259.obj",
+     "fma": "FMA57141",
+     "name": "Left lower lateral secondary incisor tooth",
+     "boundsMm": [
+      [
+       3.5137,
+       -177.8206,
+       1428.3777
+      ],
+      [
+       11.3956,
+       -160.9679,
+       1453.5388
+      ]
+     ],
+     "volumeCm3": 0.4234,
+     "sizeMm": [
+      7.9,
+      16.9,
+      25.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_33",
+   "kind": "tooth",
+   "side": "left",
+   "names": [
+    "Left lower secondary canine tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1260.obj",
+     "fma": "FMA55687",
+     "name": "Left lower secondary canine tooth",
+     "boundsMm": [
+      [
+       7.6603,
+       -173.8674,
+       1427.1342
+      ],
+      [
+       16.3191,
+       -158.2477,
+       1453.9956
+      ]
+     ],
+     "volumeCm3": 0.6086,
+     "sizeMm": [
+      8.7,
+      15.6,
+      26.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_34",
+   "kind": "tooth",
+   "side": "left",
+   "names": [
+    "Left lower first secondary premolar tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1255.obj",
+     "fma": "FMA55693",
+     "name": "Left lower first secondary premolar tooth",
+     "boundsMm": [
+      [
+       12.5439,
+       -167.5486,
+       1432.0664
+      ],
+      [
+       20.505,
+       -153.3677,
+       1454.5869
+      ]
+     ],
+     "volumeCm3": 0.6984,
+     "sizeMm": [
+      8.0,
+      14.2,
+      22.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_35",
+   "kind": "tooth",
+   "side": "left",
+   "names": [
+    "Left lower second secondary premolar tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1257.obj",
+     "fma": "FMA55692",
+     "name": "Left lower second secondary premolar tooth",
+     "boundsMm": [
+      [
+       15.5601,
+       -160.6678,
+       1432.4493
+      ],
+      [
+       23.7142,
+       -147.3393,
+       1455.8534
+      ]
+     ],
+     "volumeCm3": 0.6067,
+     "sizeMm": [
+      8.2,
+      13.3,
+      23.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_36",
+   "kind": "tooth",
+   "side": "left",
+   "names": [
+    "Left lower first secondary molar tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1254.obj",
+     "fma": "FMA55704",
+     "name": "Left lower first secondary molar tooth",
+     "boundsMm": [
+      [
+       16.3985,
+       -154.0914,
+       1439.0841
+      ],
+      [
+       28.7735,
+       -138.962,
+       1458.8679
+      ]
+     ],
+     "volumeCm3": 1.2781,
+     "sizeMm": [
+      12.4,
+      15.1,
+      19.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_37",
+   "kind": "tooth",
+   "side": "left",
+   "names": [
+    "Left lower second secondary molar tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1256.obj",
+     "fma": "FMA55703",
+     "name": "Left lower second secondary molar tooth",
+     "boundsMm": [
+      [
+       20.0323,
+       -142.8646,
+       1444.459
+      ],
+      [
+       32.1775,
+       -126.3277,
+       1463.1945
+      ]
+     ],
+     "volumeCm3": 1.15,
+     "sizeMm": [
+      12.1,
+      16.5,
+      18.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_38",
+   "kind": "tooth",
+   "side": "left",
+   "names": [
+    "Left lower third secondary molar tooth"
+   ],
+   "status": "missing",
+   "meshes": []
+  },
+  {
+   "id": "tooth_41",
+   "kind": "tooth",
+   "side": "right",
+   "names": [
+    "Right lower central secondary incisor tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1272.obj",
+     "fma": "FMA57142",
+     "name": "Right lower central secondary incisor tooth",
+     "boundsMm": [
+      [
+       -6.7256,
+       -178.5119,
+       1428.0812
+      ],
+      [
+       -0.8093,
+       -160.2477,
+       1453.5844
+      ]
+     ],
+     "volumeCm3": 0.3879,
+     "sizeMm": [
+      5.9,
+      18.3,
+      25.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_42",
+   "kind": "tooth",
+   "side": "right",
+   "names": [
+    "Right lower lateral secondary incisor tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1273.obj",
+     "fma": "FMA57140",
+     "name": "Right lower lateral secondary incisor tooth",
+     "boundsMm": [
+      [
+       -12.7141,
+       -177.8395,
+       1428.3724
+      ],
+      [
+       -4.821,
+       -160.9626,
+       1453.5378
+      ]
+     ],
+     "volumeCm3": 0.4242,
+     "sizeMm": [
+      7.9,
+      16.9,
+      25.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_43",
+   "kind": "tooth",
+   "side": "right",
+   "names": [
+    "Right lower secondary canine tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1274.obj",
+     "fma": "FMA55686",
+     "name": "Right lower secondary canine tooth",
+     "boundsMm": [
+      [
+       -17.6306,
+       -173.8686,
+       1427.1377
+      ],
+      [
+       -8.9747,
+       -158.2439,
+       1453.9988
+      ]
+     ],
+     "volumeCm3": 0.6088,
+     "sizeMm": [
+      8.7,
+      15.6,
+      26.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_44",
+   "kind": "tooth",
+   "side": "right",
+   "names": [
+    "Right lower first secondary premolar tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1269.obj",
+     "fma": "FMA55694",
+     "name": "Right lower first secondary premolar tooth",
+     "boundsMm": [
+      [
+       -21.8022,
+       -167.5536,
+       1432.0632
+      ],
+      [
+       -13.8191,
+       -153.3686,
+       1454.5996
+      ]
+     ],
+     "volumeCm3": 0.6995,
+     "sizeMm": [
+      8.0,
+      14.2,
+      22.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_45",
+   "kind": "tooth",
+   "side": "right",
+   "names": [
+    "Right lower second secondary premolar tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1271.obj",
+     "fma": "FMA55695",
+     "name": "Right lower second secondary premolar tooth",
+     "boundsMm": [
+      [
+       -25.0285,
+       -160.6618,
+       1432.4398
+      ],
+      [
+       -16.8666,
+       -147.3119,
+       1455.8422
+      ]
+     ],
+     "volumeCm3": 0.6069,
+     "sizeMm": [
+      8.2,
+      13.3,
+      23.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_46",
+   "kind": "tooth",
+   "side": "right",
+   "names": [
+    "Right lower first secondary molar tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1268.obj",
+     "fma": "FMA55705",
+     "name": "Right lower first secondary molar tooth",
+     "boundsMm": [
+      [
+       -30.0906,
+       -154.093,
+       1439.098
+      ],
+      [
+       -17.7087,
+       -138.9553,
+       1458.8496
+      ]
+     ],
+     "volumeCm3": 1.2783,
+     "sizeMm": [
+      12.4,
+      15.1,
+      19.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_47",
+   "kind": "tooth",
+   "side": "right",
+   "names": [
+    "Right lower second secondary molar tooth"
+   ],
+   "status": "present",
+   "meshes": [
+    {
+     "file": "FJ1270.obj",
+     "fma": "FMA55706",
+     "name": "Right lower second secondary molar tooth",
+     "boundsMm": [
+      [
+       -33.4762,
+       -142.8908,
+       1444.4766
+      ],
+      [
+       -21.3515,
+       -126.3287,
+       1463.1929
+      ]
+     ],
+     "volumeCm3": 1.1487,
+     "sizeMm": [
+      12.1,
+      16.6,
+      18.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooth_48",
+   "kind": "tooth",
+   "side": "right",
+   "names": [
+    "Right lower third secondary molar tooth"
+   ],
+   "status": "missing",
+   "meshes": []
+  }
+ ],
+ "notInThePack": {
+  "note": "Bones in the source that the pack's 206 do not list.",
+  "meshes": [
+   {
+    "file": "FJ3266.obj",
+    "fma": "FMA45098",
+    "name": "Sesamoid bone of left foot",
+    "boundsMm": [
+     [
+      87.4948,
+      -184.752,
+      -67.9974
+     ],
+     [
+      94.2792,
+      -175.536,
+      -61.5728
+     ]
+    ],
+    "volumeCm3": 0.1386,
+    "sizeMm": [
+     6.8,
+     9.2,
+     6.4
+    ]
+   },
+   {
+    "file": "FJ3270.obj",
+    "fma": "FMA45098",
+    "name": "Sesamoid bone of left foot",
+    "boundsMm": [
+     [
+      94.6944,
+      -183.496,
+      -69.2931
+     ],
+     [
+      103.166,
+      -170.643,
+      -61.925
+     ]
+    ],
+    "volumeCm3": 0.3368,
+    "sizeMm": [
+     8.5,
+     12.9,
+     7.4
+    ]
+   },
+   {
+    "file": "FJ3372.obj",
+    "fma": "FMA45097",
+    "name": "Sesamoid bone of right foot",
+    "boundsMm": [
+     [
+      -94.1604,
+      -184.779,
+      -67.7893
+     ],
+     [
+      -87.0611,
+      -175.493,
+      -61.5882
+     ]
+    ],
+    "volumeCm3": 0.1454,
+    "sizeMm": [
+     7.1,
+     9.3,
+     6.2
+    ]
+   },
+   {
+    "file": "FJ3376.obj",
+    "fma": "FMA45097",
+    "name": "Sesamoid bone of right foot",
+    "boundsMm": [
+     [
+      -103.008,
+      -183.56,
+      -69.2641
+     ],
+     [
+      -94.7786,
+      -170.738,
+      -61.7233
+     ]
+    ],
+    "volumeCm3": 0.3149,
+    "sizeMm": [
+     8.2,
+     12.8,
+     7.5
+    ]
+   }
+  ]
+ },
+ "mSuffix": "An FJ id ending in M is a left-side mesh mirrored from the right one; it is used only for soft tissue (muscles, vessels); no bone or tooth file has it."
+}

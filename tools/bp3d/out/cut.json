@@ -1,0 +1,40 @@
+{
+ "source": "BodyParts3D 4.0, isa_BP3D_4.0_obj_99/FJ3393.obj (Sacrum, FMA16202)",
+ "units": "mm, Z up (the source's own)",
+ "plane": {
+  "origin": [
+   -0.666,
+   -7.621,
+   818.837
+  ],
+  "normal": [
+   -0.001,
+   0.0181,
+   0.9998
+  ]
+ },
+ "aboveTheTipMm": 36.0,
+ "sectionAreaMm2": 123.6,
+ "firstCoccygealSegmentAreaMm2": 249.8,
+ "pieces": {
+  "sacrum": {
+   "faces": 8924,
+   "sizeMm": [
+    117.8,
+    88.7,
+    108.5
+   ],
+   "capFaces": 42
+  },
+  "coccyx": {
+   "faces": 1170,
+   "sizeMm": [
+    31.2,
+    19.3,
+    36.1
+   ],
+   "capFaces": 42
+  }
+ },
+ "how": "The narrowest section across the tail's own axis between the first coccygeal segment's widest part and the sacrum; one plane; each piece capped."
+}
