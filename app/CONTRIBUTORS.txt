@@ -1,0 +1,12 @@
+# Bones: contributing authors
+#
+# The original authors of Bones are David Szarenski, Kaitlyn Szarenski.
+# They are always named first, in full, in About Bones, and are not listed here.
+#
+# Everyone else who contributes to Bones is listed below, one name to a line,
+# in the order their first contribution was accepted. About Bones shows these
+# names beneath the original authors, as contributing authors.
+# Lines starting with # are notes and are not shown.
+#
+# Contributions are accepted on the terms in LICENSE.txt, Part A, section 4.
+
