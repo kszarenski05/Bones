@@ -22,7 +22,7 @@ Use it to understand how a bone is built for its job: the strong rims and pillar
 
 ## How to use it
 
-1. In the right edge's Display part, choose Thickness on the Colour map row: how thick the bone is.
+1. In the right edge's Display part, choose Thickness on the Colour map row.
 2. The first time on a scan the map is worked out, which can take a few seconds; it is often ready already, worked out in the background.
 3. Hold the pointer over the bone: the foot of the key gives the thickness there, for example "Here: 2.4 mm thick".
 4. Choose None on the Colour map row, or click "Thickness map" under On now at the top of the right edge, to take the map off.
@@ -39,7 +39,6 @@ Use it to understand how a bone is built for its job: the strong rims and pillar
 ## Limits and cautions
 
 - A figure marked (?) rests on a scale nobody has confirmed yet: the scan's file did not say which units it uses. Press "Scale not confirmed", at the top right of the view under the gyro ball, to read why, before you rely on it.
-
 - The thickness is measured one way only, straight in from each point; across a curved or uneven part it can be more than the true least thickness.
 - The map is drawn over the bone to help you read it; it is never part of the scan.
 - Read the key's words, "through the whole bone" or "the cortex's thickness", before comparing two scans: the two are not the same measure.
@@ -47,4 +46,5 @@ Use it to understand how a bone is built for its job: the strong rims and pillar
 ## Related topics
 
 - [Curvature map](curvature-map)
-- [Turning the model](turning)
+- [Slices: looking inside](slices)
+- [Units and scale](scale)

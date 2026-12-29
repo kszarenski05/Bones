@@ -56,3 +56,5 @@ Adding your own facts keeps your notes with the bone, and you can be asked about
 
 - [Attachments on the bone](attachments)
 - [Questions beyond names](beyond-names)
+- [The landmark checklist](checklist)
+- [Learn this bone](learn)

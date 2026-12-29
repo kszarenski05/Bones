@@ -539,6 +539,7 @@ public partial class Main
     {
         int count = _viewPanels.Count;
         if (count == 0) return;
+        LessonSaw("view panels arranged");
         Vector2 room = _viewPanelLayer.Size;
         const float gap = 12f;
         for (int i = 0; i < count; i++)
@@ -598,6 +599,7 @@ public partial class Main
     private void SwapWithMain(ViewPanel panel)
     {
         if (HeldOf(panel) != null) return;
+        LessonSaw("view panel swapped");
         Quaternion mainTurn = _rig.Orientation;
         float mainDistance = _rig.Distance;
         Vector3 mainPivot = _rig.Pivot;

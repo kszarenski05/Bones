@@ -48,3 +48,4 @@ When you learn the muscles with their bones. Seeing origins and insertions on a 
 
 - [Facts](facts)
 - [Questions beyond names](beyond-names)
+- [The landmark checklist](checklist)

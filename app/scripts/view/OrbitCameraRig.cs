@@ -134,6 +134,10 @@ public partial class OrbitCameraRig : Node3D
         ResetView(snap: true);
     }
 
+    /// <summary>The view is as it started, or on its way there: its turning, its zoom and the middle of the scan at the middle of the view.</summary>
+    public bool IsAtHome => IsCentred && TurnsAboutTheMiddle && Mathf.Abs(_distanceGoal / Mathf.Max(_homeDistance, 1e-6f) - 1f) < 0.01f
+        && Mathf.Abs(OrientationGoal.Normalized().Dot(_homeOrientation.Normalized())) > 0.99996f;
+
     public void ResetView(bool snap = false)
     {
         _pivotGoal = _homePivot;

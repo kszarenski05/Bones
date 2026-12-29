@@ -91,7 +91,7 @@ public partial class Main
         Check($"study: Study is the rail's third word; pressed, its panel opens in place of the Skeleton, headed Study with ? and « and no ⋯ (word tip {tipped})",
             tipped && StudyShown && panel.IsVisibleInTree() && !_tree.IsVisibleInTree() && !_bookmarksPanel.IsVisibleInTree() && _leftDock.Title == "Study" && _leftDock.Subtitle.Text == ""
             && word.On && !_leftRail.ButtonAt(LeftSkeleton).On && _leftDock.MoreButton is { Visible: false } && _studyHelp.IsVisibleInTree() && helpAt.End.X <= foldAt.Position.X + 1f
-            && _studyHelp is { Disabled: true, Text: "?" } && _studyHelp.TooltipText.StartsWith(NotReady) && LayoutNow().GetValue("left", "page", "").AsString() == "study");
+            && _studyHelp is { Disabled: false, Text: "?" } && _studyHelp.TooltipText.StartsWith("What the study mode is") && LayoutNow().GetValue("left", "page", "").AsString() == "study");
 
         // ---- Today: what is due and new, as the core counts it; no goal while none is set.
         StudyContext context = new() { Day = today, Settings = new StudySettings() };

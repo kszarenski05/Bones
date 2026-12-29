@@ -779,6 +779,7 @@ public partial class Main
         }
         _pictureSave.Disabled = false;
         _pictureWindow?.Hide();
+        if (saved) LessonSaw("picture saved");
         Notice(saved ? $"Saved {(sheet ? "the six views" : "the picture")} as {path}." : $"Could not save {(sheet ? "the six views" : "the picture")} as {path}: the folder may not be writable.");
         return saved;
     }

@@ -49,7 +49,12 @@ public partial class Main
 
     private void TooltipMade(Node node)
     {
-        if (_tooltipsOn || node is not PopupPanel panel || panel.ThemeTypeVariation.ToString() != "TooltipPanel") return;
+        if (node is not PopupPanel panel || panel.ThemeTypeVariation.ToString() != "TooltipPanel") return;
+        if (_tooltipsOn)
+        {
+            EndTooltipWithHelp(panel);
+            return;
+        }
         _tooltipsKeptBack++;
         // Nothing of it is drawn, and it is put away as soon as the engine has shown it.
         panel.AddThemeStyleboxOverride("panel", new StyleBoxEmpty());

@@ -110,7 +110,7 @@ public partial class Main
             && _specimenOnShow?.Id == firstQuestion?.SpecimenId && _statusLabel.Text == "" && _leftRail.ButtonAt(LeftSkeleton).Modulate.A < 0.5f && !_annotationLayer.LastEntries.Any();
         RailPressed(LeftSkeleton);
         await Frames(2);
-        bool stays = StudyShown && _sessionPage.IsVisibleInTree() && _session == session;
+        bool stays = StudyShown && _sessionPage!.IsVisibleInTree() && _session == session;
         Check($"session: a session's line on the Study panel starts it: the question is in the panel (\"{_sessionPrompt.Text}\", {_sessionCount.Text}), the scan's name, details and marks are hidden, the right edge folded, the other pages kept away "
             + $"(lines {lines}, started {started}, hidden {hidden}, stays {stays})", lines && started && hidden && stays);
         await Snapshot("study-7-question");
@@ -160,7 +160,7 @@ public partial class Main
 
         // ---- Stage 4, the end of a session: the score, the marks as counts, what was missed with Show it, today, and the three ways on.
         StudyAnswer? missedOne = _sessionOver?.MissedForTheEnd().FirstOrDefault();
-        bool endShown = _sessionEndOn && _sessionEndPage!.IsVisibleInTree() && !panel.IsVisibleInTree() && !_sessionPage.Visible && _rightDock.Collapsed && _leftDock.Subtitle.Text == "· Quick 10"
+        bool endShown = _sessionEndOn && _sessionEndPage!.IsVisibleInTree() && !panel.IsVisibleInTree() && !_sessionPage!.Visible && _rightDock.Collapsed && _leftDock.Subtitle.Text == "· Quick 10"
             && _sessionEndScore!.Text == $"{rightOnes} of {planned}" && _sessionEndWords!.Text == "right this session · Quick 10" && _sessionEndCounts!.Text == $"{rightOnes} right   ·   0 close   ·   1 wrong"
             && _leftRail.ButtonAt(LeftSkeleton).Modulate.A > 0.9f && !_titleLabel.Text.StartsWith("Question") && _annotationLayer.ShowAnyway == null && !_annotationLayer.LastEntries.Any();
         bool endLines = missedOne != null && _sessionEndLines.Count == 1 && _sessionEndLines[0].Group == "Missed" && _sessionEndLines[0].Answer == missedOne && _sessionEndLines[0].ShowIt.Text == "Show it"
@@ -204,7 +204,7 @@ public partial class Main
         // ---- Ask the missed ones again, then Back to the collection puts the window as it was.
         _sessionEndAgain!.EmitSignal(BaseButton.SignalName.Pressed);
         await SessionReady();
-        bool againStarted = _session is { Count: 1 } againSession && againSession.Current?.Key == missedOne?.Question.Key && !_sessionEndOn && _rightDock.Collapsed && _sessionPage.IsVisibleInTree() && !_sessionEndPage!.Visible
+        bool againStarted = _session is { Count: 1 } againSession && againSession.Current?.Key == missedOne?.Question.Key && !_sessionEndOn && _rightDock.Collapsed && _sessionPage!.IsVisibleInTree() && !_sessionEndPage!.Visible
             && _sessionCount.Text == "Question 1 of 1";
         if (_session != null) SessionTestAnswer(true);
         await Frames(2);
@@ -215,7 +215,7 @@ public partial class Main
             && EveryNodeUnder(_sessionEndPage!).OfType<Label>().Any(l => l.Text == "Nothing missed.");
         bool escapeTaken = StudyKey(new InputEventKey { Pressed = true, Keycode = Key.Escape });
         await Frames(3);
-        bool back = escapeTaken && !_sessionEndOn && _rightDock.Collapsed == rightFolded && panel.IsVisibleInTree() && !_sessionPage.Visible && !_sessionEndPage!.Visible && _leftDock.Subtitle.Text == ""
+        bool back = escapeTaken && !_sessionEndOn && _rightDock.Collapsed == rightFolded && panel.IsVisibleInTree() && !_sessionPage!.Visible && !_sessionEndPage!.Visible && _leftDock.Subtitle.Text == ""
             && _annotationLayer.ShowAnyway == null && !_labels.Fixed && panel.LastText.StartsWith("1 of 1") && panel.Words.Sessions.Any(s => s.Id == "last" && s.Ready)
             && StudyProgress.Load(StudyResultsPath(), out _).Sessions.Count == 2;
         Check($"session end: Ask the missed ones again starts a session of what was missed, asked the same way; with nothing missed the end says so; Escape (Back to the collection) puts the window as it was before the session "
@@ -439,7 +439,7 @@ public partial class Main
         StartStudySession(none, "Nothing");
         await SessionReady();
         bool nothing = _session == null && _lastNotice.StartsWith("Nothing: nothing to ask.");
-        List<string> untipped = EveryNodeUnder(_sessionPage).Concat(EveryNodeUnder(_sessionEndPage!)).Where(n => n is BaseButton or LineEdit).Cast<Control>().Where(c => c.TooltipText.Length == 0).Select(c => c.GetPath().ToString()).ToList();
+        List<string> untipped = EveryNodeUnder(_sessionPage!).Concat(EveryNodeUnder(_sessionEndPage!)).Where(n => n is BaseButton or LineEdit).Cast<Control>().Where(c => c.TooltipText.Length == 0).Select(c => c.GetPath().ToString()).ToList();
         Check($"session: a scan asked for from outside ends the session so that it is seen; choices with nothing to ask start nothing and say so; every button of the question has a tooltip "
             + $"(gave way {gaveWay}, nothing {nothing}, {untipped.Count} without)", gaveWay && nothing && untipped.Count == 0);
 

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "orientation": {
+    "right": [
+      -1,
+      0,
+      0
+    ],
+    "anterior": [
+      0,
+      -1,
+      0
+    ],
+    "superior": [
+      0,
+      0,
+      1
+    ]
+  },
+  "termSet": "",
+  "labels": {
+    "anterior": "Anterior",
+    "posterior": "Posterior",
+    "superior": "Superior",
+    "inferior": "Inferior",
+    "right": "Right",
+    "left": "Left"
+  },
+  "sideBasis": "not applicable",
+  "annotations": [],
+  "scale": {
+    "confirmedBy": "person",
+    "units": "mm",
+    "importedAs": "mm",
+    "note": "Units (millimetres) checked by the person who brought the scan in."
+  }
+}

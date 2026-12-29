@@ -156,7 +156,7 @@ public partial class Main
     {
         int steps = LearnStepsOnShow().Count;
         string name = _specimenOnShow != null && _subject != null ? LearnBoneName() : "";
-        _studyPanel.ShowLearn(LearnWalk.ButtonLine(name, steps),
+        _studyPanel!.ShowLearn(LearnWalk.ButtonLine(name, steps),
             steps > 0 ? "Before any testing: a walk round this scan's marked landmarks, one at a time. The bone turns to each and shows it, with its name, its Latin and its note. Nothing is asked and nothing is kept in your results (also the model's menu, This scan)"
             : name.Length > 0 ? "This scan has no marked landmark to walk round yet. Landmarks are marked from the model's menu, Mark, Landmark checklist"
             : "Learn this bone needs a scan on show that has landmarks marked on it",

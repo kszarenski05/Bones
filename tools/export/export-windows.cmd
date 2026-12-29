@@ -7,6 +7,10 @@ rem
 rem   export-windows.cmd            the build for students, in build\windows
 rem   export-windows.cmd debug      a build that reports more, in build\windows-debug
 rem
+rem The build for students is then packed into the two downloads given away (D-302):
+rem build\Bones-<version>-windows.zip (the program) and build\Bones-<version>-scans.zip
+rem (the packs folder). Packing needs only .NET, as the build does.
+rem
 rem Set BONES_GODOT_DIR to the folder that holds Godot 4.7.2 .NET before running this,
 rem once for good with: setx BONES_GODOT_DIR "<that folder>"
 rem Nothing here touches Perforce.
@@ -50,6 +54,12 @@ set "OUT=%ROOT%\build\windows"
 if /i "%KIND%"=="debug" set "OUT=%ROOT%\build\windows-debug"
 if not exist "%OUT%" mkdir "%OUT%"
 
+rem Godot waits, before it closes, for every helper that .NET started for the build. Left to itself .NET keeps
+rem them for up to a quarter of an hour, ready for a next build, and this script would stand still that long.
+set "MSBUILDDISABLENODEREUSE=1"
+set "UseSharedCompilation=false"
+set "DOTNET_CLI_USE_MSBUILD_SERVER=0"
+
 echo Making the %KIND% build of Bones in %OUT%
 "%GODOT%" --headless --path "%ROOT%\app" --export-%KIND% "Windows Desktop" "%OUT%\Bones.exe"
 if errorlevel 1 goto export_failed
@@ -59,14 +69,24 @@ echo Copying the content packs beside the program
 robocopy "%ROOT%\packs" "%OUT%\packs" /MIR /NFL /NDL /NJH /NJS /NP >nul
 if errorlevel 8 goto packs_failed
 
+if /i not "%KIND%"=="release" goto done
+echo Packing the two downloads
+dotnet run --project "%ROOT%\tools\publish" -- zips "%OUT%"
+if errorlevel 1 goto zip_failed
+:done
 echo.
 echo Done. Run %OUT%\Bones.exe
-echo To give Bones to someone, send them the whole folder: the program needs the files beside it.
+echo To give Bones to someone, give them both zips in build\ (or the whole folder): the program needs the packs beside it.
 exit /b 0
 
 :export_failed
 echo.
 echo The build was not made. The messages above say why.
+exit /b 1
+
+:zip_failed
+echo.
+echo The program was built but the two downloads were not packed. The messages above say why.
 exit /b 1
 
 :packs_failed

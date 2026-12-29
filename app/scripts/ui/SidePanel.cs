@@ -161,6 +161,12 @@ public partial class SidePanel : HBoxContainer
         }
     }
 
+    public override void _Notification(int what)
+    {
+        // A panel that is not on the rail never shows its quiet words: they go with it, or nothing would ever free them.
+        if (what == NotificationPredelete && IsInstanceValid(Subtitle) && Subtitle.GetParent() == null) Subtitle.Free();
+    }
+
     public override void _Ready()
     {
         MouseFilter = MouseFilterEnum.Ignore;

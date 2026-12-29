@@ -76,6 +76,13 @@ public partial class Main
             Check("generic models: Bones still opens on the whole skeleton, its row first in the bone list", start);
 
             // Study and sources.
+            OpenColourCodes();
+            await Frames(2);
+            string counted = _coloursWindow.CountListed("BodyParts3D"), real = _coloursWindow.CountListed("UNCG Imaging Lab");
+            _coloursWindow.Hide();
+            Check($"generic models: the Colour codes window counts a source's generic models by that name, not as scans (BodyParts3D: {counted}; UNCG Imaging Lab: {real})",
+                counted == $"{generic.Count} generic models" && real == "2 scans");
+
             Check("generic models: study uses real scans only, never a generic model",
                 StudyScanSources().All(s => !s.Specimen.Generic) && StudyScanSources().Count > 0);
             OpenSources();

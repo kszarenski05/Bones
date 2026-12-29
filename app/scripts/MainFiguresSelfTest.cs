@@ -118,7 +118,7 @@ public partial class Main
             Vector2? femurOnPlan = plan.FrontOf("femur_r");
             string ticked = femurOnPlan is { } f ? plan.ClickAt(f) : "";
             await Frames(3);
-            Check($"plan on the map: a click on a bone ticks it, both its sides, and the outline ticks with it ({ticked}; {_planMapLine.Text})",
+            Check($"plan on the map: a click on a bone ticks it, both its sides, and the outline ticks with it ({ticked}; {_planMapLine!.Text})",
                 ticked == "femur_r" && _planOptions.Regions.Contains("femur") && plan.ColourNow("femur_l") == SkeletonLook.Teal && PlanBoneTicked(_pack.BoneById("femur_r")!)
                 && _planMapLine.Text.Contains("66 bones"));
             await Snapshot("map-13-plan");
@@ -160,9 +160,9 @@ public partial class Main
             await Snapshot("map-14-results");
             _resultsShowAll!.EmitSignal(BaseButton.SignalName.Pressed);
             await Frames(2);
-            Check("results on the map: Show all puts every row back", !_resultsBoneRow.Visible && (_resultsTree.GetRoot()?.GetChildCount() ?? 0) == 5);
+            Check("results on the map: Show all puts every row back", !_resultsBoneRow!.Visible && (_resultsTree.GetRoot()?.GetChildCount() ?? 0) == 5);
             ChooseResultsBone("femur_r");
-            Check("results on the map: a bone with no scan in the collection has nothing to study now", _resultsStudyNow.Disabled);
+            Check("results on the map: a bone with no scan in the collection has nothing to study now", _resultsStudyNow!.Disabled);
             ChooseResultsBone("");
             _resultsWindow!.Hide();
 
@@ -177,7 +177,7 @@ public partial class Main
                 && _mapColourButton!.Text == "Colour: Your results ▾" && _wholeLegendText!.Text.Contains("Known well") && _wholeLegendText.Text.Contains("Not in the map   10"));
             await Snapshot("map-15-colour-results");
             SetMapColouring(MapColouring.HasScan);
-            Check("results on the map: Has a scan puts the map's colours and legend back", MapMaterial("humerus_l") == SkeletonLook.Ivory && _wholeLegendText.Text.Contains("Has a scan"));
+            Check("results on the map: Has a scan puts the map's colours and legend back", MapMaterial("humerus_l") == SkeletonLook.Ivory && _wholeLegendText!.Text.Contains("Has a scan"));
         }
         finally
         {

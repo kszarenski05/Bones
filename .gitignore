@@ -1,0 +1,34 @@
+# Bones: what goes into the repository.
+# Everything at the top of the project's folder is left out unless it is
+# named below. _gitHubpublish.md lists the same, with the reasons.
+/*
+!/.gitignore
+!/.gitattributes
+!/readme.txt
+!/LICENSE.txt
+!/app/
+!/core/
+!/core.tests/
+!/packs/
+!/tools/
+
+# Made again by Godot and .NET on every build
+.godot/
+.mono/
+bin/
+obj/
+*.user
+.vs/
+.vscode/
+
+# Kept by the maintainers and not published
+/core.tests/banned-words.txt
+/tools/p4/
+/tools/ta2/out/
+
+# Files half-written by the app, and Windows' own
+*.unpacking
+*.copying
+*.writing
+Thumbs.db
+desktop.ini

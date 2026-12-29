@@ -131,7 +131,7 @@ public partial class Main
         await Snapshot("viewpanels-11-side-by-side");
 
         // ---- Unlinked: each on its own; linked again, the right takes the left's turn and scale.
-        _sideLink.EmitSignal(BaseButton.SignalName.Pressed);
+        _sideLink!.EmitSignal(BaseButton.SignalName.Pressed);
         await Frames(2);
         Quaternion rightBefore = right.Rig.Orientation;
         _rig.OrbitBy(new Vector2(-200f, 0f));
@@ -156,14 +156,14 @@ public partial class Main
             && _sideBar!.MouseDefaultCursorShape == Control.CursorShape.Hsize && _sideBar.TooltipText.Length > 0);
 
         // ---- Its menu, and × ending it.
-        OpenSideMenu(_sideMenuButton.GetGlobalRect().End);
+        OpenSideMenu(_sideMenuButton!.GetGlobalRect().End);
         await Frames(2);
         List<string> menu = Enumerable.Range(0, _sideMenu!.ItemCount).Where(i => !_sideMenu.IsItemSeparator(i)).Select(i => _sideMenu.GetItemText(i)).ToList();
         bool menuTips = Enumerable.Range(0, _sideMenu.ItemCount).Where(i => !_sideMenu.IsItemSeparator(i)).All(i => _sideMenu.GetItemTooltip(i).Length > 0);
         _sideMenu.Hide();
         Check($"side by side: the right half's ⋯ (and its right-click) offers {string.Join(", ", menu)}, each with its tooltip",
             menu.SequenceEqual(new[] { "Fit both in their halves", "Turn together at the same scale", "Show its marks and measurements", "End side by side" }) && menuTips);
-        _sideClose.EmitSignal(BaseButton.SignalName.Pressed);
+        _sideClose!.EmitSignal(BaseButton.SignalName.Pressed);
         await Frames(3);
         await Settled();
         Check("side by side: × on the right's strip ends it: the view whole again with the scan on show framed in it, the other scan back among those kept ready",

@@ -211,6 +211,7 @@ public partial class BookmarksPanel : VBoxContainer
         top.AddChild(_add);
         _more = new MenuButton
         {
+            Name = "MoreButton",
             Text = "More ▾",
             Flat = false,
             FocusMode = FocusModeEnum.None,

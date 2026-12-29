@@ -63,7 +63,7 @@ public partial class ViewPanel : Control
     /// <summary>The person moved or resized it, and let go.</summary>
     public event Action<ViewPanel>? PlaceChanged;
     /// <summary>The person gave it a name of their own.</summary>
-    public event Action<ViewPanel>? Renamed;
+    public new event Action<ViewPanel>? Renamed;
     /// <summary>A click or tap on its view, at this spot of its view (VP-2): the window reads it with the panel's eye.</summary>
     public event Action<ViewPanel, Vector2>? Tapped;
     /// <summary>A double-click or double tap on its view, at this spot of its view.</summary>
@@ -345,7 +345,7 @@ public partial class ViewPanel : Control
             // the panel hands it to its own view itself and keeps it, so that only the panel zooms.
             if (e is InputEventMouseButton { ButtonIndex: MouseButton.WheelUp or MouseButton.WheelDown or MouseButton.WheelLeft or MouseButton.WheelRight })
             {
-                View.PushInput(e, inLocalCoords: true);
+                View!.PushInput(e, inLocalCoords: true);
                 Body.AcceptEvent();
                 return;
             }

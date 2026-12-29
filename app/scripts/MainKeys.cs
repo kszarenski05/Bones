@@ -253,6 +253,12 @@ public partial class Main
                     SetBindingItems(false);
                     return true;
                 }
+                // F1 is the help on what is under the pointer, whatever has the keys, an open menu included (MainHelp.cs).
+                if (IsHelpKey(key))
+                {
+                    Later(OpenHelpHere);
+                    return true;
+                }
                 if (_keys.Count == 0 || TypingNow() || _bar.IsOpen) return false;
                 string chord = ChordOf(key);
                 if (chord.Length == 0 || !_keys.TryGetValue(chord, out string? id)) return false;

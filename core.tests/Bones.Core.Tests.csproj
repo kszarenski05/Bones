@@ -11,4 +11,9 @@
   <ItemGroup>
     <ProjectReference Include="../core/Bones.Core.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- The jobs done before publishing, checked with the rest. -->
+    <Compile Include="../tools/publish/PackScans.cs" Link="Publish/PackScans.cs" />
+    <Compile Include="../tools/publish/WindowsZips.cs" Link="Publish/WindowsZips.cs" />
+  </ItemGroup>
 </Project>

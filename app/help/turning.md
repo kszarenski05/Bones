@@ -41,5 +41,6 @@ The bone's own directions are on the gyro ball at the top right of the view once
 ## Related topics
 
 - [The gyro ball](gyro-ball)
+- [Zooming, sliding and centring](moving)
+- [Named views and the turn buttons](named-views)
 - [Spin](spin)
-- [Curvature map](curvature-map)

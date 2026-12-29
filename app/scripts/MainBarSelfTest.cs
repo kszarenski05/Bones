@@ -27,7 +27,7 @@ public partial class Main
         ["Bookmarks"] = new[] { "Bookmark this view", "Next bookmark", "Previous bookmark", "Bookmarks 1 to 9", "-", "Find…" },
         ["Display"] = new[] { "# Panels", "Skeleton", "Bookmarks", "Study", "View and measurements", "Fold every panel", "# On the window", "Details under the title", "Gyro and light balls",
             "Turn buttons and Spin", "Hints on the view", "Explanations in the panels", "Tooltips", "# Look and feel", "Studio dark", "Text", "Full screen", "Put the window back as it started", "Preferences…" },
-        ["Help"] = new[] { "Help topics…", "Help on this item", "Keys and mouse", "Tooltips", "-", "Sources and licences…", "Licence and usage…", "About Bones" },
+        ["Help"] = new[] { "Tutorial…", "Help topics…", "Help on this item", "Keys and mouse", "Tooltips", "-", "Sources and licences…", "Licence and usage…", "About Bones" },
         ["Mark"] = new[] { "# Add", "Point", "Line", "Area", "Brush: paint the bone", "Note on the bone", "Landmark checklist", "Facts…", "# While placing", "Magnifier", "Finish", "Undo the last point", "Cancel",
             "# On the model", "Show names", "Cover the names", "Show attachments", "Show every feature", "Hide every feature" },
         ["Measure"] = new[] { "# Lengths", "Distance", "Board: length and breadth", "Height from a plane", "Height from a line", "# Angles", "Angle at a corner", "Angle between two lines",
@@ -100,7 +100,7 @@ public partial class Main
         Check("bar: Import a scan… is in the Scans menu while building content, and only then; the bone list has no button for it (D-111)",
             _bar.LinesOf(MenuScans).Any(l => l.Id == BarImport) == AuthoringEnabled() && !_leftDock.FindChildren("*", "Button", true, false).OfType<Button>().Any(b => b.Text == "Import a scan…"));
         Check("menus: a line whose action is still to come is greyed, and its tooltip says so",
-            new[] { (MenuThisScan, BarRename), (MenuHelp, BarHelpTopics) }.All(x => _bar.LinesOf(x.Item1).Single(l => l.Id == x.Item2) is { Disabled: true } line && line.Tip.StartsWith(NotReady)));
+            new[] { (MenuThisScan, BarRename), (MenuThisScan, BarDetails) }.All(x => _bar.LinesOf(x.Item1).Single(l => l.Id == x.Item2) is { Disabled: true } line && line.Tip.StartsWith(NotReady)));
         Check("menus: the keys are shown beside their lines",
             _bar.LinesOf(MenuView).Single(l => l.Id == BarStart).Key == "Home" && _bar.LinesOf(MenuBookmarks).Single(l => l.Id == BarFind).Key == "Ctrl+F"
             && _bar.LinesOf(MenuDisplay).Single(l => l.Id == BarSkeleton).Key == "Alt+1" && _bar.LinesOf(MenuModel).Single(l => l.Id == BarUndo).Key == "Ctrl+Z");

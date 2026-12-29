@@ -1,0 +1,230 @@
+{
+  "groups": [
+    {
+      "id": "skeleton",
+      "parent": null,
+      "order": 0
+    },
+    {
+      "id": "axial",
+      "parent": "skeleton",
+      "order": 1
+    },
+    {
+      "id": "skull",
+      "parent": "axial",
+      "order": 2
+    },
+    {
+      "id": "neurocranium",
+      "parent": "skull",
+      "order": 3
+    },
+    {
+      "id": "viscerocranium",
+      "parent": "skull",
+      "order": 4
+    },
+    {
+      "id": "ossicles",
+      "parent": "axial",
+      "order": 5
+    },
+    {
+      "id": "hyoid",
+      "parent": "axial",
+      "order": 6
+    },
+    {
+      "id": "vertebral_column",
+      "parent": "axial",
+      "order": 7
+    },
+    {
+      "id": "cervical",
+      "parent": "vertebral_column",
+      "order": 8
+    },
+    {
+      "id": "thoracic",
+      "parent": "vertebral_column",
+      "order": 9
+    },
+    {
+      "id": "lumbar",
+      "parent": "vertebral_column",
+      "order": 10
+    },
+    {
+      "id": "sacrococcygeal",
+      "parent": "vertebral_column",
+      "order": 11
+    },
+    {
+      "id": "thorax",
+      "parent": "axial",
+      "order": 12
+    },
+    {
+      "id": "ribs",
+      "parent": "thorax",
+      "order": 13
+    },
+    {
+      "id": "appendicular",
+      "parent": "skeleton",
+      "order": 14
+    },
+    {
+      "id": "upper_limb",
+      "parent": "appendicular",
+      "order": 15
+    },
+    {
+      "id": "shoulder_girdle",
+      "parent": "upper_limb",
+      "order": 16
+    },
+    {
+      "id": "arm",
+      "parent": "upper_limb",
+      "order": 17
+    },
+    {
+      "id": "hand",
+      "parent": "upper_limb",
+      "order": 18
+    },
+    {
+      "id": "carpals",
+      "parent": "hand",
+      "order": 19
+    },
+    {
+      "id": "metacarpals",
+      "parent": "hand",
+      "order": 20
+    },
+    {
+      "id": "hand_phalanges",
+      "parent": "hand",
+      "order": 21
+    },
+    {
+      "id": "lower_limb",
+      "parent": "appendicular",
+      "order": 22
+    },
+    {
+      "id": "pelvic_girdle",
+      "parent": "lower_limb",
+      "order": 23
+    },
+    {
+      "id": "leg",
+      "parent": "lower_limb",
+      "order": 24
+    },
+    {
+      "id": "foot",
+      "parent": "lower_limb",
+      "order": 25
+    },
+    {
+      "id": "tarsals",
+      "parent": "foot",
+      "order": 26
+    },
+    {
+      "id": "metatarsals",
+      "parent": "foot",
+      "order": 27
+    },
+    {
+      "id": "foot_phalanges",
+      "parent": "foot",
+      "order": 28
+    },
+    {
+      "id": "dentition",
+      "parent": null,
+      "order": 29
+    },
+    {
+      "id": "upper_teeth",
+      "parent": "dentition",
+      "order": 30
+    },
+    {
+      "id": "lower_teeth",
+      "parent": "dentition",
+      "order": 31
+    },
+    {
+      "id": "sets",
+      "parent": null,
+      "order": 32
+    },
+    {
+      "id": "pelvis",
+      "parent": "sets",
+      "order": 33
+    },
+    {
+      "id": "incisors",
+      "parent": "sets",
+      "order": 34
+    },
+    {
+      "id": "canines",
+      "parent": "sets",
+      "order": 35
+    },
+    {
+      "id": "premolars",
+      "parent": "sets",
+      "order": 36
+    },
+    {
+      "id": "molars",
+      "parent": "sets",
+      "order": 37
+    },
+    {
+      "id": "confused_carpals",
+      "parent": "sets",
+      "order": 38,
+      "confusable": true
+    },
+    {
+      "id": "confused_cuneiforms",
+      "parent": "sets",
+      "order": 39,
+      "confusable": true
+    },
+    {
+      "id": "confused_metacarpals_metatarsals",
+      "parent": "sets",
+      "order": 40,
+      "confusable": true
+    },
+    {
+      "id": "confused_vertebrae",
+      "parent": "sets",
+      "order": 41,
+      "confusable": true
+    },
+    {
+      "id": "confused_ribs",
+      "parent": "sets",
+      "order": 42,
+      "confusable": true
+    },
+    {
+      "id": "confused_molars",
+      "parent": "sets",
+      "order": 43,
+      "confusable": true
+    }
+  ]
+}

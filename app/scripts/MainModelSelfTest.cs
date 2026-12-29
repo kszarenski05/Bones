@@ -1659,7 +1659,7 @@ public partial class Main
             MenuChosen(DisplayReset);
             Check("display: putting the display back takes every aid off as well",
                 !_rig.Parallel && _surfaceMode == SurfaceMode.AsScanned && _backdrop == Backdrop.Dark && _meshes[0].MaterialOverride == asScanned && StateLineNow().Count == 0
-                && !_triangles && !_insideTint && !_edgeShading && !_scaleBarShown && _relief == Relief.Soft && MarkedParts(_subject) == 0 && !_scaleBar.Visible && !_edgeQuad.Visible && Mathf.IsEqualApprox(_environment.SsaoLightAffect, ReliefLook(Relief.Soft).LightAffect)
+                && !_triangles && !_insideTint && !_edgeShading && !_scaleBarShown && _relief == Relief.Soft && MarkedParts(_subject) == 0 && !_scaleBar.Visible && !_edgeQuad!.Visible && Mathf.IsEqualApprox(_environment.SsaoLightAffect, ReliefLook(Relief.Soft).LightAffect)
                 && !_directionMarksShown && !_directionMarks.Visible);
             _rig.ResetView(snap: true);
             await Frames(2);
@@ -1825,7 +1825,7 @@ public partial class Main
             Check("colour map: its key fits the window: the middle column still fits a 900-line window with it showing", _viewArea.GetParent<Control>().GetCombinedMinimumSize().Y <= 900f);
             Check("colour map: its shader leaves out what a slice cuts away, as the bone's does, and draws a hair nearer the eye than the bone",
                 MapShader().Code.Contains("bones_cut_away") && MapShader().Code.Contains("seen.z += lift"));
-            double mediumRadius = _mapDrawn.Radius;
+            double mediumRadius = _mapDrawn!.Radius;
             MenuChosen(DisplayMapBroad);
             await MapDrawn();
             Check($"colour map: broad detail measures over a larger patch ({_mapDrawn?.Radius:0.0} mm against {mediumRadius:0.0}), worked out afresh, still one over the radius on the ball; the choice is kept with the layout",
@@ -2074,47 +2074,18 @@ public partial class Main
             _handsOnAt = 0;
             LongWork.BackgroundHeld = false;
 
-            // ---- The advanced help's groundwork (R-61): its topics, and pictures made with everything but their subject hidden.
-            List<HelpTopics.Topic> helpTopics = HelpTopics.ReadFolder(HelpFolder());
-            Check($"help: the app reads its {helpTopics.Count} topics from its help folder, with no problems ({string.Join(", ", helpTopics.Select(t => t.Id))})",
-                helpTopics.Count >= 5 && HelpTopics.ProblemsAcross(helpTopics).Count == 0 && helpTopics.Any(t => t.Id == "turning") && helpTopics.Any(t => t.Id == "curvature-map"));
+            // ---- The help's pictures: everything but the subject hidden, and all of it back after. Every recipe is tried on the whole collection in the help's own part.
             List<string> notAlone = new();
-            bool snappedBone = false, snappedControl = false;
-            foreach (HelpTopics.Picture recipe in helpTopics.SelectMany(t => t.Pictures))
+            foreach (HelpTopics.Picture recipe in new[]
             {
-                ResetDisplay();
-                UseDisplayWords(recipe.Display.Where(w => w != "none"));
-                RefreshDisplayMenus();
-                if (_colourMap != ColourMap.None) await MapDrawn();
-                await Frames(2);
-                await OpenForHelpPicture(recipe.Open);
-                await Frames(2);
-                bool alone = HelpRecipeHidesTheRest(recipe, out string showedToo);
-                if (recipe.Open.Length > 0 && alone)
-                {
-                    HiddenForPicture hiddenNow = HideAllButSubject(recipe, out _);
-                    await Snapshot("help-3-opened-" + recipe.Name);
-                    ShowAgain(hiddenNow);
-                }
-                CloseAfterHelpPicture(recipe.Open);
-                await Frames(2);
-                if (!alone) notAlone.Add($"{recipe.Name}: {showedToo}");
-                if ((recipe.Subject == "bone" && !snappedBone) || (recipe.Subject == "control" && !snappedControl && recipe.Control == "ColourMapLegend"))
-                {
-                    HiddenForPicture hiddenNow = HideAllButSubject(recipe, out _);
-                    await Snapshot(recipe.Subject == "bone" ? "help-1-picture-of-the-bone-alone" : "help-2-picture-of-one-control-alone");
-                    ShowAgain(hiddenNow);
-                    snappedBone |= recipe.Subject == "bone";
-                    snappedControl |= recipe.Subject == "control";
-                }
-            }
-            ResetDisplay();
+                new HelpTopics.Picture { Name = "bone", Subject = "bone" }, new HelpTopics.Picture { Name = "with-marks", Subject = "bone", With = { "marks" } },
+                new HelpTopics.Picture { Name = "with-ball", Subject = "bone", With = { "GyroBall" } }, new HelpTopics.Picture { Name = "ball", Subject = "control", Control = "GyroBall" },
+                new HelpTopics.Picture { Name = "facts", Subject = "control", Control = "FactsPart" },
+            })
+                if (!HelpRecipeHidesTheRest(recipe, out string showedToo)) notAlone.Add($"{recipe.Name}: {showedToo}");
             await Frames(2);
-            Check($"help pictures: every topic's recipe hides everything but its subject (the scan alone, or the one control), and all comes back after{(notAlone.Count > 0 ? ": " + string.Join("; ", notAlone) : "")}",
+            Check($"help pictures: a recipe hides everything but its subject (the bone alone, the bone with its marks or a control over it, one control), and all comes back after{(notAlone.Count > 0 ? ": " + string.Join("; ", notAlone) : "")}",
                 notAlone.Count == 0 && GetNode<CanvasLayer>("Interface").Visible && _annotationLayer.Visible && _subject!.Visible && _gizmo.IsVisibleInTree() && _leftDock.IsVisibleInTree());
-            List<HelpTopics.Picture> opening = helpTopics.SelectMany(t => t.Pictures).Where(p => p.Open.Length > 0).ToList();
-            Check($"help pictures: a recipe that opens a part of the window (Facts, the attachments, the planner's Beyond names: {string.Join(", ", opening.Select(p => p.Name))}) has it closed after: the planner shut, the attachments off, the left edge as it was",
-                opening.Select(p => p.Open).Distinct().Count() == HelpTopics.Opens.Length && !_planOpen && !_attachmentsOn && _centreColumn.Visible && _rightDock.Visible && _helpLeftWas == null && _helpPinned == null && _helpFactsWas == null);
 
             // ---- Sections: a plane through the scan, the part on one side of it left undrawn.
             PopupMenu sectionMenu = _displayMenus[0].Section;

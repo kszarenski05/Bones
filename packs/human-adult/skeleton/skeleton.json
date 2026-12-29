@@ -1,0 +1,2259 @@
+{
+ "schema": 1,
+ "kind": "generic",
+ "about": "A generic skeleton: a map of the whole skeleton and a board for its puzzles, made from a reference model, not from bone. It is never listed, studied or measured as a scan.",
+ "file": "skeleton.glb",
+ "units": "m",
+ "axes": "Y up, the body facing +Z, its left +X",
+ "source": "BodyParts3D 4.0, the Database Center for Life Science (DBCLS), Research Organization of Information and Systems, Japan: an adult male reference model built from MRI",
+ "sourcePage": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html",
+ "licence": "CC BY 4.0",
+ "licencePage": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+ "credit": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+ "changes": [
+  "Millimetres to metres; Z up and the body facing -Y to Y up and the body facing +Z.",
+  "Each bone's vertices about its middle, its node placed there, so that it stands where the source has it.",
+  "Loose slivers beside a bone (pieces of fewer than 30 faces and under 1% of it) dropped.",
+  "One of the hyoid's two identical meshes; the sternum's three meshes (manubrium, body, xiphoid process) as one bone.",
+  "The sacrum's mesh cut in two at the sacrococcygeal joint, the sacrum and the coccyx, each piece closed where it was cut."
+ ],
+ "missingAt": "Where a missing bone would sit, for a ring drawn round it on the map: the ear ossicles in the middle ear, placed on the temporal bone's box; a third molar one tooth's step behind the second molar. Not bone, and not a model of it.",
+ "bones": [
+  {
+   "bone": "frontal",
+   "status": "present",
+   "node": "frontal",
+   "source": [
+    "FJ3200"
+   ],
+   "fma": "FMA52734"
+  },
+  {
+   "bone": "occipital",
+   "status": "present",
+   "node": "occipital",
+   "source": [
+    "FJ3309"
+   ],
+   "fma": "FMA52735"
+  },
+  {
+   "bone": "sphenoid",
+   "status": "present",
+   "node": "sphenoid",
+   "source": [
+    "FJ3394"
+   ],
+   "fma": "FMA52736"
+  },
+  {
+   "bone": "ethmoid",
+   "status": "present",
+   "node": "ethmoid",
+   "source": [
+    "FJ3199"
+   ],
+   "fma": "FMA52740"
+  },
+  {
+   "bone": "parietal_l",
+   "status": "present",
+   "node": "parietal_l",
+   "source": [
+    "FJ3274"
+   ],
+   "fma": "FMA52789"
+  },
+  {
+   "bone": "parietal_r",
+   "status": "present",
+   "node": "parietal_r",
+   "source": [
+    "FJ3380"
+   ],
+   "fma": "FMA52788"
+  },
+  {
+   "bone": "temporal_l",
+   "status": "present",
+   "node": "temporal_l",
+   "source": [
+    "FJ3281"
+   ],
+   "fma": "FMA52739"
+  },
+  {
+   "bone": "temporal_r",
+   "status": "present",
+   "node": "temporal_r",
+   "source": [
+    "FJ3386"
+   ],
+   "fma": "FMA52738"
+  },
+  {
+   "bone": "mandible",
+   "status": "present",
+   "node": "mandible",
+   "source": [
+    "FJ3289"
+   ],
+   "fma": "FMA52748"
+  },
+  {
+   "bone": "vomer",
+   "status": "present",
+   "node": "vomer",
+   "source": [
+    "FJ3395"
+   ],
+   "fma": "FMA9710"
+  },
+  {
+   "bone": "maxilla_l",
+   "status": "present",
+   "node": "maxilla_l",
+   "source": [
+    "FJ3269"
+   ],
+   "fma": "FMA53650"
+  },
+  {
+   "bone": "maxilla_r",
+   "status": "present",
+   "node": "maxilla_r",
+   "source": [
+    "FJ3375"
+   ],
+   "fma": "FMA53649"
+  },
+  {
+   "bone": "zygomatic_l",
+   "status": "present",
+   "node": "zygomatic_l",
+   "source": [
+    "FJ3287"
+   ],
+   "fma": "FMA52893"
+  },
+  {
+   "bone": "zygomatic_r",
+   "status": "present",
+   "node": "zygomatic_r",
+   "source": [
+    "FJ3392"
+   ],
+   "fma": "FMA52892"
+  },
+  {
+   "bone": "nasal_l",
+   "status": "present",
+   "node": "nasal_l",
+   "source": [
+    "FJ3272"
+   ],
+   "fma": "FMA53648"
+  },
+  {
+   "bone": "nasal_r",
+   "status": "present",
+   "node": "nasal_r",
+   "source": [
+    "FJ3378"
+   ],
+   "fma": "FMA53647"
+  },
+  {
+   "bone": "lacrimal_l",
+   "status": "present",
+   "node": "lacrimal_l",
+   "source": [
+    "FJ3265"
+   ],
+   "fma": "FMA53646"
+  },
+  {
+   "bone": "lacrimal_r",
+   "status": "present",
+   "node": "lacrimal_r",
+   "source": [
+    "FJ3371"
+   ],
+   "fma": "FMA53645"
+  },
+  {
+   "bone": "palatine_l",
+   "status": "present",
+   "node": "palatine_l",
+   "source": [
+    "FJ3273"
+   ],
+   "fma": "FMA53656"
+  },
+  {
+   "bone": "palatine_r",
+   "status": "present",
+   "node": "palatine_r",
+   "source": [
+    "FJ3379"
+   ],
+   "fma": "FMA53655"
+  },
+  {
+   "bone": "inferior_nasal_concha_l",
+   "status": "present",
+   "node": "inferior_nasal_concha_l",
+   "source": [
+    "FJ3263"
+   ],
+   "fma": "FMA54738"
+  },
+  {
+   "bone": "inferior_nasal_concha_r",
+   "status": "present",
+   "node": "inferior_nasal_concha_r",
+   "source": [
+    "FJ3369"
+   ],
+   "fma": "FMA54737"
+  },
+  {
+   "bone": "malleus_l",
+   "status": "missing",
+   "why": "The source has no ear ossicles, and none are inside its temporal bones.",
+   "at": [
+    0.0482,
+    1.50055,
+    0.08432
+   ]
+  },
+  {
+   "bone": "malleus_r",
+   "status": "missing",
+   "why": "The source has no ear ossicles, and none are inside its temporal bones.",
+   "at": [
+    -0.04947,
+    1.50064,
+    0.08437
+   ]
+  },
+  {
+   "bone": "incus_l",
+   "status": "missing",
+   "why": "The source has no ear ossicles, and none are inside its temporal bones.",
+   "at": [
+    0.04576,
+    1.50055,
+    0.08432
+   ]
+  },
+  {
+   "bone": "incus_r",
+   "status": "missing",
+   "why": "The source has no ear ossicles, and none are inside its temporal bones.",
+   "at": [
+    -0.04702,
+    1.50064,
+    0.08437
+   ]
+  },
+  {
+   "bone": "stapes_l",
+   "status": "missing",
+   "why": "The source has no ear ossicles, and none are inside its temporal bones.",
+   "at": [
+    0.04332,
+    1.50055,
+    0.08432
+   ]
+  },
+  {
+   "bone": "stapes_r",
+   "status": "missing",
+   "why": "The source has no ear ossicles, and none are inside its temporal bones.",
+   "at": [
+    -0.04457,
+    1.50064,
+    0.08437
+   ]
+  },
+  {
+   "bone": "hyoid",
+   "status": "present",
+   "node": "hyoid",
+   "source": [
+    "FJ2772"
+   ],
+   "fma": "FMA52749",
+   "note": "The source has it twice over (FJ2772.obj, FJ3201.obj, identical): FJ2772.obj is used."
+  },
+  {
+   "bone": "c1_atlas",
+   "status": "present",
+   "node": "c1_atlas",
+   "source": [
+    "FJ3176"
+   ],
+   "fma": "FMA12519"
+  },
+  {
+   "bone": "c2_axis",
+   "status": "present",
+   "node": "c2_axis",
+   "source": [
+    "FJ3177"
+   ],
+   "fma": "FMA12520"
+  },
+  {
+   "bone": "c3",
+   "status": "present",
+   "node": "c3",
+   "source": [
+    "FJ3161"
+   ],
+   "fma": "FMA12521"
+  },
+  {
+   "bone": "c4",
+   "status": "present",
+   "node": "c4",
+   "source": [
+    "FJ3164"
+   ],
+   "fma": "FMA12522"
+  },
+  {
+   "bone": "c5",
+   "status": "present",
+   "node": "c5",
+   "source": [
+    "FJ3167"
+   ],
+   "fma": "FMA12523"
+  },
+  {
+   "bone": "c6",
+   "status": "present",
+   "node": "c6",
+   "source": [
+    "FJ3170"
+   ],
+   "fma": "FMA12524"
+  },
+  {
+   "bone": "c7",
+   "status": "present",
+   "node": "c7",
+   "source": [
+    "FJ3172"
+   ],
+   "fma": "FMA12525"
+  },
+  {
+   "bone": "t1",
+   "status": "present",
+   "node": "t1",
+   "source": [
+    "FJ3158"
+   ],
+   "fma": "FMA9165"
+  },
+  {
+   "bone": "t2",
+   "status": "present",
+   "node": "t2",
+   "source": [
+    "FJ3160"
+   ],
+   "fma": "FMA9187"
+  },
+  {
+   "bone": "t3",
+   "status": "present",
+   "node": "t3",
+   "source": [
+    "FJ3163"
+   ],
+   "fma": "FMA9209"
+  },
+  {
+   "bone": "t4",
+   "status": "present",
+   "node": "t4",
+   "source": [
+    "FJ3166"
+   ],
+   "fma": "FMA9248"
+  },
+  {
+   "bone": "t5",
+   "status": "present",
+   "node": "t5",
+   "source": [
+    "FJ3169"
+   ],
+   "fma": "FMA9922"
+  },
+  {
+   "bone": "t6",
+   "status": "present",
+   "node": "t6",
+   "source": [
+    "FJ3171"
+   ],
+   "fma": "FMA9945"
+  },
+  {
+   "bone": "t7",
+   "status": "present",
+   "node": "t7",
+   "source": [
+    "FJ3173"
+   ],
+   "fma": "FMA9968"
+  },
+  {
+   "bone": "t8",
+   "status": "present",
+   "node": "t8",
+   "source": [
+    "FJ3174"
+   ],
+   "fma": "FMA9991"
+  },
+  {
+   "bone": "t9",
+   "status": "present",
+   "node": "t9",
+   "source": [
+    "FJ3175"
+   ],
+   "fma": "FMA10014"
+  },
+  {
+   "bone": "t10",
+   "status": "present",
+   "node": "t10",
+   "source": [
+    "FJ3154"
+   ],
+   "fma": "FMA10037"
+  },
+  {
+   "bone": "t11",
+   "status": "present",
+   "node": "t11",
+   "source": [
+    "FJ3155"
+   ],
+   "fma": "FMA10059"
+  },
+  {
+   "bone": "t12",
+   "status": "present",
+   "node": "t12",
+   "source": [
+    "FJ3156"
+   ],
+   "fma": "FMA10081"
+  },
+  {
+   "bone": "l1",
+   "status": "present",
+   "node": "l1",
+   "source": [
+    "FJ3157"
+   ],
+   "fma": "FMA13072"
+  },
+  {
+   "bone": "l2",
+   "status": "present",
+   "node": "l2",
+   "source": [
+    "FJ3159"
+   ],
+   "fma": "FMA13073"
+  },
+  {
+   "bone": "l3",
+   "status": "present",
+   "node": "l3",
+   "source": [
+    "FJ3162"
+   ],
+   "fma": "FMA13074"
+  },
+  {
+   "bone": "l4",
+   "status": "present",
+   "node": "l4",
+   "source": [
+    "FJ3165"
+   ],
+   "fma": "FMA13075"
+  },
+  {
+   "bone": "l5",
+   "status": "present",
+   "node": "l5",
+   "source": [
+    "FJ3168"
+   ],
+   "fma": "FMA13076"
+  },
+  {
+   "bone": "sacrum",
+   "status": "present",
+   "node": "sacrum",
+   "source": [
+    "FJ3393"
+   ],
+   "fma": "FMA16202",
+   "note": "The source's sacrum carries the coccyx below its apex: cut there at the sacrococcygeal joint, each piece closed where it was cut."
+  },
+  {
+   "bone": "coccyx",
+   "status": "present",
+   "node": "coccyx",
+   "source": [
+    "FJ3393"
+   ],
+   "fma": "FMA20229",
+   "note": "Cut from the source's sacrum at the sacrococcygeal joint, each piece closed where it was cut."
+  },
+  {
+   "bone": "sternum",
+   "status": "present",
+   "node": "sternum",
+   "source": [
+    "FJ3290",
+    "FJ3178",
+    "FJ3153"
+   ],
+   "fma": "FMA7486",
+   "note": "In the source as 3 meshes (Manubrium, Body of sternum, Xiphoid process): drawn as one bone."
+  },
+  {
+   "bone": "rib_1_l",
+   "status": "present",
+   "node": "rib_1_l",
+   "source": [
+    "FJ3228"
+   ],
+   "fma": "FMA7987"
+  },
+  {
+   "bone": "rib_1_r",
+   "status": "present",
+   "node": "rib_1_r",
+   "source": [
+    "FJ3334"
+   ],
+   "fma": "FMA7857"
+  },
+  {
+   "bone": "rib_2_l",
+   "status": "present",
+   "node": "rib_2_l",
+   "source": [
+    "FJ3229"
+   ],
+   "fma": "FMA8012"
+  },
+  {
+   "bone": "rib_2_r",
+   "status": "present",
+   "node": "rib_2_r",
+   "source": [
+    "FJ3336"
+   ],
+   "fma": "FMA7882"
+  },
+  {
+   "bone": "rib_3_l",
+   "status": "present",
+   "node": "rib_3_l",
+   "source": [
+    "FJ3230"
+   ],
+   "fma": "FMA8039"
+  },
+  {
+   "bone": "rib_3_r",
+   "status": "present",
+   "node": "rib_3_r",
+   "source": [
+    "FJ3338"
+   ],
+   "fma": "FMA7909"
+  },
+  {
+   "bone": "rib_4_l",
+   "status": "present",
+   "node": "rib_4_l",
+   "source": [
+    "FJ3231"
+   ],
+   "fma": "FMA8148"
+  },
+  {
+   "bone": "rib_4_r",
+   "status": "present",
+   "node": "rib_4_r",
+   "source": [
+    "FJ3340"
+   ],
+   "fma": "FMA7957"
+  },
+  {
+   "bone": "rib_5_l",
+   "status": "present",
+   "node": "rib_5_l",
+   "source": [
+    "FJ3232"
+   ],
+   "fma": "FMA8093"
+  },
+  {
+   "bone": "rib_5_r",
+   "status": "present",
+   "node": "rib_5_r",
+   "source": [
+    "FJ3342"
+   ],
+   "fma": "FMA8066"
+  },
+  {
+   "bone": "rib_6_l",
+   "status": "present",
+   "node": "rib_6_l",
+   "source": [
+    "FJ3233"
+   ],
+   "fma": "FMA8202"
+  },
+  {
+   "bone": "rib_6_r",
+   "status": "present",
+   "node": "rib_6_r",
+   "source": [
+    "FJ3344"
+   ],
+   "fma": "FMA8175"
+  },
+  {
+   "bone": "rib_7_l",
+   "status": "present",
+   "node": "rib_7_l",
+   "source": [
+    "FJ3234"
+   ],
+   "fma": "FMA8256"
+  },
+  {
+   "bone": "rib_7_r",
+   "status": "present",
+   "node": "rib_7_r",
+   "source": [
+    "FJ3346"
+   ],
+   "fma": "FMA8229"
+  },
+  {
+   "bone": "rib_8_l",
+   "status": "present",
+   "node": "rib_8_l",
+   "source": [
+    "FJ3235"
+   ],
+   "fma": "FMA8310"
+  },
+  {
+   "bone": "rib_8_r",
+   "status": "present",
+   "node": "rib_8_r",
+   "source": [
+    "FJ3347"
+   ],
+   "fma": "FMA8283"
+  },
+  {
+   "bone": "rib_9_l",
+   "status": "present",
+   "node": "rib_9_l",
+   "source": [
+    "FJ3236"
+   ],
+   "fma": "FMA8391"
+  },
+  {
+   "bone": "rib_9_r",
+   "status": "present",
+   "node": "rib_9_r",
+   "source": [
+    "FJ3348"
+   ],
+   "fma": "FMA8364"
+  },
+  {
+   "bone": "rib_10_l",
+   "status": "present",
+   "node": "rib_10_l",
+   "source": [
+    "FJ3225"
+   ],
+   "fma": "FMA8472"
+  },
+  {
+   "bone": "rib_10_r",
+   "status": "present",
+   "node": "rib_10_r",
+   "source": [
+    "FJ3330"
+   ],
+   "fma": "FMA8445"
+  },
+  {
+   "bone": "rib_11_l",
+   "status": "present",
+   "node": "rib_11_l",
+   "source": [
+    "FJ3226"
+   ],
+   "fma": "FMA8532"
+  },
+  {
+   "bone": "rib_11_r",
+   "status": "present",
+   "node": "rib_11_r",
+   "source": [
+    "FJ3331"
+   ],
+   "fma": "FMA8531"
+  },
+  {
+   "bone": "rib_12_l",
+   "status": "present",
+   "node": "rib_12_l",
+   "source": [
+    "FJ3227"
+   ],
+   "fma": "FMA8534"
+  },
+  {
+   "bone": "rib_12_r",
+   "status": "present",
+   "node": "rib_12_r",
+   "source": [
+    "FJ3332"
+   ],
+   "fma": "FMA8533"
+  },
+  {
+   "bone": "clavicle_l",
+   "status": "present",
+   "node": "clavicle_l",
+   "source": [
+    "FJ3237"
+   ],
+   "fma": "FMA13323"
+  },
+  {
+   "bone": "clavicle_r",
+   "status": "present",
+   "node": "clavicle_r",
+   "source": [
+    "FJ3362"
+   ],
+   "fma": "FMA13322"
+  },
+  {
+   "bone": "scapula_l",
+   "status": "present",
+   "node": "scapula_l",
+   "source": [
+    "FJ3279"
+   ],
+   "fma": "FMA13396"
+  },
+  {
+   "bone": "scapula_r",
+   "status": "present",
+   "node": "scapula_r",
+   "source": [
+    "FJ3384"
+   ],
+   "fma": "FMA13395"
+  },
+  {
+   "bone": "humerus_l",
+   "status": "present",
+   "node": "humerus_l",
+   "source": [
+    "FJ3262"
+   ],
+   "fma": "FMA23131"
+  },
+  {
+   "bone": "humerus_r",
+   "status": "present",
+   "node": "humerus_r",
+   "source": [
+    "FJ3368"
+   ],
+   "fma": "FMA23130"
+  },
+  {
+   "bone": "radius_l",
+   "status": "present",
+   "node": "radius_l",
+   "source": [
+    "FJ3277"
+   ],
+   "fma": "FMA23465"
+  },
+  {
+   "bone": "radius_r",
+   "status": "present",
+   "node": "radius_r",
+   "source": [
+    "FJ3349"
+   ],
+   "fma": "FMA23464"
+  },
+  {
+   "bone": "ulna_l",
+   "status": "present",
+   "node": "ulna_l",
+   "source": [
+    "FJ3286"
+   ],
+   "fma": "FMA23468"
+  },
+  {
+   "bone": "ulna_r",
+   "status": "present",
+   "node": "ulna_r",
+   "source": [
+    "FJ3391"
+   ],
+   "fma": "FMA23467"
+  },
+  {
+   "bone": "scaphoid_l",
+   "status": "present",
+   "node": "scaphoid_l",
+   "source": [
+    "FJ3278"
+   ],
+   "fma": "FMA24436"
+  },
+  {
+   "bone": "scaphoid_r",
+   "status": "present",
+   "node": "scaphoid_r",
+   "source": [
+    "FJ3383"
+   ],
+   "fma": "FMA24435"
+  },
+  {
+   "bone": "lunate_l",
+   "status": "present",
+   "node": "lunate_l",
+   "source": [
+    "FJ3268"
+   ],
+   "fma": "FMA24438"
+  },
+  {
+   "bone": "lunate_r",
+   "status": "present",
+   "node": "lunate_r",
+   "source": [
+    "FJ3374"
+   ],
+   "fma": "FMA24437"
+  },
+  {
+   "bone": "triquetrum_l",
+   "status": "present",
+   "node": "triquetrum_l",
+   "source": [
+    "FJ3285"
+   ],
+   "fma": "FMA24440"
+  },
+  {
+   "bone": "triquetrum_r",
+   "status": "present",
+   "node": "triquetrum_r",
+   "source": [
+    "FJ3390"
+   ],
+   "fma": "FMA24439"
+  },
+  {
+   "bone": "pisiform_l",
+   "status": "present",
+   "node": "pisiform_l",
+   "source": [
+    "FJ3276"
+   ],
+   "fma": "FMA24442"
+  },
+  {
+   "bone": "pisiform_r",
+   "status": "present",
+   "node": "pisiform_r",
+   "source": [
+    "FJ3382"
+   ],
+   "fma": "FMA24441"
+  },
+  {
+   "bone": "trapezium_l",
+   "status": "present",
+   "node": "trapezium_l",
+   "source": [
+    "FJ3283"
+   ],
+   "fma": "FMA24444"
+  },
+  {
+   "bone": "trapezium_r",
+   "status": "present",
+   "node": "trapezium_r",
+   "source": [
+    "FJ3388"
+   ],
+   "fma": "FMA24443"
+  },
+  {
+   "bone": "trapezoid_l",
+   "status": "present",
+   "node": "trapezoid_l",
+   "source": [
+    "FJ3284"
+   ],
+   "fma": "FMA24445"
+  },
+  {
+   "bone": "trapezoid_r",
+   "status": "present",
+   "node": "trapezoid_r",
+   "source": [
+    "FJ3389"
+   ],
+   "fma": "FMA23725"
+  },
+  {
+   "bone": "capitate_l",
+   "status": "present",
+   "node": "capitate_l",
+   "source": [
+    "FJ3257"
+   ],
+   "fma": "FMA24447"
+  },
+  {
+   "bone": "capitate_r",
+   "status": "present",
+   "node": "capitate_r",
+   "source": [
+    "FJ3361"
+   ],
+   "fma": "FMA24446"
+  },
+  {
+   "bone": "hamate_l",
+   "status": "present",
+   "node": "hamate_l",
+   "source": [
+    "FJ3261"
+   ],
+   "fma": "FMA24449"
+  },
+  {
+   "bone": "hamate_r",
+   "status": "present",
+   "node": "hamate_r",
+   "source": [
+    "FJ3367"
+   ],
+   "fma": "FMA24448"
+  },
+  {
+   "bone": "metacarpal_1_l",
+   "status": "present",
+   "node": "metacarpal_1_l",
+   "source": [
+    "FJ3240"
+   ],
+   "fma": "FMA24465"
+  },
+  {
+   "bone": "metacarpal_1_r",
+   "status": "present",
+   "node": "metacarpal_1_r",
+   "source": [
+    "FJ3350"
+   ],
+   "fma": "FMA24464"
+  },
+  {
+   "bone": "metacarpal_2_l",
+   "status": "present",
+   "node": "metacarpal_2_l",
+   "source": [
+    "FJ3243"
+   ],
+   "fma": "FMA24467"
+  },
+  {
+   "bone": "metacarpal_2_r",
+   "status": "present",
+   "node": "metacarpal_2_r",
+   "source": [
+    "FJ3352"
+   ],
+   "fma": "FMA24466"
+  },
+  {
+   "bone": "metacarpal_3_l",
+   "status": "present",
+   "node": "metacarpal_3_l",
+   "source": [
+    "FJ3246"
+   ],
+   "fma": "FMA24469"
+  },
+  {
+   "bone": "metacarpal_3_r",
+   "status": "present",
+   "node": "metacarpal_3_r",
+   "source": [
+    "FJ3354"
+   ],
+   "fma": "FMA24468"
+  },
+  {
+   "bone": "metacarpal_4_l",
+   "status": "present",
+   "node": "metacarpal_4_l",
+   "source": [
+    "FJ3249"
+   ],
+   "fma": "FMA24471"
+  },
+  {
+   "bone": "metacarpal_4_r",
+   "status": "present",
+   "node": "metacarpal_4_r",
+   "source": [
+    "FJ3356"
+   ],
+   "fma": "FMA24470"
+  },
+  {
+   "bone": "metacarpal_5_l",
+   "status": "present",
+   "node": "metacarpal_5_l",
+   "source": [
+    "FJ3252"
+   ],
+   "fma": "FMA24473"
+  },
+  {
+   "bone": "metacarpal_5_r",
+   "status": "present",
+   "node": "metacarpal_5_r",
+   "source": [
+    "FJ3358"
+   ],
+   "fma": "FMA24472"
+  },
+  {
+   "bone": "hand_proximal_phalanx_1_l",
+   "status": "present",
+   "node": "hand_proximal_phalanx_1_l",
+   "source": [
+    "FJ3318"
+   ],
+   "fma": "FMA65470"
+  },
+  {
+   "bone": "hand_proximal_phalanx_1_r",
+   "status": "present",
+   "node": "hand_proximal_phalanx_1_r",
+   "source": [
+    "FJ3327"
+   ],
+   "fma": "FMA24450"
+  },
+  {
+   "bone": "hand_proximal_phalanx_2_l",
+   "status": "present",
+   "node": "hand_proximal_phalanx_2_l",
+   "source": [
+    "FJ3313"
+   ],
+   "fma": "FMA71915"
+  },
+  {
+   "bone": "hand_proximal_phalanx_2_r",
+   "status": "present",
+   "node": "hand_proximal_phalanx_2_r",
+   "source": [
+    "FJ3322"
+   ],
+   "fma": "FMA24451"
+  },
+  {
+   "bone": "hand_proximal_phalanx_3_l",
+   "status": "present",
+   "node": "hand_proximal_phalanx_3_l",
+   "source": [
+    "FJ3316"
+   ],
+   "fma": "FMA71908"
+  },
+  {
+   "bone": "hand_proximal_phalanx_3_r",
+   "status": "present",
+   "node": "hand_proximal_phalanx_3_r",
+   "source": [
+    "FJ3325"
+   ],
+   "fma": "FMA24452"
+  },
+  {
+   "bone": "hand_proximal_phalanx_4_l",
+   "status": "present",
+   "node": "hand_proximal_phalanx_4_l",
+   "source": [
+    "FJ3317"
+   ],
+   "fma": "FMA71916"
+  },
+  {
+   "bone": "hand_proximal_phalanx_4_r",
+   "status": "present",
+   "node": "hand_proximal_phalanx_4_r",
+   "source": [
+    "FJ3326"
+   ],
+   "fma": "FMA24453"
+  },
+  {
+   "bone": "hand_proximal_phalanx_5_l",
+   "status": "present",
+   "node": "hand_proximal_phalanx_5_l",
+   "source": [
+    "FJ3314"
+   ],
+   "fma": "FMA66791"
+  },
+  {
+   "bone": "hand_proximal_phalanx_5_r",
+   "status": "present",
+   "node": "hand_proximal_phalanx_5_r",
+   "source": [
+    "FJ3323"
+   ],
+   "fma": "FMA24454"
+  },
+  {
+   "bone": "hand_middle_phalanx_2_l",
+   "status": "present",
+   "node": "hand_middle_phalanx_2_l",
+   "source": [
+    "FJ3296"
+   ],
+   "fma": "FMA23938"
+  },
+  {
+   "bone": "hand_middle_phalanx_2_r",
+   "status": "present",
+   "node": "hand_middle_phalanx_2_r",
+   "source": [
+    "FJ3303"
+   ],
+   "fma": "FMA24455"
+  },
+  {
+   "bone": "hand_middle_phalanx_3_l",
+   "status": "present",
+   "node": "hand_middle_phalanx_3_l",
+   "source": [
+    "FJ3299"
+   ],
+   "fma": "FMA23940"
+  },
+  {
+   "bone": "hand_middle_phalanx_3_r",
+   "status": "present",
+   "node": "hand_middle_phalanx_3_r",
+   "source": [
+    "FJ3306"
+   ],
+   "fma": "FMA24456"
+  },
+  {
+   "bone": "hand_middle_phalanx_4_l",
+   "status": "present",
+   "node": "hand_middle_phalanx_4_l",
+   "source": [
+    "FJ3291"
+   ],
+   "fma": "FMA23942"
+  },
+  {
+   "bone": "hand_middle_phalanx_4_r",
+   "status": "present",
+   "node": "hand_middle_phalanx_4_r",
+   "source": [
+    "FJ3292"
+   ],
+   "fma": "FMA24457"
+  },
+  {
+   "bone": "hand_middle_phalanx_5_l",
+   "status": "present",
+   "node": "hand_middle_phalanx_5_l",
+   "source": [
+    "FJ3297"
+   ],
+   "fma": "FMA23944"
+  },
+  {
+   "bone": "hand_middle_phalanx_5_r",
+   "status": "present",
+   "node": "hand_middle_phalanx_5_r",
+   "source": [
+    "FJ3304"
+   ],
+   "fma": "FMA24458"
+  },
+  {
+   "bone": "hand_distal_phalanx_1_l",
+   "status": "present",
+   "node": "hand_distal_phalanx_1_l",
+   "source": [
+    "FJ3188"
+   ],
+   "fma": "FMA23951"
+  },
+  {
+   "bone": "hand_distal_phalanx_1_r",
+   "status": "present",
+   "node": "hand_distal_phalanx_1_r",
+   "source": [
+    "FJ3198"
+   ],
+   "fma": "FMA24459"
+  },
+  {
+   "bone": "hand_distal_phalanx_2_l",
+   "status": "present",
+   "node": "hand_distal_phalanx_2_l",
+   "source": [
+    "FJ3183"
+   ],
+   "fma": "FMA23953"
+  },
+  {
+   "bone": "hand_distal_phalanx_2_r",
+   "status": "present",
+   "node": "hand_distal_phalanx_2_r",
+   "source": [
+    "FJ3193"
+   ],
+   "fma": "FMA24460"
+  },
+  {
+   "bone": "hand_distal_phalanx_3_l",
+   "status": "present",
+   "node": "hand_distal_phalanx_3_l",
+   "source": [
+    "FJ3186"
+   ],
+   "fma": "FMA23955"
+  },
+  {
+   "bone": "hand_distal_phalanx_3_r",
+   "status": "present",
+   "node": "hand_distal_phalanx_3_r",
+   "source": [
+    "FJ3196"
+   ],
+   "fma": "FMA24461"
+  },
+  {
+   "bone": "hand_distal_phalanx_4_l",
+   "status": "present",
+   "node": "hand_distal_phalanx_4_l",
+   "source": [
+    "FJ3187"
+   ],
+   "fma": "FMA23957"
+  },
+  {
+   "bone": "hand_distal_phalanx_4_r",
+   "status": "present",
+   "node": "hand_distal_phalanx_4_r",
+   "source": [
+    "FJ3197"
+   ],
+   "fma": "FMA24462"
+  },
+  {
+   "bone": "hand_distal_phalanx_5_l",
+   "status": "present",
+   "node": "hand_distal_phalanx_5_l",
+   "source": [
+    "FJ3184"
+   ],
+   "fma": "FMA23959"
+  },
+  {
+   "bone": "hand_distal_phalanx_5_r",
+   "status": "present",
+   "node": "hand_distal_phalanx_5_r",
+   "source": [
+    "FJ3194"
+   ],
+   "fma": "FMA24463"
+  },
+  {
+   "bone": "hip_bone_l",
+   "status": "present",
+   "node": "hip_bone_l",
+   "source": [
+    "FJ3288"
+   ],
+   "fma": "FMA16587"
+  },
+  {
+   "bone": "hip_bone_r",
+   "status": "present",
+   "node": "hip_bone_r",
+   "source": [
+    "FJ3152"
+   ],
+   "fma": "FMA16586"
+  },
+  {
+   "bone": "femur_l",
+   "status": "present",
+   "node": "femur_l",
+   "source": [
+    "FJ3259"
+   ],
+   "fma": "FMA24475"
+  },
+  {
+   "bone": "femur_r",
+   "status": "present",
+   "node": "femur_r",
+   "source": [
+    "FJ3365"
+   ],
+   "fma": "FMA24474"
+  },
+  {
+   "bone": "patella_l",
+   "status": "present",
+   "node": "patella_l",
+   "source": [
+    "FJ3275"
+   ],
+   "fma": "FMA24487"
+  },
+  {
+   "bone": "patella_r",
+   "status": "present",
+   "node": "patella_r",
+   "source": [
+    "FJ3381"
+   ],
+   "fma": "FMA24486"
+  },
+  {
+   "bone": "tibia_l",
+   "status": "present",
+   "node": "tibia_l",
+   "source": [
+    "FJ3282"
+   ],
+   "fma": "FMA24478"
+  },
+  {
+   "bone": "tibia_r",
+   "status": "present",
+   "node": "tibia_r",
+   "source": [
+    "FJ3387"
+   ],
+   "fma": "FMA24477"
+  },
+  {
+   "bone": "fibula_l",
+   "status": "present",
+   "node": "fibula_l",
+   "source": [
+    "FJ3260"
+   ],
+   "fma": "FMA24481"
+  },
+  {
+   "bone": "fibula_r",
+   "status": "present",
+   "node": "fibula_r",
+   "source": [
+    "FJ3366"
+   ],
+   "fma": "FMA24480"
+  },
+  {
+   "bone": "talus_l",
+   "status": "present",
+   "node": "talus_l",
+   "source": [
+    "FJ3280"
+   ],
+   "fma": "FMA24483"
+  },
+  {
+   "bone": "talus_r",
+   "status": "present",
+   "node": "talus_r",
+   "source": [
+    "FJ3385"
+   ],
+   "fma": "FMA24482"
+  },
+  {
+   "bone": "calcaneus_l",
+   "status": "present",
+   "node": "calcaneus_l",
+   "source": [
+    "FJ3256"
+   ],
+   "fma": "FMA24498"
+  },
+  {
+   "bone": "calcaneus_r",
+   "status": "present",
+   "node": "calcaneus_r",
+   "source": [
+    "FJ3360"
+   ],
+   "fma": "FMA24497"
+  },
+  {
+   "bone": "navicular_l",
+   "status": "present",
+   "node": "navicular_l",
+   "source": [
+    "FJ3307"
+   ],
+   "fma": "FMA24501"
+  },
+  {
+   "bone": "navicular_r",
+   "status": "present",
+   "node": "navicular_r",
+   "source": [
+    "FJ3308"
+   ],
+   "fma": "FMA24500"
+  },
+  {
+   "bone": "cuboid_l",
+   "status": "present",
+   "node": "cuboid_l",
+   "source": [
+    "FJ3258"
+   ],
+   "fma": "FMA24529"
+  },
+  {
+   "bone": "cuboid_r",
+   "status": "present",
+   "node": "cuboid_r",
+   "source": [
+    "FJ3364"
+   ],
+   "fma": "FMA24528"
+  },
+  {
+   "bone": "medial_cuneiform_l",
+   "status": "present",
+   "node": "medial_cuneiform_l",
+   "source": [
+    "FJ3271"
+   ],
+   "fma": "FMA24522"
+  },
+  {
+   "bone": "medial_cuneiform_r",
+   "status": "present",
+   "node": "medial_cuneiform_r",
+   "source": [
+    "FJ3377"
+   ],
+   "fma": "FMA24521"
+  },
+  {
+   "bone": "intermediate_cuneiform_l",
+   "status": "present",
+   "node": "intermediate_cuneiform_l",
+   "source": [
+    "FJ3264"
+   ],
+   "fma": "FMA24524"
+  },
+  {
+   "bone": "intermediate_cuneiform_r",
+   "status": "present",
+   "node": "intermediate_cuneiform_r",
+   "source": [
+    "FJ3370"
+   ],
+   "fma": "FMA24523"
+  },
+  {
+   "bone": "lateral_cuneiform_l",
+   "status": "present",
+   "node": "lateral_cuneiform_l",
+   "source": [
+    "FJ3267"
+   ],
+   "fma": "FMA24526"
+  },
+  {
+   "bone": "lateral_cuneiform_r",
+   "status": "present",
+   "node": "lateral_cuneiform_r",
+   "source": [
+    "FJ3373"
+   ],
+   "fma": "FMA24525"
+  },
+  {
+   "bone": "metatarsal_1_l",
+   "status": "present",
+   "node": "metatarsal_1_l",
+   "source": [
+    "FJ3241"
+   ],
+   "fma": "FMA24508"
+  },
+  {
+   "bone": "metatarsal_1_r",
+   "status": "present",
+   "node": "metatarsal_1_r",
+   "source": [
+    "FJ3351"
+   ],
+   "fma": "FMA24507"
+  },
+  {
+   "bone": "metatarsal_2_l",
+   "status": "present",
+   "node": "metatarsal_2_l",
+   "source": [
+    "FJ3244"
+   ],
+   "fma": "FMA24510"
+  },
+  {
+   "bone": "metatarsal_2_r",
+   "status": "present",
+   "node": "metatarsal_2_r",
+   "source": [
+    "FJ3353"
+   ],
+   "fma": "FMA24509"
+  },
+  {
+   "bone": "metatarsal_3_l",
+   "status": "present",
+   "node": "metatarsal_3_l",
+   "source": [
+    "FJ3247"
+   ],
+   "fma": "FMA24512"
+  },
+  {
+   "bone": "metatarsal_3_r",
+   "status": "present",
+   "node": "metatarsal_3_r",
+   "source": [
+    "FJ3355"
+   ],
+   "fma": "FMA24511"
+  },
+  {
+   "bone": "metatarsal_4_l",
+   "status": "present",
+   "node": "metatarsal_4_l",
+   "source": [
+    "FJ3250"
+   ],
+   "fma": "FMA24514"
+  },
+  {
+   "bone": "metatarsal_4_r",
+   "status": "present",
+   "node": "metatarsal_4_r",
+   "source": [
+    "FJ3357"
+   ],
+   "fma": "FMA24513"
+  },
+  {
+   "bone": "metatarsal_5_l",
+   "status": "present",
+   "node": "metatarsal_5_l",
+   "source": [
+    "FJ3253"
+   ],
+   "fma": "FMA24516"
+  },
+  {
+   "bone": "metatarsal_5_r",
+   "status": "present",
+   "node": "metatarsal_5_r",
+   "source": [
+    "FJ3359"
+   ],
+   "fma": "FMA24515"
+  },
+  {
+   "bone": "foot_proximal_phalanx_1_l",
+   "status": "present",
+   "node": "foot_proximal_phalanx_1_l",
+   "source": [
+    "FJ3329"
+   ],
+   "fma": "FMA43254"
+  },
+  {
+   "bone": "foot_proximal_phalanx_1_r",
+   "status": "present",
+   "node": "foot_proximal_phalanx_1_r",
+   "source": [
+    "FJ3310"
+   ],
+   "fma": "FMA43253"
+  },
+  {
+   "bone": "foot_proximal_phalanx_2_l",
+   "status": "present",
+   "node": "foot_proximal_phalanx_2_l",
+   "source": [
+    "FJ3328"
+   ],
+   "fma": "FMA32635"
+  },
+  {
+   "bone": "foot_proximal_phalanx_2_r",
+   "status": "present",
+   "node": "foot_proximal_phalanx_2_r",
+   "source": [
+    "FJ3319"
+   ],
+   "fma": "FMA32634"
+  },
+  {
+   "bone": "foot_proximal_phalanx_3_l",
+   "status": "present",
+   "node": "foot_proximal_phalanx_3_l",
+   "source": [
+    "FJ3311"
+   ],
+   "fma": "FMA32637"
+  },
+  {
+   "bone": "foot_proximal_phalanx_3_r",
+   "status": "present",
+   "node": "foot_proximal_phalanx_3_r",
+   "source": [
+    "FJ3320"
+   ],
+   "fma": "FMA32636"
+  },
+  {
+   "bone": "foot_proximal_phalanx_4_l",
+   "status": "present",
+   "node": "foot_proximal_phalanx_4_l",
+   "source": [
+    "FJ3312"
+   ],
+   "fma": "FMA32639"
+  },
+  {
+   "bone": "foot_proximal_phalanx_4_r",
+   "status": "present",
+   "node": "foot_proximal_phalanx_4_r",
+   "source": [
+    "FJ3321"
+   ],
+   "fma": "FMA32638"
+  },
+  {
+   "bone": "foot_proximal_phalanx_5_l",
+   "status": "present",
+   "node": "foot_proximal_phalanx_5_l",
+   "source": [
+    "FJ3315"
+   ],
+   "fma": "FMA32641"
+  },
+  {
+   "bone": "foot_proximal_phalanx_5_r",
+   "status": "present",
+   "node": "foot_proximal_phalanx_5_r",
+   "source": [
+    "FJ3324"
+   ],
+   "fma": "FMA32640"
+  },
+  {
+   "bone": "foot_middle_phalanx_2_l",
+   "status": "present",
+   "node": "foot_middle_phalanx_2_l",
+   "source": [
+    "FJ3293"
+   ],
+   "fma": "FMA32643"
+  },
+  {
+   "bone": "foot_middle_phalanx_2_r",
+   "status": "present",
+   "node": "foot_middle_phalanx_2_r",
+   "source": [
+    "FJ3300"
+   ],
+   "fma": "FMA32642"
+  },
+  {
+   "bone": "foot_middle_phalanx_3_l",
+   "status": "present",
+   "node": "foot_middle_phalanx_3_l",
+   "source": [
+    "FJ3294"
+   ],
+   "fma": "FMA32645"
+  },
+  {
+   "bone": "foot_middle_phalanx_3_r",
+   "status": "present",
+   "node": "foot_middle_phalanx_3_r",
+   "source": [
+    "FJ3301"
+   ],
+   "fma": "FMA32644"
+  },
+  {
+   "bone": "foot_middle_phalanx_4_l",
+   "status": "present",
+   "node": "foot_middle_phalanx_4_l",
+   "source": [
+    "FJ3295"
+   ],
+   "fma": "FMA32647"
+  },
+  {
+   "bone": "foot_middle_phalanx_4_r",
+   "status": "present",
+   "node": "foot_middle_phalanx_4_r",
+   "source": [
+    "FJ3302"
+   ],
+   "fma": "FMA32646"
+  },
+  {
+   "bone": "foot_middle_phalanx_5_l",
+   "status": "present",
+   "node": "foot_middle_phalanx_5_l",
+   "source": [
+    "FJ3298"
+   ],
+   "fma": "FMA230988"
+  },
+  {
+   "bone": "foot_middle_phalanx_5_r",
+   "status": "present",
+   "node": "foot_middle_phalanx_5_r",
+   "source": [
+    "FJ3305"
+   ],
+   "fma": "FMA230986"
+  },
+  {
+   "bone": "foot_distal_phalanx_1_l",
+   "status": "present",
+   "node": "foot_distal_phalanx_1_l",
+   "source": [
+    "FJ3182"
+   ],
+   "fma": "FMA32651"
+  },
+  {
+   "bone": "foot_distal_phalanx_1_r",
+   "status": "present",
+   "node": "foot_distal_phalanx_1_r",
+   "source": [
+    "FJ3192"
+   ],
+   "fma": "FMA32650"
+  },
+  {
+   "bone": "foot_distal_phalanx_2_l",
+   "status": "present",
+   "node": "foot_distal_phalanx_2_l",
+   "source": [
+    "FJ3179"
+   ],
+   "fma": "FMA32653"
+  },
+  {
+   "bone": "foot_distal_phalanx_2_r",
+   "status": "present",
+   "node": "foot_distal_phalanx_2_r",
+   "source": [
+    "FJ3189"
+   ],
+   "fma": "FMA32652"
+  },
+  {
+   "bone": "foot_distal_phalanx_3_l",
+   "status": "present",
+   "node": "foot_distal_phalanx_3_l",
+   "source": [
+    "FJ3180"
+   ],
+   "fma": "FMA32655"
+  },
+  {
+   "bone": "foot_distal_phalanx_3_r",
+   "status": "present",
+   "node": "foot_distal_phalanx_3_r",
+   "source": [
+    "FJ3190"
+   ],
+   "fma": "FMA32654"
+  },
+  {
+   "bone": "foot_distal_phalanx_4_l",
+   "status": "present",
+   "node": "foot_distal_phalanx_4_l",
+   "source": [
+    "FJ3181"
+   ],
+   "fma": "FMA32657"
+  },
+  {
+   "bone": "foot_distal_phalanx_4_r",
+   "status": "present",
+   "node": "foot_distal_phalanx_4_r",
+   "source": [
+    "FJ3191"
+   ],
+   "fma": "FMA32656"
+  },
+  {
+   "bone": "foot_distal_phalanx_5_l",
+   "status": "present",
+   "node": "foot_distal_phalanx_5_l",
+   "source": [
+    "FJ3185"
+   ],
+   "fma": "FMA32659"
+  },
+  {
+   "bone": "foot_distal_phalanx_5_r",
+   "status": "present",
+   "node": "foot_distal_phalanx_5_r",
+   "source": [
+    "FJ3195"
+   ],
+   "fma": "FMA32658"
+  },
+  {
+   "bone": "tooth_11",
+   "status": "present",
+   "node": "tooth_11",
+   "source": [
+    "FJ1279"
+   ],
+   "fma": "FMA55681"
+  },
+  {
+   "bone": "tooth_12",
+   "status": "present",
+   "node": "tooth_12",
+   "source": [
+    "FJ1280"
+   ],
+   "fma": "FMA55680"
+  },
+  {
+   "bone": "tooth_13",
+   "status": "present",
+   "node": "tooth_13",
+   "source": [
+    "FJ1281"
+   ],
+   "fma": "FMA55798"
+  },
+  {
+   "bone": "tooth_14",
+   "status": "present",
+   "node": "tooth_14",
+   "source": [
+    "FJ1277"
+   ],
+   "fma": "FMA55689"
+  },
+  {
+   "bone": "tooth_15",
+   "status": "present",
+   "node": "tooth_15",
+   "source": [
+    "FJ1278"
+   ],
+   "fma": "FMA55688"
+  },
+  {
+   "bone": "tooth_16",
+   "status": "present",
+   "node": "tooth_16",
+   "source": [
+    "FJ1276"
+   ],
+   "fma": "FMA55698"
+  },
+  {
+   "bone": "tooth_17",
+   "status": "present",
+   "node": "tooth_17",
+   "source": [
+    "FJ1275"
+   ],
+   "fma": "FMA55697"
+  },
+  {
+   "bone": "tooth_18",
+   "status": "missing",
+   "why": "The source's person has no third molars, and no sockets for them behind the second molars.",
+   "at": [
+    -0.0244,
+    1.47547,
+    0.13106
+   ]
+  },
+  {
+   "bone": "tooth_21",
+   "status": "present",
+   "node": "tooth_21",
+   "source": [
+    "FJ1265"
+   ],
+   "fma": "FMA55682"
+  },
+  {
+   "bone": "tooth_22",
+   "status": "present",
+   "node": "tooth_22",
+   "source": [
+    "FJ1266"
+   ],
+   "fma": "FMA55683"
+  },
+  {
+   "bone": "tooth_23",
+   "status": "present",
+   "node": "tooth_23",
+   "source": [
+    "FJ1267"
+   ],
+   "fma": "FMA55799"
+  },
+  {
+   "bone": "tooth_24",
+   "status": "present",
+   "node": "tooth_24",
+   "source": [
+    "FJ1262"
+   ],
+   "fma": "FMA55690"
+  },
+  {
+   "bone": "tooth_25",
+   "status": "present",
+   "node": "tooth_25",
+   "source": [
+    "FJ1264"
+   ],
+   "fma": "FMA55691"
+  },
+  {
+   "bone": "tooth_26",
+   "status": "present",
+   "node": "tooth_26",
+   "source": [
+    "FJ1261"
+   ],
+   "fma": "FMA55699"
+  },
+  {
+   "bone": "tooth_27",
+   "status": "present",
+   "node": "tooth_27",
+   "source": [
+    "FJ1263"
+   ],
+   "fma": "FMA55700"
+  },
+  {
+   "bone": "tooth_28",
+   "status": "missing",
+   "why": "The source's person has no third molars, and no sockets for them behind the second molars.",
+   "at": [
+    0.0231,
+    1.47545,
+    0.13107
+   ]
+  },
+  {
+   "bone": "tooth_31",
+   "status": "present",
+   "node": "tooth_31",
+   "source": [
+    "FJ1258"
+   ],
+   "fma": "FMA57143"
+  },
+  {
+   "bone": "tooth_32",
+   "status": "present",
+   "node": "tooth_32",
+   "source": [
+    "FJ1259"
+   ],
+   "fma": "FMA57141"
+  },
+  {
+   "bone": "tooth_33",
+   "status": "present",
+   "node": "tooth_33",
+   "source": [
+    "FJ1260"
+   ],
+   "fma": "FMA55687"
+  },
+  {
+   "bone": "tooth_34",
+   "status": "present",
+   "node": "tooth_34",
+   "source": [
+    "FJ1255"
+   ],
+   "fma": "FMA55693"
+  },
+  {
+   "bone": "tooth_35",
+   "status": "present",
+   "node": "tooth_35",
+   "source": [
+    "FJ1257"
+   ],
+   "fma": "FMA55692"
+  },
+  {
+   "bone": "tooth_36",
+   "status": "present",
+   "node": "tooth_36",
+   "source": [
+    "FJ1254"
+   ],
+   "fma": "FMA55704"
+  },
+  {
+   "bone": "tooth_37",
+   "status": "present",
+   "node": "tooth_37",
+   "source": [
+    "FJ1256"
+   ],
+   "fma": "FMA55703"
+  },
+  {
+   "bone": "tooth_38",
+   "status": "missing",
+   "why": "The source's person has no third molars, and no sockets for them behind the second molars.",
+   "at": [
+    0.02963,
+    1.45868,
+    0.12266
+   ]
+  },
+  {
+   "bone": "tooth_41",
+   "status": "present",
+   "node": "tooth_41",
+   "source": [
+    "FJ1272"
+   ],
+   "fma": "FMA57142"
+  },
+  {
+   "bone": "tooth_42",
+   "status": "present",
+   "node": "tooth_42",
+   "source": [
+    "FJ1273"
+   ],
+   "fma": "FMA57140"
+  },
+  {
+   "bone": "tooth_43",
+   "status": "present",
+   "node": "tooth_43",
+   "source": [
+    "FJ1274"
+   ],
+   "fma": "FMA55686"
+  },
+  {
+   "bone": "tooth_44",
+   "status": "present",
+   "node": "tooth_44",
+   "source": [
+    "FJ1269"
+   ],
+   "fma": "FMA55694"
+  },
+  {
+   "bone": "tooth_45",
+   "status": "present",
+   "node": "tooth_45",
+   "source": [
+    "FJ1271"
+   ],
+   "fma": "FMA55695"
+  },
+  {
+   "bone": "tooth_46",
+   "status": "present",
+   "node": "tooth_46",
+   "source": [
+    "FJ1268"
+   ],
+   "fma": "FMA55705"
+  },
+  {
+   "bone": "tooth_47",
+   "status": "present",
+   "node": "tooth_47",
+   "source": [
+    "FJ1270"
+   ],
+   "fma": "FMA55706"
+  },
+  {
+   "bone": "tooth_48",
+   "status": "missing",
+   "why": "The source's person has no third molars, and no sockets for them behind the second molars.",
+   "at": [
+    -0.03093,
+    1.45869,
+    0.12268
+   ]
+  }
+ ],
+ "features": [
+  {
+   "landmark": "coccyx.base",
+   "bone": "coccyx",
+   "at": [
+    -0.00091,
+    0.81884,
+    0.00797
+   ]
+  },
+  {
+   "landmark": "sacrum.apex",
+   "bone": "sacrum",
+   "at": [
+    -0.00091,
+    0.81884,
+    0.00797
+   ]
+  },
+  {
+   "landmark": "coccyx.apex",
+   "bone": "coccyx",
+   "at": [
+    -0.00115,
+    0.78284,
+    0.01428
+   ]
+  },
+  {
+   "landmark": "sacrum.sacral_horn",
+   "bone": "sacrum",
+   "side": "left",
+   "at": [
+    0.00854,
+    0.82821,
+    -0.00341
+   ]
+  },
+  {
+   "landmark": "sacrum.sacral_horn",
+   "bone": "sacrum",
+   "side": "right",
+   "at": [
+    -0.01042,
+    0.82871,
+    -0.00343
+   ]
+  },
+  {
+   "landmark": "coccyx.coccygeal_horn",
+   "bone": "coccyx",
+   "side": "left",
+   "at": [
+    0.00428,
+    0.81879,
+    0.00464
+   ]
+  },
+  {
+   "landmark": "coccyx.coccygeal_horn",
+   "bone": "coccyx",
+   "side": "right",
+   "at": [
+    -0.00665,
+    0.81879,
+    0.0053
+   ]
+  },
+  {
+   "landmark": "sacrum.base",
+   "bone": "sacrum",
+   "at": [
+    -0.00261,
+    0.90936,
+    0.0478
+   ]
+  }
+ ]
+}

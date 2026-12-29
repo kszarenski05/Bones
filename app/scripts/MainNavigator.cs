@@ -324,8 +324,7 @@ public partial class Main
             _navHoverLabel.Text = NavigatorHint;
             return;
         }
-        int scans = MapScans(bone).Count;
-        _navHoverLabel.Text = MapBoneName(found) + (scans == 0 ? " · no scan yet" : scans == 1 ? " · 1 scan" : $" · {scans} scans");
+        _navHoverLabel.Text = MapBoneName(found) + " · " + ScanCountWords(bone);
     }
 
     private void NavigatorInput(InputEvent e)

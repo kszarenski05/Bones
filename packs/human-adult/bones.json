@@ -1,0 +1,3918 @@
+{
+  "bones": [
+    {
+      "id": "frontal",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Os frontale",
+      "groups": [
+        "neurocranium"
+      ],
+      "attributes": {},
+      "ta2": "520",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "occipital",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Os occipitale",
+      "groups": [
+        "neurocranium"
+      ],
+      "attributes": {},
+      "ta2": "552",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "sphenoid",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Os sphenoidale",
+      "groups": [
+        "neurocranium"
+      ],
+      "attributes": {},
+      "ta2": "584",
+      "synonyms": [
+        "Sphenoidal bone"
+      ],
+      "latinSynonyms": [
+        "Os sphenoideum"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "ethmoid",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Os ethmoidale",
+      "groups": [
+        "neurocranium"
+      ],
+      "attributes": {},
+      "ta2": "721",
+      "synonyms": [
+        "Ethmoidal bone"
+      ],
+      "latinSynonyms": [
+        "Os ethmoideum",
+        "Os ethmoides"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "parietal_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os parietale",
+      "groups": [
+        "neurocranium"
+      ],
+      "attributes": {},
+      "ta2": "504",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "parietal_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os parietale",
+      "groups": [
+        "neurocranium"
+      ],
+      "attributes": {},
+      "ta2": "504",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "temporal_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os temporale",
+      "groups": [
+        "neurocranium"
+      ],
+      "attributes": {},
+      "ta2": "641",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "temporal_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os temporale",
+      "groups": [
+        "neurocranium"
+      ],
+      "attributes": {},
+      "ta2": "641",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "mandible",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Mandibula",
+      "everyday": [
+        "lower jaw",
+        "jaw bone",
+        "jawbone"
+      ],
+      "groups": [
+        "viscerocranium"
+      ],
+      "attributes": {},
+      "ta2": "835",
+      "synonyms": [
+        "Mandibular bone"
+      ],
+      "latinSynonyms": [
+        "Os mandibulare"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "vomer",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vomer",
+      "groups": [
+        "viscerocranium"
+      ],
+      "attributes": {},
+      "ta2": "751",
+      "synonyms": [
+        "Vomeral bone"
+      ],
+      "latinSynonyms": [
+        "Os vomerale"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "maxilla_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Maxilla",
+      "groups": [
+        "viscerocranium"
+      ],
+      "attributes": {},
+      "ta2": "756",
+      "synonyms": [
+        "Maxillary bone"
+      ],
+      "latinSynonyms": [
+        "Os maxillare"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "maxilla_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Maxilla",
+      "groups": [
+        "viscerocranium"
+      ],
+      "attributes": {},
+      "ta2": "756",
+      "synonyms": [
+        "Maxillary bone"
+      ],
+      "latinSynonyms": [
+        "Os maxillare"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "zygomatic_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os zygomaticum",
+      "everyday": [
+        "cheek bone",
+        "cheekbone"
+      ],
+      "groups": [
+        "viscerocranium"
+      ],
+      "attributes": {},
+      "ta2": "818",
+      "synonyms": [
+        "Zygoma",
+        "Malar bone"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "zygomatic_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os zygomaticum",
+      "everyday": [
+        "cheek bone",
+        "cheekbone"
+      ],
+      "groups": [
+        "viscerocranium"
+      ],
+      "attributes": {},
+      "ta2": "818",
+      "synonyms": [
+        "Zygoma",
+        "Malar bone"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "nasal_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os nasale",
+      "groups": [
+        "viscerocranium"
+      ],
+      "attributes": {},
+      "ta2": "748",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "nasal_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os nasale",
+      "groups": [
+        "viscerocranium"
+      ],
+      "attributes": {},
+      "ta2": "748",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "lacrimal_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os lacrimale",
+      "groups": [
+        "viscerocranium"
+      ],
+      "attributes": {},
+      "ta2": "744",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "lacrimal_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os lacrimale",
+      "groups": [
+        "viscerocranium"
+      ],
+      "attributes": {},
+      "ta2": "744",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "palatine_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os palatinum",
+      "groups": [
+        "viscerocranium"
+      ],
+      "attributes": {},
+      "ta2": "798",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "palatine_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os palatinum",
+      "groups": [
+        "viscerocranium"
+      ],
+      "attributes": {},
+      "ta2": "798",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "inferior_nasal_concha_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Concha nasalis inferior",
+      "groups": [
+        "viscerocranium"
+      ],
+      "attributes": {},
+      "ta2": "740",
+      "synonyms": [
+        "Inferior nasal turbinate"
+      ],
+      "latinSynonyms": [
+        "Concha nasalis inferior ossea",
+        "Os conchale nasale inferius"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "inferior_nasal_concha_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Concha nasalis inferior",
+      "groups": [
+        "viscerocranium"
+      ],
+      "attributes": {},
+      "ta2": "740",
+      "synonyms": [
+        "Inferior nasal turbinate"
+      ],
+      "latinSynonyms": [
+        "Concha nasalis inferior ossea",
+        "Os conchale nasale inferius"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "malleus_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Malleus",
+      "groups": [
+        "ossicles"
+      ],
+      "attributes": {},
+      "ta2": "881",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "malleus_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Malleus",
+      "groups": [
+        "ossicles"
+      ],
+      "attributes": {},
+      "ta2": "881",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "incus_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Incus",
+      "groups": [
+        "ossicles"
+      ],
+      "attributes": {},
+      "ta2": "888",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "incus_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Incus",
+      "groups": [
+        "ossicles"
+      ],
+      "attributes": {},
+      "ta2": "888",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "stapes_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Stapes",
+      "groups": [
+        "ossicles"
+      ],
+      "attributes": {},
+      "ta2": "895",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "stapes_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Stapes",
+      "groups": [
+        "ossicles"
+      ],
+      "attributes": {},
+      "ta2": "895",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "hyoid",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Os hyoideum",
+      "groups": [
+        "hyoid"
+      ],
+      "attributes": {},
+      "ta2": "876",
+      "synonyms": [
+        "Lingual bone"
+      ],
+      "latinSynonyms": [
+        "Os hyoides",
+        "Os linguae"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "c1_atlas",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Atlas",
+      "groups": [
+        "cervical",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "C1"
+      },
+      "ta2": "1038",
+      "synonyms": [
+        "Atlas",
+        "Vertebra C1"
+      ],
+      "latinSynonyms": [
+        "Vertebra cervicalis I",
+        "Vertebra C1",
+        "Os atlanticum"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "c2_axis",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Axis",
+      "groups": [
+        "cervical",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "C2"
+      },
+      "ta2": "1050",
+      "synonyms": [
+        "Axis",
+        "Vertebra C2"
+      ],
+      "latinSynonyms": [
+        "Vertebra cervicalis II",
+        "Vertebra C2",
+        "Os axiale",
+        "Epistropheus"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "c3",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vertebra cervicalis III",
+      "groups": [
+        "cervical",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "C3"
+      }
+    },
+    {
+      "id": "c4",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vertebra cervicalis IV",
+      "groups": [
+        "cervical",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "C4"
+      }
+    },
+    {
+      "id": "c5",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vertebra cervicalis V",
+      "groups": [
+        "cervical",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "C5"
+      }
+    },
+    {
+      "id": "c6",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vertebra cervicalis VI",
+      "groups": [
+        "cervical",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "C6"
+      },
+      "ta2": "1055",
+      "synonyms": [
+        "Vertebra C6"
+      ],
+      "latinSynonyms": [
+        "Vertebra C6"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "c7",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vertebra cervicalis VII",
+      "groups": [
+        "cervical",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "C7"
+      },
+      "ta2": "1057",
+      "synonyms": [
+        "Vertebra prominens",
+        "Vertebra C7"
+      ],
+      "latinSynonyms": [
+        "Vertebra prominens",
+        "Vertebra C7",
+        "Os vertebrale prominens"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "t1",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vertebra thoracica I",
+      "groups": [
+        "thoracic",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "T1"
+      },
+      "ta2": "1063",
+      "synonyms": [
+        "First thoracic vertebra",
+        "Vertebra T1"
+      ],
+      "latinSynonyms": [
+        "Vertebra thoracica prima"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vertebra thoracica II",
+      "groups": [
+        "thoracic",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "T2"
+      }
+    },
+    {
+      "id": "t3",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vertebra thoracica III",
+      "groups": [
+        "thoracic",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "T3"
+      }
+    },
+    {
+      "id": "t4",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vertebra thoracica IV",
+      "groups": [
+        "thoracic",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "T4"
+      }
+    },
+    {
+      "id": "t5",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vertebra thoracica V",
+      "groups": [
+        "thoracic",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "T5"
+      }
+    },
+    {
+      "id": "t6",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vertebra thoracica VI",
+      "groups": [
+        "thoracic",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "T6"
+      }
+    },
+    {
+      "id": "t7",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vertebra thoracica VII",
+      "groups": [
+        "thoracic",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "T7"
+      }
+    },
+    {
+      "id": "t8",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vertebra thoracica VIII",
+      "groups": [
+        "thoracic",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "T8"
+      }
+    },
+    {
+      "id": "t9",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vertebra thoracica IX",
+      "groups": [
+        "thoracic",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "T9"
+      }
+    },
+    {
+      "id": "t10",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vertebra thoracica X",
+      "groups": [
+        "thoracic",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "T10"
+      }
+    },
+    {
+      "id": "t11",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vertebra thoracica XI",
+      "groups": [
+        "thoracic",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "T11"
+      }
+    },
+    {
+      "id": "t12",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vertebra thoracica XII",
+      "groups": [
+        "thoracic",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "T12"
+      }
+    },
+    {
+      "id": "l1",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vertebra lumbalis I",
+      "groups": [
+        "lumbar",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "L1"
+      }
+    },
+    {
+      "id": "l2",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vertebra lumbalis II",
+      "groups": [
+        "lumbar",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "L2"
+      }
+    },
+    {
+      "id": "l3",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vertebra lumbalis III",
+      "groups": [
+        "lumbar",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "L3"
+      }
+    },
+    {
+      "id": "l4",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vertebra lumbalis IV",
+      "groups": [
+        "lumbar",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "L4"
+      }
+    },
+    {
+      "id": "l5",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Vertebra lumbalis V",
+      "groups": [
+        "lumbar",
+        "confused_vertebrae"
+      ],
+      "attributes": {
+        "level": "L5"
+      }
+    },
+    {
+      "id": "sacrum",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Os sacrum",
+      "groups": [
+        "sacrococcygeal",
+        "pelvis"
+      ],
+      "attributes": {},
+      "ta2": "1071",
+      "synonyms": [
+        "Sacral bone"
+      ],
+      "latinSynonyms": [
+        "Os sacrale",
+        "Vertebrae sacrales"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "coccyx",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Os coccygis",
+      "everyday": [
+        "tailbone",
+        "tail bone"
+      ],
+      "groups": [
+        "sacrococcygeal",
+        "pelvis"
+      ],
+      "attributes": {},
+      "ta2": "1092",
+      "synonyms": [
+        "Coccygeal bone"
+      ],
+      "latinSynonyms": [
+        "Coccyx",
+        "Vertebrae coccygeae",
+        "Vertebrae coccygicae",
+        "Vertebrae caudales"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "sternum",
+      "kind": "bone",
+      "side": "midline",
+      "latin": "Sternum",
+      "everyday": [
+        "breastbone",
+        "breast bone"
+      ],
+      "groups": [
+        "thorax"
+      ],
+      "attributes": {},
+      "ta2": "1129",
+      "synonyms": [
+        "Sternal bone"
+      ],
+      "latinSynonyms": [
+        "Os sternale"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "rib_1_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Costa I",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "1"
+      },
+      "ta2": "1107",
+      "synonyms": [
+        "First rib"
+      ],
+      "latinSynonyms": [
+        "Costa prima",
+        "Os costale primum"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "rib_1_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Costa I",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "1"
+      },
+      "ta2": "1107",
+      "synonyms": [
+        "First rib"
+      ],
+      "latinSynonyms": [
+        "Costa prima",
+        "Os costale primum"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "rib_2_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Costa II",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "2"
+      },
+      "ta2": "1111",
+      "synonyms": [
+        "Second rib"
+      ],
+      "latinSynonyms": [
+        "Costa secunda",
+        "Os costale secundum"
+      ],
+      "sources": [
+        "TA2"
+      ],
+      "ends": {
+        "toward": "anterior",
+        "first": "sternal",
+        "second": "vertebral"
+      }
+    },
+    {
+      "id": "rib_2_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Costa II",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "2"
+      },
+      "ta2": "1111",
+      "synonyms": [
+        "Second rib"
+      ],
+      "latinSynonyms": [
+        "Costa secunda",
+        "Os costale secundum"
+      ],
+      "sources": [
+        "TA2"
+      ],
+      "ends": {
+        "toward": "anterior",
+        "first": "sternal",
+        "second": "vertebral"
+      }
+    },
+    {
+      "id": "rib_3_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Costa III",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "3"
+      }
+    },
+    {
+      "id": "rib_3_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Costa III",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "3"
+      }
+    },
+    {
+      "id": "rib_4_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Costa IV",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "4"
+      }
+    },
+    {
+      "id": "rib_4_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Costa IV",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "4"
+      }
+    },
+    {
+      "id": "rib_5_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Costa V",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "5"
+      }
+    },
+    {
+      "id": "rib_5_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Costa V",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "5"
+      }
+    },
+    {
+      "id": "rib_6_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Costa VI",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "6"
+      }
+    },
+    {
+      "id": "rib_6_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Costa VI",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "6"
+      }
+    },
+    {
+      "id": "rib_7_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Costa VII",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "7"
+      }
+    },
+    {
+      "id": "rib_7_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Costa VII",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "7"
+      }
+    },
+    {
+      "id": "rib_8_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Costa VIII",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "8"
+      }
+    },
+    {
+      "id": "rib_8_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Costa VIII",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "8"
+      }
+    },
+    {
+      "id": "rib_9_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Costa IX",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "9"
+      }
+    },
+    {
+      "id": "rib_9_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Costa IX",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "9"
+      }
+    },
+    {
+      "id": "rib_10_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Costa X",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "10"
+      }
+    },
+    {
+      "id": "rib_10_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Costa X",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "10"
+      }
+    },
+    {
+      "id": "rib_11_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Costa XI",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "11"
+      }
+    },
+    {
+      "id": "rib_11_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Costa XI",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "11"
+      }
+    },
+    {
+      "id": "rib_12_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Costa XII",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "12"
+      }
+    },
+    {
+      "id": "rib_12_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Costa XII",
+      "groups": [
+        "ribs",
+        "confused_ribs"
+      ],
+      "attributes": {
+        "number": "12"
+      }
+    },
+    {
+      "id": "clavicle_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Clavicula",
+      "everyday": [
+        "collar bone",
+        "collarbone"
+      ],
+      "groups": [
+        "shoulder_girdle"
+      ],
+      "attributes": {},
+      "ta2": "1168",
+      "synonyms": [
+        "Clavicular bone"
+      ],
+      "latinSynonyms": [
+        "Os claviculare"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "clavicle_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Clavicula",
+      "everyday": [
+        "collar bone",
+        "collarbone"
+      ],
+      "groups": [
+        "shoulder_girdle"
+      ],
+      "attributes": {},
+      "ta2": "1168",
+      "synonyms": [
+        "Clavicular bone"
+      ],
+      "latinSynonyms": [
+        "Os claviculare"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "scapula_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Scapula",
+      "everyday": [
+        "shoulder blade"
+      ],
+      "groups": [
+        "shoulder_girdle"
+      ],
+      "attributes": {},
+      "ta2": "1143",
+      "synonyms": [
+        "Scapular bone"
+      ],
+      "latinSynonyms": [
+        "Os scapulare"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "scapula_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Scapula",
+      "everyday": [
+        "shoulder blade"
+      ],
+      "groups": [
+        "shoulder_girdle"
+      ],
+      "attributes": {},
+      "ta2": "1143",
+      "synonyms": [
+        "Scapular bone"
+      ],
+      "latinSynonyms": [
+        "Os scapulare"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "humerus_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Humerus",
+      "groups": [
+        "arm"
+      ],
+      "attributes": {},
+      "ta2": "1180",
+      "synonyms": [
+        "Humeral bone"
+      ],
+      "latinSynonyms": [
+        "Os humeri",
+        "Os brachii"
+      ],
+      "sources": [
+        "TA2"
+      ],
+      "ends": {
+        "toward": "superior",
+        "first": "proximal",
+        "second": "distal"
+      }
+    },
+    {
+      "id": "humerus_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Humerus",
+      "groups": [
+        "arm"
+      ],
+      "attributes": {},
+      "ta2": "1180",
+      "synonyms": [
+        "Humeral bone"
+      ],
+      "latinSynonyms": [
+        "Os humeri",
+        "Os brachii"
+      ],
+      "sources": [
+        "TA2"
+      ],
+      "ends": {
+        "toward": "superior",
+        "first": "proximal",
+        "second": "distal"
+      }
+    },
+    {
+      "id": "radius_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Radius",
+      "groups": [
+        "arm"
+      ],
+      "attributes": {},
+      "ta2": "1210",
+      "synonyms": [
+        "Radial bone"
+      ],
+      "latinSynonyms": [
+        "Os radiale"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "radius_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Radius",
+      "groups": [
+        "arm"
+      ],
+      "attributes": {},
+      "ta2": "1210",
+      "synonyms": [
+        "Radial bone"
+      ],
+      "latinSynonyms": [
+        "Os radiale"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "ulna_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Ulna",
+      "groups": [
+        "arm"
+      ],
+      "attributes": {},
+      "ta2": "1230",
+      "synonyms": [
+        "Ulnar bone"
+      ],
+      "latinSynonyms": [
+        "Os ulnae",
+        "Os ulnaris"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "ulna_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Ulna",
+      "groups": [
+        "arm"
+      ],
+      "attributes": {},
+      "ta2": "1230",
+      "synonyms": [
+        "Ulnar bone"
+      ],
+      "latinSynonyms": [
+        "Os ulnae",
+        "Os ulnaris"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "scaphoid_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os scaphoideum",
+      "groups": [
+        "carpals",
+        "confused_carpals"
+      ],
+      "attributes": {},
+      "ta2": "1250",
+      "synonyms": [
+        "Navicular bone of hand"
+      ],
+      "latinSynonyms": [
+        "Os naviculare manus"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "scaphoid_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os scaphoideum",
+      "groups": [
+        "carpals",
+        "confused_carpals"
+      ],
+      "attributes": {},
+      "ta2": "1250",
+      "synonyms": [
+        "Navicular bone of hand"
+      ],
+      "latinSynonyms": [
+        "Os naviculare manus"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "lunate_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os lunatum",
+      "groups": [
+        "carpals",
+        "confused_carpals"
+      ],
+      "attributes": {},
+      "ta2": "1252",
+      "synonyms": [
+        "Semilunar bone"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "lunate_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os lunatum",
+      "groups": [
+        "carpals",
+        "confused_carpals"
+      ],
+      "attributes": {},
+      "ta2": "1252",
+      "synonyms": [
+        "Semilunar bone"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "triquetrum_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os triquetrum",
+      "groups": [
+        "carpals",
+        "confused_carpals"
+      ],
+      "attributes": {},
+      "ta2": "1253",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "triquetrum_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os triquetrum",
+      "groups": [
+        "carpals",
+        "confused_carpals"
+      ],
+      "attributes": {},
+      "ta2": "1253",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "pisiform_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os pisiforme",
+      "groups": [
+        "carpals",
+        "confused_carpals"
+      ],
+      "attributes": {},
+      "ta2": "1254",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "pisiform_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os pisiforme",
+      "groups": [
+        "carpals",
+        "confused_carpals"
+      ],
+      "attributes": {},
+      "ta2": "1254",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "trapezium_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os trapezium",
+      "groups": [
+        "carpals",
+        "confused_carpals"
+      ],
+      "attributes": {},
+      "ta2": "1255",
+      "synonyms": [
+        "Greater multangular bone"
+      ],
+      "latinSynonyms": [
+        "Os multangulum majus"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "trapezium_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os trapezium",
+      "groups": [
+        "carpals",
+        "confused_carpals"
+      ],
+      "attributes": {},
+      "ta2": "1255",
+      "synonyms": [
+        "Greater multangular bone"
+      ],
+      "latinSynonyms": [
+        "Os multangulum majus"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "trapezoid_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os trapezoideum",
+      "groups": [
+        "carpals",
+        "confused_carpals"
+      ],
+      "attributes": {},
+      "ta2": "1257",
+      "synonyms": [
+        "Lesser multangular bone"
+      ],
+      "latinSynonyms": [
+        "Os multangulum minus"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "trapezoid_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os trapezoideum",
+      "groups": [
+        "carpals",
+        "confused_carpals"
+      ],
+      "attributes": {},
+      "ta2": "1257",
+      "synonyms": [
+        "Lesser multangular bone"
+      ],
+      "latinSynonyms": [
+        "Os multangulum minus"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "capitate_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os capitatum",
+      "groups": [
+        "carpals",
+        "confused_carpals"
+      ],
+      "attributes": {},
+      "ta2": "1258",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "capitate_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os capitatum",
+      "groups": [
+        "carpals",
+        "confused_carpals"
+      ],
+      "attributes": {},
+      "ta2": "1258",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "hamate_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os hamatum",
+      "groups": [
+        "carpals",
+        "confused_carpals"
+      ],
+      "attributes": {},
+      "ta2": "1259",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "hamate_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os hamatum",
+      "groups": [
+        "carpals",
+        "confused_carpals"
+      ],
+      "attributes": {},
+      "ta2": "1259",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "metacarpal_1_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os metacarpale I",
+      "groups": [
+        "metacarpals",
+        "confused_metacarpals_metatarsals"
+      ],
+      "attributes": {
+        "digit": "1"
+      }
+    },
+    {
+      "id": "metacarpal_1_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os metacarpale I",
+      "groups": [
+        "metacarpals",
+        "confused_metacarpals_metatarsals"
+      ],
+      "attributes": {
+        "digit": "1"
+      }
+    },
+    {
+      "id": "metacarpal_2_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os metacarpale II",
+      "groups": [
+        "metacarpals",
+        "confused_metacarpals_metatarsals"
+      ],
+      "attributes": {
+        "digit": "2"
+      }
+    },
+    {
+      "id": "metacarpal_2_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os metacarpale II",
+      "groups": [
+        "metacarpals",
+        "confused_metacarpals_metatarsals"
+      ],
+      "attributes": {
+        "digit": "2"
+      }
+    },
+    {
+      "id": "metacarpal_3_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os metacarpale III",
+      "groups": [
+        "metacarpals",
+        "confused_metacarpals_metatarsals"
+      ],
+      "attributes": {
+        "digit": "3"
+      }
+    },
+    {
+      "id": "metacarpal_3_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os metacarpale III",
+      "groups": [
+        "metacarpals",
+        "confused_metacarpals_metatarsals"
+      ],
+      "attributes": {
+        "digit": "3"
+      }
+    },
+    {
+      "id": "metacarpal_4_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os metacarpale IV",
+      "groups": [
+        "metacarpals",
+        "confused_metacarpals_metatarsals"
+      ],
+      "attributes": {
+        "digit": "4"
+      }
+    },
+    {
+      "id": "metacarpal_4_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os metacarpale IV",
+      "groups": [
+        "metacarpals",
+        "confused_metacarpals_metatarsals"
+      ],
+      "attributes": {
+        "digit": "4"
+      }
+    },
+    {
+      "id": "metacarpal_5_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os metacarpale V",
+      "groups": [
+        "metacarpals",
+        "confused_metacarpals_metatarsals"
+      ],
+      "attributes": {
+        "digit": "5"
+      }
+    },
+    {
+      "id": "metacarpal_5_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os metacarpale V",
+      "groups": [
+        "metacarpals",
+        "confused_metacarpals_metatarsals"
+      ],
+      "attributes": {
+        "digit": "5"
+      }
+    },
+    {
+      "id": "hand_proximal_phalanx_1_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx proximalis digiti I manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "1",
+        "row": "proximal"
+      }
+    },
+    {
+      "id": "hand_proximal_phalanx_1_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx proximalis digiti I manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "1",
+        "row": "proximal"
+      }
+    },
+    {
+      "id": "hand_proximal_phalanx_2_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx proximalis digiti II manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "2",
+        "row": "proximal"
+      }
+    },
+    {
+      "id": "hand_proximal_phalanx_2_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx proximalis digiti II manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "2",
+        "row": "proximal"
+      }
+    },
+    {
+      "id": "hand_proximal_phalanx_3_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx proximalis digiti III manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "3",
+        "row": "proximal"
+      }
+    },
+    {
+      "id": "hand_proximal_phalanx_3_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx proximalis digiti III manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "3",
+        "row": "proximal"
+      }
+    },
+    {
+      "id": "hand_proximal_phalanx_4_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx proximalis digiti IV manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "4",
+        "row": "proximal"
+      }
+    },
+    {
+      "id": "hand_proximal_phalanx_4_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx proximalis digiti IV manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "4",
+        "row": "proximal"
+      }
+    },
+    {
+      "id": "hand_proximal_phalanx_5_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx proximalis digiti V manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "5",
+        "row": "proximal"
+      }
+    },
+    {
+      "id": "hand_proximal_phalanx_5_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx proximalis digiti V manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "5",
+        "row": "proximal"
+      }
+    },
+    {
+      "id": "hand_middle_phalanx_2_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx media digiti II manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "2",
+        "row": "middle"
+      }
+    },
+    {
+      "id": "hand_middle_phalanx_2_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx media digiti II manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "2",
+        "row": "middle"
+      }
+    },
+    {
+      "id": "hand_middle_phalanx_3_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx media digiti III manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "3",
+        "row": "middle"
+      }
+    },
+    {
+      "id": "hand_middle_phalanx_3_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx media digiti III manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "3",
+        "row": "middle"
+      }
+    },
+    {
+      "id": "hand_middle_phalanx_4_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx media digiti IV manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "4",
+        "row": "middle"
+      }
+    },
+    {
+      "id": "hand_middle_phalanx_4_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx media digiti IV manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "4",
+        "row": "middle"
+      }
+    },
+    {
+      "id": "hand_middle_phalanx_5_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx media digiti V manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "5",
+        "row": "middle"
+      }
+    },
+    {
+      "id": "hand_middle_phalanx_5_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx media digiti V manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "5",
+        "row": "middle"
+      }
+    },
+    {
+      "id": "hand_distal_phalanx_1_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx distalis digiti I manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "1",
+        "row": "distal"
+      }
+    },
+    {
+      "id": "hand_distal_phalanx_1_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx distalis digiti I manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "1",
+        "row": "distal"
+      }
+    },
+    {
+      "id": "hand_distal_phalanx_2_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx distalis digiti II manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "2",
+        "row": "distal"
+      }
+    },
+    {
+      "id": "hand_distal_phalanx_2_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx distalis digiti II manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "2",
+        "row": "distal"
+      }
+    },
+    {
+      "id": "hand_distal_phalanx_3_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx distalis digiti III manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "3",
+        "row": "distal"
+      }
+    },
+    {
+      "id": "hand_distal_phalanx_3_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx distalis digiti III manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "3",
+        "row": "distal"
+      }
+    },
+    {
+      "id": "hand_distal_phalanx_4_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx distalis digiti IV manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "4",
+        "row": "distal"
+      }
+    },
+    {
+      "id": "hand_distal_phalanx_4_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx distalis digiti IV manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "4",
+        "row": "distal"
+      }
+    },
+    {
+      "id": "hand_distal_phalanx_5_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx distalis digiti V manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "5",
+        "row": "distal"
+      }
+    },
+    {
+      "id": "hand_distal_phalanx_5_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx distalis digiti V manus",
+      "groups": [
+        "hand_phalanges"
+      ],
+      "attributes": {
+        "digit": "5",
+        "row": "distal"
+      }
+    },
+    {
+      "id": "hip_bone_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os coxae",
+      "everyday": [
+        "os coxa",
+        "os coxae",
+        "pelvic bone",
+        "innominate bone",
+        "innominate",
+        "coxal bone"
+      ],
+      "groups": [
+        "pelvic_girdle",
+        "pelvis"
+      ],
+      "attributes": {},
+      "ta2": "1307",
+      "latinSynonyms": [
+        "Os pelvicum"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "hip_bone_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os coxae",
+      "everyday": [
+        "os coxa",
+        "os coxae",
+        "pelvic bone",
+        "innominate bone",
+        "innominate",
+        "coxal bone"
+      ],
+      "groups": [
+        "pelvic_girdle",
+        "pelvis"
+      ],
+      "attributes": {},
+      "ta2": "1307",
+      "latinSynonyms": [
+        "Os pelvicum"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "femur_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Femur",
+      "everyday": [
+        "thigh bone"
+      ],
+      "groups": [
+        "leg"
+      ],
+      "attributes": {},
+      "ta2": "1360",
+      "synonyms": [
+        "Femoral bone"
+      ],
+      "latinSynonyms": [
+        "Os femoris"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "femur_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Femur",
+      "everyday": [
+        "thigh bone"
+      ],
+      "groups": [
+        "leg"
+      ],
+      "attributes": {},
+      "ta2": "1360",
+      "synonyms": [
+        "Femoral bone"
+      ],
+      "latinSynonyms": [
+        "Os femoris"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "patella_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Patella",
+      "everyday": [
+        "kneecap",
+        "knee cap"
+      ],
+      "groups": [
+        "leg"
+      ],
+      "attributes": {},
+      "ta2": "1390",
+      "synonyms": [
+        "Knee bone",
+        "Patellar bone"
+      ],
+      "latinSynonyms": [
+        "Os patellare"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "patella_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Patella",
+      "everyday": [
+        "kneecap",
+        "knee cap"
+      ],
+      "groups": [
+        "leg"
+      ],
+      "attributes": {},
+      "ta2": "1390",
+      "synonyms": [
+        "Knee bone",
+        "Patellar bone"
+      ],
+      "latinSynonyms": [
+        "Os patellare"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "tibia_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Tibia",
+      "everyday": [
+        "shin bone"
+      ],
+      "groups": [
+        "leg"
+      ],
+      "attributes": {},
+      "ta2": "1397",
+      "synonyms": [
+        "Tibial bone"
+      ],
+      "latinSynonyms": [
+        "Os tibiale"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "tibia_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Tibia",
+      "everyday": [
+        "shin bone"
+      ],
+      "groups": [
+        "leg"
+      ],
+      "attributes": {},
+      "ta2": "1397",
+      "synonyms": [
+        "Tibial bone"
+      ],
+      "latinSynonyms": [
+        "Os tibiale"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "fibula_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Fibula",
+      "groups": [
+        "leg"
+      ],
+      "attributes": {},
+      "ta2": "1427",
+      "synonyms": [
+        "Fibular bone"
+      ],
+      "latinSynonyms": [
+        "Os fibulare"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "fibula_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Fibula",
+      "groups": [
+        "leg"
+      ],
+      "attributes": {},
+      "ta2": "1427",
+      "synonyms": [
+        "Fibular bone"
+      ],
+      "latinSynonyms": [
+        "Os fibulare"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "talus_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Talus",
+      "groups": [
+        "tarsals"
+      ],
+      "attributes": {},
+      "ta2": "1448",
+      "synonyms": [
+        "Astragalus",
+        "Ankle bone",
+        "Talar bone"
+      ],
+      "latinSynonyms": [
+        "Os tali",
+        "Astragalos"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "talus_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Talus",
+      "groups": [
+        "tarsals"
+      ],
+      "attributes": {},
+      "ta2": "1448",
+      "synonyms": [
+        "Astragalus",
+        "Ankle bone",
+        "Talar bone"
+      ],
+      "latinSynonyms": [
+        "Os tali",
+        "Astragalos"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "calcaneus_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Calcaneus",
+      "everyday": [
+        "heel bone"
+      ],
+      "groups": [
+        "tarsals"
+      ],
+      "attributes": {},
+      "ta2": "1468",
+      "synonyms": [
+        "Calcaneal bone"
+      ],
+      "latinSynonyms": [
+        "Os calcaneum",
+        "Os calcis"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "calcaneus_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Calcaneus",
+      "everyday": [
+        "heel bone"
+      ],
+      "groups": [
+        "tarsals"
+      ],
+      "attributes": {},
+      "ta2": "1468",
+      "synonyms": [
+        "Calcaneal bone"
+      ],
+      "latinSynonyms": [
+        "Os calcaneum",
+        "Os calcis"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "navicular_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os naviculare",
+      "groups": [
+        "tarsals"
+      ],
+      "attributes": {},
+      "ta2": "1484",
+      "latinSynonyms": [
+        "Os naviculare pedis"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "navicular_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os naviculare",
+      "groups": [
+        "tarsals"
+      ],
+      "attributes": {},
+      "ta2": "1484",
+      "latinSynonyms": [
+        "Os naviculare pedis"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "cuboid_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os cuboideum",
+      "groups": [
+        "tarsals"
+      ],
+      "attributes": {},
+      "ta2": "1489",
+      "latinSynonyms": [
+        "Os cuboides"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "cuboid_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os cuboideum",
+      "groups": [
+        "tarsals"
+      ],
+      "attributes": {},
+      "ta2": "1489",
+      "latinSynonyms": [
+        "Os cuboides"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "medial_cuneiform_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os cuneiforme mediale",
+      "groups": [
+        "tarsals",
+        "confused_cuneiforms"
+      ],
+      "attributes": {},
+      "ta2": "1486",
+      "synonyms": [
+        "First cuneiform",
+        "Cuneiform 1"
+      ],
+      "latinSynonyms": [
+        "Os cuneiforme primum"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "medial_cuneiform_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os cuneiforme mediale",
+      "groups": [
+        "tarsals",
+        "confused_cuneiforms"
+      ],
+      "attributes": {},
+      "ta2": "1486",
+      "synonyms": [
+        "First cuneiform",
+        "Cuneiform 1"
+      ],
+      "latinSynonyms": [
+        "Os cuneiforme primum"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "intermediate_cuneiform_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os cuneiforme intermedium",
+      "groups": [
+        "tarsals",
+        "confused_cuneiforms"
+      ],
+      "attributes": {},
+      "ta2": "1487",
+      "synonyms": [
+        "Second cuneiform",
+        "Cuneiform 2",
+        "Middle cuneiform bone"
+      ],
+      "latinSynonyms": [
+        "Os cuneiforme secundum"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "intermediate_cuneiform_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os cuneiforme intermedium",
+      "groups": [
+        "tarsals",
+        "confused_cuneiforms"
+      ],
+      "attributes": {},
+      "ta2": "1487",
+      "synonyms": [
+        "Second cuneiform",
+        "Cuneiform 2",
+        "Middle cuneiform bone"
+      ],
+      "latinSynonyms": [
+        "Os cuneiforme secundum"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "lateral_cuneiform_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os cuneiforme laterale",
+      "groups": [
+        "tarsals",
+        "confused_cuneiforms"
+      ],
+      "attributes": {},
+      "ta2": "1488",
+      "synonyms": [
+        "Third cuneiform",
+        "Cuneiform 3"
+      ],
+      "latinSynonyms": [
+        "Os cuneiforme tertium"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "lateral_cuneiform_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os cuneiforme laterale",
+      "groups": [
+        "tarsals",
+        "confused_cuneiforms"
+      ],
+      "attributes": {},
+      "ta2": "1488",
+      "synonyms": [
+        "Third cuneiform",
+        "Cuneiform 3"
+      ],
+      "latinSynonyms": [
+        "Os cuneiforme tertium"
+      ],
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "metatarsal_1_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os metatarsale I",
+      "groups": [
+        "metatarsals",
+        "confused_metacarpals_metatarsals"
+      ],
+      "attributes": {
+        "digit": "1"
+      }
+    },
+    {
+      "id": "metatarsal_1_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os metatarsale I",
+      "groups": [
+        "metatarsals",
+        "confused_metacarpals_metatarsals"
+      ],
+      "attributes": {
+        "digit": "1"
+      }
+    },
+    {
+      "id": "metatarsal_2_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os metatarsale II",
+      "groups": [
+        "metatarsals",
+        "confused_metacarpals_metatarsals"
+      ],
+      "attributes": {
+        "digit": "2"
+      }
+    },
+    {
+      "id": "metatarsal_2_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os metatarsale II",
+      "groups": [
+        "metatarsals",
+        "confused_metacarpals_metatarsals"
+      ],
+      "attributes": {
+        "digit": "2"
+      }
+    },
+    {
+      "id": "metatarsal_3_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os metatarsale III",
+      "groups": [
+        "metatarsals",
+        "confused_metacarpals_metatarsals"
+      ],
+      "attributes": {
+        "digit": "3"
+      }
+    },
+    {
+      "id": "metatarsal_3_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os metatarsale III",
+      "groups": [
+        "metatarsals",
+        "confused_metacarpals_metatarsals"
+      ],
+      "attributes": {
+        "digit": "3"
+      }
+    },
+    {
+      "id": "metatarsal_4_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os metatarsale IV",
+      "groups": [
+        "metatarsals",
+        "confused_metacarpals_metatarsals"
+      ],
+      "attributes": {
+        "digit": "4"
+      }
+    },
+    {
+      "id": "metatarsal_4_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os metatarsale IV",
+      "groups": [
+        "metatarsals",
+        "confused_metacarpals_metatarsals"
+      ],
+      "attributes": {
+        "digit": "4"
+      }
+    },
+    {
+      "id": "metatarsal_5_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Os metatarsale V",
+      "groups": [
+        "metatarsals",
+        "confused_metacarpals_metatarsals"
+      ],
+      "attributes": {
+        "digit": "5"
+      }
+    },
+    {
+      "id": "metatarsal_5_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Os metatarsale V",
+      "groups": [
+        "metatarsals",
+        "confused_metacarpals_metatarsals"
+      ],
+      "attributes": {
+        "digit": "5"
+      }
+    },
+    {
+      "id": "foot_proximal_phalanx_1_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx proximalis digiti I pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "1",
+        "row": "proximal"
+      }
+    },
+    {
+      "id": "foot_proximal_phalanx_1_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx proximalis digiti I pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "1",
+        "row": "proximal"
+      }
+    },
+    {
+      "id": "foot_proximal_phalanx_2_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx proximalis digiti II pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "2",
+        "row": "proximal"
+      }
+    },
+    {
+      "id": "foot_proximal_phalanx_2_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx proximalis digiti II pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "2",
+        "row": "proximal"
+      }
+    },
+    {
+      "id": "foot_proximal_phalanx_3_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx proximalis digiti III pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "3",
+        "row": "proximal"
+      }
+    },
+    {
+      "id": "foot_proximal_phalanx_3_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx proximalis digiti III pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "3",
+        "row": "proximal"
+      }
+    },
+    {
+      "id": "foot_proximal_phalanx_4_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx proximalis digiti IV pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "4",
+        "row": "proximal"
+      }
+    },
+    {
+      "id": "foot_proximal_phalanx_4_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx proximalis digiti IV pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "4",
+        "row": "proximal"
+      }
+    },
+    {
+      "id": "foot_proximal_phalanx_5_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx proximalis digiti V pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "5",
+        "row": "proximal"
+      }
+    },
+    {
+      "id": "foot_proximal_phalanx_5_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx proximalis digiti V pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "5",
+        "row": "proximal"
+      }
+    },
+    {
+      "id": "foot_middle_phalanx_2_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx media digiti II pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "2",
+        "row": "middle"
+      }
+    },
+    {
+      "id": "foot_middle_phalanx_2_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx media digiti II pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "2",
+        "row": "middle"
+      }
+    },
+    {
+      "id": "foot_middle_phalanx_3_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx media digiti III pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "3",
+        "row": "middle"
+      }
+    },
+    {
+      "id": "foot_middle_phalanx_3_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx media digiti III pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "3",
+        "row": "middle"
+      }
+    },
+    {
+      "id": "foot_middle_phalanx_4_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx media digiti IV pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "4",
+        "row": "middle"
+      }
+    },
+    {
+      "id": "foot_middle_phalanx_4_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx media digiti IV pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "4",
+        "row": "middle"
+      }
+    },
+    {
+      "id": "foot_middle_phalanx_5_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx media digiti V pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "5",
+        "row": "middle"
+      }
+    },
+    {
+      "id": "foot_middle_phalanx_5_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx media digiti V pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "5",
+        "row": "middle"
+      }
+    },
+    {
+      "id": "foot_distal_phalanx_1_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx distalis digiti I pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "1",
+        "row": "distal"
+      }
+    },
+    {
+      "id": "foot_distal_phalanx_1_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx distalis digiti I pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "1",
+        "row": "distal"
+      }
+    },
+    {
+      "id": "foot_distal_phalanx_2_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx distalis digiti II pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "2",
+        "row": "distal"
+      }
+    },
+    {
+      "id": "foot_distal_phalanx_2_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx distalis digiti II pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "2",
+        "row": "distal"
+      }
+    },
+    {
+      "id": "foot_distal_phalanx_3_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx distalis digiti III pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "3",
+        "row": "distal"
+      }
+    },
+    {
+      "id": "foot_distal_phalanx_3_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx distalis digiti III pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "3",
+        "row": "distal"
+      }
+    },
+    {
+      "id": "foot_distal_phalanx_4_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx distalis digiti IV pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "4",
+        "row": "distal"
+      }
+    },
+    {
+      "id": "foot_distal_phalanx_4_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx distalis digiti IV pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "4",
+        "row": "distal"
+      }
+    },
+    {
+      "id": "foot_distal_phalanx_5_l",
+      "kind": "bone",
+      "side": "left",
+      "latin": "Phalanx distalis digiti V pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "5",
+        "row": "distal"
+      }
+    },
+    {
+      "id": "foot_distal_phalanx_5_r",
+      "kind": "bone",
+      "side": "right",
+      "latin": "Phalanx distalis digiti V pedis",
+      "groups": [
+        "foot_phalanges"
+      ],
+      "attributes": {
+        "digit": "5",
+        "row": "distal"
+      }
+    },
+    {
+      "id": "tooth_11",
+      "kind": "tooth",
+      "side": "right",
+      "latin": "Dens incisivus medialis",
+      "groups": [
+        "upper_teeth",
+        "incisors"
+      ],
+      "attributes": {
+        "fdi": "11",
+        "universal": "8",
+        "arch": "upper",
+        "quadrant": "1",
+        "type": "incisor"
+      }
+    },
+    {
+      "id": "tooth_12",
+      "kind": "tooth",
+      "side": "right",
+      "latin": "Dens incisivus lateralis",
+      "groups": [
+        "upper_teeth",
+        "incisors"
+      ],
+      "attributes": {
+        "fdi": "12",
+        "universal": "7",
+        "arch": "upper",
+        "quadrant": "1",
+        "type": "incisor"
+      }
+    },
+    {
+      "id": "tooth_13",
+      "kind": "tooth",
+      "side": "right",
+      "latin": "Dens caninus",
+      "groups": [
+        "upper_teeth",
+        "canines"
+      ],
+      "attributes": {
+        "fdi": "13",
+        "universal": "6",
+        "arch": "upper",
+        "quadrant": "1",
+        "type": "canine"
+      },
+      "ta2": "907",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "tooth_14",
+      "kind": "tooth",
+      "side": "right",
+      "latin": "Dens premolaris primus",
+      "groups": [
+        "upper_teeth",
+        "premolars"
+      ],
+      "attributes": {
+        "fdi": "14",
+        "universal": "5",
+        "arch": "upper",
+        "quadrant": "1",
+        "type": "premolar"
+      }
+    },
+    {
+      "id": "tooth_15",
+      "kind": "tooth",
+      "side": "right",
+      "latin": "Dens premolaris secundus",
+      "groups": [
+        "upper_teeth",
+        "premolars"
+      ],
+      "attributes": {
+        "fdi": "15",
+        "universal": "4",
+        "arch": "upper",
+        "quadrant": "1",
+        "type": "premolar"
+      }
+    },
+    {
+      "id": "tooth_16",
+      "kind": "tooth",
+      "side": "right",
+      "latin": "Dens molaris primus",
+      "groups": [
+        "upper_teeth",
+        "molars",
+        "confused_molars"
+      ],
+      "attributes": {
+        "fdi": "16",
+        "universal": "3",
+        "arch": "upper",
+        "quadrant": "1",
+        "type": "molar"
+      }
+    },
+    {
+      "id": "tooth_17",
+      "kind": "tooth",
+      "side": "right",
+      "latin": "Dens molaris secundus",
+      "groups": [
+        "upper_teeth",
+        "molars",
+        "confused_molars"
+      ],
+      "attributes": {
+        "fdi": "17",
+        "universal": "2",
+        "arch": "upper",
+        "quadrant": "1",
+        "type": "molar"
+      }
+    },
+    {
+      "id": "tooth_18",
+      "kind": "tooth",
+      "side": "right",
+      "latin": "Dens molaris tertius",
+      "groups": [
+        "upper_teeth",
+        "molars",
+        "confused_molars"
+      ],
+      "attributes": {
+        "fdi": "18",
+        "universal": "1",
+        "arch": "upper",
+        "quadrant": "1",
+        "type": "molar"
+      },
+      "ta2": "911",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "tooth_21",
+      "kind": "tooth",
+      "side": "left",
+      "latin": "Dens incisivus medialis",
+      "groups": [
+        "upper_teeth",
+        "incisors"
+      ],
+      "attributes": {
+        "fdi": "21",
+        "universal": "9",
+        "arch": "upper",
+        "quadrant": "2",
+        "type": "incisor"
+      }
+    },
+    {
+      "id": "tooth_22",
+      "kind": "tooth",
+      "side": "left",
+      "latin": "Dens incisivus lateralis",
+      "groups": [
+        "upper_teeth",
+        "incisors"
+      ],
+      "attributes": {
+        "fdi": "22",
+        "universal": "10",
+        "arch": "upper",
+        "quadrant": "2",
+        "type": "incisor"
+      }
+    },
+    {
+      "id": "tooth_23",
+      "kind": "tooth",
+      "side": "left",
+      "latin": "Dens caninus",
+      "groups": [
+        "upper_teeth",
+        "canines"
+      ],
+      "attributes": {
+        "fdi": "23",
+        "universal": "11",
+        "arch": "upper",
+        "quadrant": "2",
+        "type": "canine"
+      },
+      "ta2": "907",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "tooth_24",
+      "kind": "tooth",
+      "side": "left",
+      "latin": "Dens premolaris primus",
+      "groups": [
+        "upper_teeth",
+        "premolars"
+      ],
+      "attributes": {
+        "fdi": "24",
+        "universal": "12",
+        "arch": "upper",
+        "quadrant": "2",
+        "type": "premolar"
+      }
+    },
+    {
+      "id": "tooth_25",
+      "kind": "tooth",
+      "side": "left",
+      "latin": "Dens premolaris secundus",
+      "groups": [
+        "upper_teeth",
+        "premolars"
+      ],
+      "attributes": {
+        "fdi": "25",
+        "universal": "13",
+        "arch": "upper",
+        "quadrant": "2",
+        "type": "premolar"
+      }
+    },
+    {
+      "id": "tooth_26",
+      "kind": "tooth",
+      "side": "left",
+      "latin": "Dens molaris primus",
+      "groups": [
+        "upper_teeth",
+        "molars",
+        "confused_molars"
+      ],
+      "attributes": {
+        "fdi": "26",
+        "universal": "14",
+        "arch": "upper",
+        "quadrant": "2",
+        "type": "molar"
+      }
+    },
+    {
+      "id": "tooth_27",
+      "kind": "tooth",
+      "side": "left",
+      "latin": "Dens molaris secundus",
+      "groups": [
+        "upper_teeth",
+        "molars",
+        "confused_molars"
+      ],
+      "attributes": {
+        "fdi": "27",
+        "universal": "15",
+        "arch": "upper",
+        "quadrant": "2",
+        "type": "molar"
+      }
+    },
+    {
+      "id": "tooth_28",
+      "kind": "tooth",
+      "side": "left",
+      "latin": "Dens molaris tertius",
+      "groups": [
+        "upper_teeth",
+        "molars",
+        "confused_molars"
+      ],
+      "attributes": {
+        "fdi": "28",
+        "universal": "16",
+        "arch": "upper",
+        "quadrant": "2",
+        "type": "molar"
+      },
+      "ta2": "911",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "tooth_31",
+      "kind": "tooth",
+      "side": "left",
+      "latin": "Dens incisivus medialis",
+      "groups": [
+        "lower_teeth",
+        "incisors"
+      ],
+      "attributes": {
+        "fdi": "31",
+        "universal": "24",
+        "arch": "lower",
+        "quadrant": "3",
+        "type": "incisor"
+      }
+    },
+    {
+      "id": "tooth_32",
+      "kind": "tooth",
+      "side": "left",
+      "latin": "Dens incisivus lateralis",
+      "groups": [
+        "lower_teeth",
+        "incisors"
+      ],
+      "attributes": {
+        "fdi": "32",
+        "universal": "23",
+        "arch": "lower",
+        "quadrant": "3",
+        "type": "incisor"
+      }
+    },
+    {
+      "id": "tooth_33",
+      "kind": "tooth",
+      "side": "left",
+      "latin": "Dens caninus",
+      "groups": [
+        "lower_teeth",
+        "canines"
+      ],
+      "attributes": {
+        "fdi": "33",
+        "universal": "22",
+        "arch": "lower",
+        "quadrant": "3",
+        "type": "canine"
+      },
+      "ta2": "907",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "tooth_34",
+      "kind": "tooth",
+      "side": "left",
+      "latin": "Dens premolaris primus",
+      "groups": [
+        "lower_teeth",
+        "premolars"
+      ],
+      "attributes": {
+        "fdi": "34",
+        "universal": "21",
+        "arch": "lower",
+        "quadrant": "3",
+        "type": "premolar"
+      }
+    },
+    {
+      "id": "tooth_35",
+      "kind": "tooth",
+      "side": "left",
+      "latin": "Dens premolaris secundus",
+      "groups": [
+        "lower_teeth",
+        "premolars"
+      ],
+      "attributes": {
+        "fdi": "35",
+        "universal": "20",
+        "arch": "lower",
+        "quadrant": "3",
+        "type": "premolar"
+      }
+    },
+    {
+      "id": "tooth_36",
+      "kind": "tooth",
+      "side": "left",
+      "latin": "Dens molaris primus",
+      "groups": [
+        "lower_teeth",
+        "molars",
+        "confused_molars"
+      ],
+      "attributes": {
+        "fdi": "36",
+        "universal": "19",
+        "arch": "lower",
+        "quadrant": "3",
+        "type": "molar"
+      }
+    },
+    {
+      "id": "tooth_37",
+      "kind": "tooth",
+      "side": "left",
+      "latin": "Dens molaris secundus",
+      "groups": [
+        "lower_teeth",
+        "molars",
+        "confused_molars"
+      ],
+      "attributes": {
+        "fdi": "37",
+        "universal": "18",
+        "arch": "lower",
+        "quadrant": "3",
+        "type": "molar"
+      }
+    },
+    {
+      "id": "tooth_38",
+      "kind": "tooth",
+      "side": "left",
+      "latin": "Dens molaris tertius",
+      "groups": [
+        "lower_teeth",
+        "molars",
+        "confused_molars"
+      ],
+      "attributes": {
+        "fdi": "38",
+        "universal": "17",
+        "arch": "lower",
+        "quadrant": "3",
+        "type": "molar"
+      },
+      "ta2": "911",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "tooth_41",
+      "kind": "tooth",
+      "side": "right",
+      "latin": "Dens incisivus medialis",
+      "groups": [
+        "lower_teeth",
+        "incisors"
+      ],
+      "attributes": {
+        "fdi": "41",
+        "universal": "25",
+        "arch": "lower",
+        "quadrant": "4",
+        "type": "incisor"
+      }
+    },
+    {
+      "id": "tooth_42",
+      "kind": "tooth",
+      "side": "right",
+      "latin": "Dens incisivus lateralis",
+      "groups": [
+        "lower_teeth",
+        "incisors"
+      ],
+      "attributes": {
+        "fdi": "42",
+        "universal": "26",
+        "arch": "lower",
+        "quadrant": "4",
+        "type": "incisor"
+      }
+    },
+    {
+      "id": "tooth_43",
+      "kind": "tooth",
+      "side": "right",
+      "latin": "Dens caninus",
+      "groups": [
+        "lower_teeth",
+        "canines"
+      ],
+      "attributes": {
+        "fdi": "43",
+        "universal": "27",
+        "arch": "lower",
+        "quadrant": "4",
+        "type": "canine"
+      },
+      "ta2": "907",
+      "sources": [
+        "TA2"
+      ]
+    },
+    {
+      "id": "tooth_44",
+      "kind": "tooth",
+      "side": "right",
+      "latin": "Dens premolaris primus",
+      "groups": [
+        "lower_teeth",
+        "premolars"
+      ],
+      "attributes": {
+        "fdi": "44",
+        "universal": "28",
+        "arch": "lower",
+        "quadrant": "4",
+        "type": "premolar"
+      }
+    },
+    {
+      "id": "tooth_45",
+      "kind": "tooth",
+      "side": "right",
+      "latin": "Dens premolaris secundus",
+      "groups": [
+        "lower_teeth",
+        "premolars"
+      ],
+      "attributes": {
+        "fdi": "45",
+        "universal": "29",
+        "arch": "lower",
+        "quadrant": "4",
+        "type": "premolar"
+      }
+    },
+    {
+      "id": "tooth_46",
+      "kind": "tooth",
+      "side": "right",
+      "latin": "Dens molaris primus",
+      "groups": [
+        "lower_teeth",
+        "molars",
+        "confused_molars"
+      ],
+      "attributes": {
+        "fdi": "46",
+        "universal": "30",
+        "arch": "lower",
+        "quadrant": "4",
+        "type": "molar"
+      }
+    },
+    {
+      "id": "tooth_47",
+      "kind": "tooth",
+      "side": "right",
+      "latin": "Dens molaris secundus",
+      "groups": [
+        "lower_teeth",
+        "molars",
+        "confused_molars"
+      ],
+      "attributes": {
+        "fdi": "47",
+        "universal": "31",
+        "arch": "lower",
+        "quadrant": "4",
+        "type": "molar"
+      }
+    },
+    {
+      "id": "tooth_48",
+      "kind": "tooth",
+      "side": "right",
+      "latin": "Dens molaris tertius",
+      "groups": [
+        "lower_teeth",
+        "molars",
+        "confused_molars"
+      ],
+      "attributes": {
+        "fdi": "48",
+        "universal": "32",
+        "arch": "lower",
+        "quadrant": "4",
+        "type": "molar"
+      },
+      "ta2": "911",
+      "sources": [
+        "TA2"
+      ]
+    }
+  ]
+}

@@ -84,7 +84,7 @@ public partial class Main
             SavedState.Failed => "A change to this scan could not be written"
                 + (_modelPanel.SaveProblem.Length > 0 ? " (" + _modelPanel.SaveProblem + ")" : _embedProblem.Length > 0 ? " (" + _embedProblem + ")" : "")
                 + ". Click to try again; if it goes on, check that the scan's folder can be written to and that the disk is not full",
-            _ => "",
+            _ => "Whether everything about the scan on show is saved. No scan is on show",
         });
     }
 }

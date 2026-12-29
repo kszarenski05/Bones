@@ -760,8 +760,16 @@ public partial class Main
     private void OpenColourCodes()
     {
         if (_pack == null) return;
-        List<(string, int)> sources = _pack.Specimens.GroupBy(SourceOf).OrderBy(g => g.Key, System.StringComparer.OrdinalIgnoreCase).Select(g => (g.Key, g.Count())).ToList();
+        List<(string, string)> sources = _pack.Specimens.GroupBy(SourceOf).OrderBy(g => g.Key, System.StringComparer.OrdinalIgnoreCase).Select(g => (g.Key, SourceCountWords(g.ToList()))).ToList();
         _coloursWindow.Open(_marks, sources, _specimenOnShow?.Id ?? "", _specimenOnShow != null ? ScanListName(_specimenOnShow) : "");
+    }
+
+    /// <summary>What a source gave, counted: its scans, and its generic models by their own name, never among the scans.</summary>
+    private static string SourceCountWords(IReadOnlyCollection<Specimen> from)
+    {
+        int generic = from.Count(s => s.Generic), scans = from.Count - generic;
+        string scanWords = scans == 1 ? "1 scan" : $"{scans} scans", genericWords = generic == 1 ? "1 generic model" : $"{generic} generic models";
+        return generic == 0 ? scanWords : scans == 0 ? genericWords : $"{scanWords}, {genericWords}";
     }
 
     // ---- Removing a scan, and deleting its original file for good ---------------------

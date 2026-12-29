@@ -1,0 +1,13 @@
+# Text files are kept with LF in the repository; Windows command files with CRLF.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binary files are never changed.
+*.glb binary
+*.gltf binary
+*.png binary
+*.jpg binary
+*.ttf binary
+*.otf binary
+*.zip binary

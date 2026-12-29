@@ -1,0 +1,49 @@
+# The tutorial's lessons, in the order they are best done: a group's title on
+# a line of its own, then its lessons, each a line "- " and the lesson's id
+# (its file's name without .md). core.tests checks that every lesson is here.
+
+First steps
+- first-look
+- turning-a-bone
+- closer
+- the-window
+
+Looking closer
+- shape
+- maps
+- slices
+- slice-levels
+- sizes
+
+Marking a bone
+- marks
+- brush
+- landmarks
+
+Measuring
+- distance
+- fits
+
+Comparing
+- view-panels
+- side-by-side
+
+Studying
+- learn
+- first-session
+- plan
+- on-the-bone
+- paper
+- progress
+
+Keeping and sharing
+- bookmarks
+- sorting
+- pictures
+
+Scans of your own
+- views
+- own-scans
+
+Making Bones yours
+- your-bones

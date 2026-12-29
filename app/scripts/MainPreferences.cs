@@ -255,7 +255,7 @@ public partial class Main
     {
         PreferencePart.OpeningScans => "a scan opens as you last saw it, and Bones starts on the scan looked at last",
         PreferencePart.Units => "millimetres, with the warning on a scan whose scale is not confirmed",
-        PreferencePart.TooltipsAndHelp => "tooltips on, and the hints shown under the view",
+        PreferencePart.TooltipsAndHelp => "tooltips on, each ending with \"F1 for more\", and the hints shown under the view",
         PreferencePart.Performance => $"long work may use up to {LongWork.DefaultShare * 100:0} % of the processor, and colour maps are prepared for the scan on show",
         PreferencePart.PlacingPoints => "the magnifier on while points are placed",
         PreferencePart.Colours => "the nine colours Bones starts with",
@@ -431,6 +431,19 @@ public partial class Main
     /// </summary>
     private void GiveTickLook(CheckBox box)
     {
+        foreach ((string name, ImageTexture icon) in TickIcons()) box.AddThemeIconOverride(name, icon);
+    }
+
+    /// <summary>The same look for every other switch of the app: the engine's own empty box cannot be seen on the dark windows (Units and scale, Colour codes).</summary>
+    private void GiveEveryTickItsLook()
+    {
+        Theme theme = ThemeDB.GetDefaultTheme();
+        foreach ((string name, ImageTexture icon) in TickIcons()) theme.SetIcon(name, "CheckBox", icon);
+    }
+
+    /// <summary>The boxes and rings, on and off, greyed or not, drawn once for each text size.</summary>
+    private Dictionary<string, ImageTexture> TickIcons()
+    {
         int size = Look.Px(17);
         if (size != _prefsIconSize)
         {
@@ -441,7 +454,7 @@ public partial class Main
                     foreach (bool greyed in new[] { false, true })
                         _prefsIcons[(round ? "radio_" : "") + (on ? "checked" : "unchecked") + (greyed ? "_disabled" : "")] = ImageTexture.CreateFromImage(TickIcon(size, round, on, greyed));
         }
-        foreach ((string name, ImageTexture icon) in _prefsIcons) box.AddThemeIconOverride(name, icon);
+        return _prefsIcons;
     }
 
     /// <summary>One icon, drawn smooth at its size.</summary>
@@ -554,7 +567,21 @@ public partial class Main
         PageCheck("ShowHints", "Show hints on the view",
             "The lines of help under the view: the mouse, touch, keys and menus. Display › Hints on the view is the same switch",
             () => !_helpFold.Folded, SetHintsShown);
-        PageCheck("FOneForMore", "End tooltips with \"F1 for more\"", NotReady + "pointing from a tooltip to its page of help comes with the help window", () => false, _ => { }, ready: false);
+        PageCheck("FOneForMore", "End tooltips with \"F1 for more\"",
+            "Each tooltip then ends by saying that F1 opens the help on what it is about. F1 does so whether the words show or not",
+            () => _helpHintOn, SetHelpHint);
+        HBoxContainer again = new() { Name = "TutorialLine" };
+        again.AddThemeConstantOverride("separation", 10);
+        Button tutorial = new() { Name = "OpenTutorial", Text = "Tutorial…", FocusMode = Control.FocusModeEnum.None, TooltipText = Bones.Ui.Tips.Text("The tutorial's lessons, with those done ticked (Help › Tutorial…)") };
+        Look.FontSize(tutorial, 14);
+        tutorial.Pressed += OpenTutorial;
+        again.AddChild(tutorial);
+        Button forget = new() { Name = "ForgetTutorial", Text = "Start the tutorial afresh", FocusMode = Control.FocusModeEnum.None, TooltipText = Bones.Ui.Tips.Text("Untick every lesson of the tutorial, for someone else on this computer or to go round again. Nothing else is changed") };
+        Look.FontSize(forget, 14);
+        forget.Pressed += ForgetTutorial;
+        again.AddChild(forget);
+        PageGap(6);
+        PageLine(again);
     }
 
     private void PerformancePage()
@@ -804,6 +831,7 @@ public partial class Main
             case PreferencePart.TooltipsAndHelp:
                 SetTooltipsShown(true);
                 SetHintsShown(true);
+                SetHelpHint(true);
                 break;
             case PreferencePart.Performance:
                 SetLongWorkShare(LongWork.DefaultShare);
@@ -858,6 +886,8 @@ public partial class Main
         file.SetValue("view", "open_last_scan_at_start", _openLastAtStart);
         file.SetValue("view", "scale_warnings", _scaleWarnings);
         file.SetValue("view", "tooltips", _tooltipsOn);
+        file.SetValue("view", "help_hint", _helpHintOn);
+        SaveTutorial(file);
         file.SetValue("performance", "share", LongWork.Share);
         file.SetValue("performance", "prepare_maps", _prepareMaps ? "scan" : "never");
         file.SetValue("view", "ball_look", BallLookKept[(int)_ballLook]);
@@ -874,6 +904,8 @@ public partial class Main
         _openLastAtStart = file.GetValue("view", "open_last_scan_at_start", false).AsBool();
         _scaleWarnings = file.GetValue("view", "scale_warnings", true).AsBool();
         _tooltipsOn = file.GetValue("view", "tooltips", true).AsBool();
+        _helpHintOn = file.GetValue("view", "help_hint", true).AsBool();
+        ReadTutorial(file);
         WatchTooltips();
         SetLongWorkShare(file.GetValue("performance", "share", LongWork.DefaultShare).AsDouble());
         _prepareMaps = file.GetValue("performance", "prepare_maps", "scan").AsString() != "never";

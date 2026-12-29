@@ -387,7 +387,7 @@ public partial class Main
         await Frames(3);
         List<BarLine> thisScan = ThisScanLines();
         int learnAt = thisScan.FindIndex(l => l.Id == BarLearn);
-        Button button = _studyPanel.LearnButton;
+        Button button = _studyPanel!.LearnButton;
         Check($"learn this bone: a button in the Study panel under BEFORE TESTING (marked new) says the bone and how many are marked (\"{_studyPanel.LearnLine}\"), and a line of the model's menu › This scan, marked new; each has its tooltip",
             button.IsVisibleInTree() && !button.Disabled && button.TooltipText.Length > 0 && button.GetNode<Label>("Lines/Name").Text == "Learn this bone" && _studyPanel.LearnLine == LearnWalk.ButtonLine(bone, n)
             && _studyPanel.FindChild("BeforeTesting", true, false)?.FindChild("New", true, false) is Label { Text: "NEW" }
@@ -462,7 +462,7 @@ public partial class Main
         bool coverRests = _cover.On && !CoverActive && _annotationLayer.Covered == null && !(_coverStrip?.Visible ?? false);
         bool escape = LearnKey(Key_(Key.Escape));
         await Frames(3);
-        bool left_ = escape && !LearnOn && _studyPanel.IsVisibleInTree() && !_learnPage.Visible && !_input.SideArrowsStep && _annotationLayer.ShowAnyway == null && !_labels.Fixed && CoverActive && !LearnKey(Key_(Key.Right));
+        bool left_ = escape && !LearnOn && _studyPanel.IsVisibleInTree() && !_learnPage!.Visible && !_input.SideArrowsStep && _annotationLayer.ShowAnyway == null && !_labels.Fixed && CoverActive && !LearnKey(Key_(Key.Right));
         SetCover(false);
         _modelPanel.SetShowNames(namesBefore);
         await Frames(2);
@@ -474,10 +474,10 @@ public partial class Main
         await Frames(2);
         BarChosen(BarLearn);
         await Frames(3);
-        bool fromMenu = LearnOn && _leftPage == LeftStudy && _learnPage.IsVisibleInTree();
+        bool fromMenu = LearnOn && _leftPage == LeftStudy && _learnPage!.IsVisibleInTree();
         SetLeftShown(LeftBookmarks, true);
         await Frames(3);
-        bool leftByPage = !LearnOn && !_learnPage.Visible;
+        bool leftByPage = !LearnOn && !_learnPage!.Visible;
         Check($"learn this bone: started from the model's menu › This scan it opens the Study page; going to another page of the left edge leaves it (menu {fromMenu}, page {leftByPage})", fromMenu && leftByPage);
 
         // ---- A tour: a folder of bookmarks played in order, in a strip over the view.

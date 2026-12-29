@@ -17,17 +17,24 @@ namespace Bones;
 /// HelpTopics): the scan shown, the display set, the view turned, and then
 /// everything but the picture's subject hidden: for "bone" the whole of the
 /// window's controls, the features and their names, leaving the scan alone
-/// with its display; for "control Name" every other control and the scan
-/// itself, leaving that control alone. The picture is cropped to the
-/// subject and saved as "<name>.png". "--helptopic=<id>" makes one topic's
-/// pictures only; "--helpfolder=<folder>" reads topics from another folder.
+/// with its display; "bone with X, Y" the scan with those controls over it,
+/// or with its marks and their names ("marks"); for "control Name" every
+/// other control and the scan itself, leaving that control alone
+/// ("controls X, Y", those together); for "window Name" one of the app's
+/// own windows as it stands, or the whole of Bones ("window Bones"). The
+/// picture is cropped to the subject and saved as "<name>.png".
+/// "--helptopic=<id>" makes one topic's pictures only, "--helppicture=<name>"
+/// one picture; "--helpfolder=<folder>" reads topics from another folder.
 /// The app quits when done, saying how many were made; any
 /// picture that could not be made, or in which anything else showed, is
 /// named and makes the run fail. The person's own layout, maps and notes
-/// are not used or changed, and the window is as a student sees it (not
-/// in author mode, even when started from the editor). A recipe's "open"
-/// has a part of the window opened for its picture once the scan is shown
-/// (Facts, the attachments, the planner's Beyond names) and closed after.
+/// are not used or changed (what a picture needs marked, bookmarked or
+/// answered is made in a folder of its own, deleted at the end), and the
+/// window is as a student sees it (not in author mode, even when started
+/// from the editor), with the details under the scan's name and the hints at
+/// the view's foot folded. A recipe's "open" has a part of the window opened, or
+/// something made, for its picture once the scan is shown
+/// (MainHelpPicturesOpen.cs), and everything is put back after it.
 /// </summary>
 public partial class Main
 {
@@ -54,19 +61,34 @@ public partial class Main
     {
         string folder = OS.GetCmdlineUserArgs().First(a => a.StartsWith("--helppictures="))["--helppictures=".Length..];
         string only = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--helptopic="))?["--helptopic=".Length..] ?? "";
+        string[] onlyPictures = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--helppicture="))?["--helppicture=".Length..].Split(',') ?? System.Array.Empty<string>();
         List<HelpTopics.Topic> topics = HelpTopics.ReadFolder(HelpFolder()).Where(t => only.Length == 0 || t.Id == only).ToList();
         Directory.CreateDirectory(folder);
         // The help is for students: what they see, never author mode's lines (Bones run from the editor is in author mode).
         _authoringOverride = false;
+        // Nothing is asked and no message stands over a picture, and no scan's own file is written.
+        _embedAutomatically = false;
+        // Marks, results and saved sessions made for a picture go into a folder of their own, never among the person's.
+        string scratch = Path.Combine(Path.GetTempPath(), "bones-help-pictures-" + System.Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(scratch);
+        _notesFolderOverride = Path.Combine(scratch, "notes");
+        _studyFolderOverride = scratch;
+        _studyLoaded = false;
+        _sessionSeedOverride = 11;
+        _scaleWarnings = true;
         int made = 0;
         List<string> failed = new();
         foreach (HelpTopics.Topic topic in topics)
             foreach (HelpTopics.Picture picture in topic.Pictures)
             {
+                if (onlyPictures.Length > 0 && !onlyPictures.Contains(picture.Name)) continue;
+                ulong began = Time.GetTicksMsec();
                 string problem = await MakeHelpPicture(picture, folder);
                 if (problem.Length == 0) made++;
                 else failed.Add($"{topic.Id}/{picture.Name}: {problem}");
+                GD.Print($"  {topic.Id}/{picture.Name}: {(problem.Length == 0 ? "made" : "failed")} in {(Time.GetTicksMsec() - began) / 1000.0:0.0} s");
             }
+        try { Directory.Delete(scratch, recursive: true); } catch (IOException) { }
         foreach (string failure in failed) GD.Print("HELP PICTURE FAILED: " + failure);
         GD.Print($"Help pictures: {made} made in {folder}, {failed.Count} failed, from {topics.Count} topic(s).");
         GetTree().Quit(failed.Count == 0 && topics.Count > 0 ? 0 : 1);
@@ -75,10 +97,23 @@ public partial class Main
     /// <summary>Make one picture by its recipe. Returns what went wrong, or nothing.</summary>
     private async Task<string> MakeHelpPicture(HelpTopics.Picture picture, string folder)
     {
-        if (_pack?.Specimens.FirstOrDefault(s => s.Id == picture.Scan) == null) return $"there is no scan \"{picture.Scan}\" in the pack";
-        await SetUpForHelpPicture(picture);
-        if (_specimenOnShow?.Id != picture.Scan || _subject == null) return "the scan could not be shown";
-        if (_colourMap != ColourMap.None && _mapDrawn == null) return "its colour map could not be drawn: " + _mapProblem;
+        bool whole = picture.Scan == HelpTopics.WholeSkeleton;
+        if (!whole && _pack?.Specimens.FirstOrDefault(s => s.Id == picture.Scan) == null) return $"there is no scan \"{picture.Scan}\" in the pack";
+        // The two texts over the view are folded for every picture: open, they lie over the bone's ends, and a press on either
+        // while the pictures are being made would change every picture after it.
+        SetDetailsShown(false);
+        _helpFold.Folded = true;
+        string notOpened = await SetUpForHelpPicture(picture);
+        if (whole ? !_mapOnShow : _subject == null) notOpened = "the scan could not be shown";
+        else if (notOpened.Length == 0 && _colourMap != ColourMap.None && _mapDrawn == null) notOpened = "its colour map could not be drawn: " + _mapProblem;
+        if (notOpened.Length > 0)
+        {
+            // Whatever did open is put away, so that the next picture starts from a clear window.
+            await CloseAfterHelpPicture(picture);
+            return notOpened;
+        }
+        await AtRest();
+        if (picture.Subject == "window") return await PictureOfHelpWindow(picture, folder);
 
         HiddenForPicture hidden = HideAllButSubject(picture, out string notFound);
         try
@@ -94,29 +129,88 @@ public partial class Main
             for (int i = 0; i < 4; i++) await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
             List<string> showing = ShowingBesidesSubject(picture);
             if (showing.Count > 0) return "something else showed: " + string.Join(", ", showing.Take(6));
-            Image whole = GetViewport().GetTexture().GetImage();
-            Rect2I crop = HelpPictureCrop(picture, whole.GetSize());
+            Image screen = GetViewport().GetTexture().GetImage();
+            Rect2I crop = HelpPictureCrop(picture, screen.GetSize());
             if (crop.Size.X < 8 || crop.Size.Y < 8) return "its subject is not on the screen";
-            if (picture.Subject == "bone") crop = OutlineOfBone(whole, crop);
-            Image cut = whole.GetRegion(crop);
-            if (picture.Subject == "bone") cut = FitOnBackground(cut, HelpBonePictureSize);
+            if (picture.Subject == "bone") crop = OutlineOfBone(screen, crop);
+            Image cut = screen.GetRegion(crop);
+            // A bone alone fills a picture of one size; with words over it, it is kept as large as they can be read at.
+            if (picture.Subject == "bone" && picture.With.Count == 0) cut = FitOnBackground(cut, HelpBonePictureSize);
+            if (picture.Subject == "control") cut = WithoutEmptyFoot(cut);
             Error saved = cut.SavePng(Path.Combine(folder, picture.FileName));
             return saved == Error.Ok ? "" : $"it could not be saved ({saved})";
         }
         finally
         {
             ShowAgain(hidden);
-            CloseAfterHelpPicture(picture.Open);
-            ResetDisplay();
+            await CloseAfterHelpPicture(picture);
         }
     }
 
+    /// <summary>
+    /// Wait until nothing glides any more (the view, the panels over it, the
+    /// half beside it), and a moment more for what grows or fades: a fast
+    /// computer draws a picture's four frames long before that is over.
+    /// </summary>
+    private async Task AtRest()
+    {
+        bool Gliding() => _rig.IsMoving || _viewPanels.Any(p => IsInstanceValid(p) && p.Rig.IsMoving) || _side is { Right: { } right } && right.Rig.IsMoving;
+        double until = Now + 6;
+        while (Gliding() && Now < until) await Frames(1);
+        await ToSignal(GetTree().CreateTimer(0.5), SceneTreeTimer.SignalName.Timeout);
+    }
+
+    /// <summary>A window of the app's own as it stands, or the whole of Bones, a little smaller than it is on the screen.</summary>
+    private async Task<string> PictureOfHelpWindow(HelpTopics.Picture picture, string folder)
+    {
+        try
+        {
+            for (int i = 0; i < 4; i++) await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+            Image screen = GetViewport().GetTexture().GetImage();
+            Rect2I crop = new(Vector2I.Zero, screen.GetSize());
+            bool whole = picture.Control == WholeWindow;
+            if (!whole)
+            {
+                if (HelpWindowCalled(picture.Control) is not { } window) return $"the window \"{picture.Control}\" is not open";
+                // Its frame reaches out past its content to hold its title; one with no frame ends where its content does.
+                Rect2I framed = new(window.Position, window.Size);
+                if (!window.Borderless && window.GetThemeStylebox("embedded_border") is StyleBoxFlat frame)
+                    framed = framed.GrowIndividual(Mathf.RoundToInt(frame.ExpandMarginLeft), Mathf.RoundToInt(frame.ExpandMarginTop), Mathf.RoundToInt(frame.ExpandMarginRight), Mathf.RoundToInt(frame.ExpandMarginBottom));
+                crop = framed.Intersection(crop);
+            }
+            if (crop.Size.X < 60 || crop.Size.Y < 40) return "its window is not on the screen";
+            Image cut = screen.GetRegion(crop);
+            if (whole) cut.Resize(HelpWholeWidth, Mathf.RoundToInt(HelpWholeWidth * (float)cut.GetHeight() / cut.GetWidth()), Image.Interpolation.Lanczos);
+            Error saved = cut.SavePng(Path.Combine(folder, picture.FileName));
+            return saved == Error.Ok ? "" : $"it could not be saved ({saved})";
+        }
+        finally
+        {
+            await CloseAfterHelpPicture(picture);
+        }
+    }
+
+    /// <summary>What a recipe calls the whole of the app's window.</summary>
+    private const string WholeWindow = "Bones";
+    /// <summary>A picture of the whole window is this wide.</summary>
+    private const int HelpWholeWidth = 1280;
+
+    private Window? HelpWindowCalled(string name) => EveryNodeUnder(this).OfType<Window>().FirstOrDefault(w => w.Name == name && w.Visible);
+
     /// <summary>Show the recipe's scan with its display set, turned to its view, and wait for any colour map.</summary>
-    private async Task SetUpForHelpPicture(HelpTopics.Picture picture)
+    private async Task<string> SetUpForHelpPicture(HelpTopics.Picture picture)
     {
         ResetDisplay();
         UseDisplayWords(picture.Display.Where(w => w != "none"));
-        ShowSpecimen(picture.Scan);
+        if (picture.Scan == HelpTopics.WholeSkeleton)
+        {
+            ShowWholeSkeleton();
+            await Until(() => _mapOnShow && !ScanIsLoading, 60);
+            await ViewSettled();
+            return await OpenForHelpPicture(picture);
+        }
+        if (_mapOnShow || _specimenOnShow?.Id != picture.Scan) SelectInList(picture.Scan);
+        else ShowSpecimen(picture.Scan);
         await ScanShown();
         for (int i = 0; i < 60 * 300 && _colourMap != ColourMap.None && _mapDrawn == null && _mapProblem.Length == 0; i++)
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
@@ -127,6 +221,7 @@ public partial class Main
         {
             case "turned": _rig.OrbitBy(new Vector2(200f, 60f)); break;
             case "close": _rig.OrbitBy(new Vector2(200f, 60f)); _rig.ZoomBy(0.5f); break;
+            case "closer": _rig.OrbitBy(new Vector2(200f, 60f)); _rig.ZoomBy(0.22f); break;
             // As the turn buttons give them.
             case "left": _rig.TurnBy(quarter, 0f, 0f); break;
             case "right": _rig.TurnBy(-quarter, 0f, 0f); break;
@@ -135,105 +230,28 @@ public partial class Main
             case "back": _rig.TurnBy(Mathf.Pi, 0f, 0f); break;
         }
         await ViewSettled();
-        await OpenForHelpPicture(picture.Open);
-    }
-
-    /// <summary>What the left edge showed before a picture opened the planner, to be put back after.</summary>
-    private (int Page, bool Collapsed)? _helpLeftWas;
-
-    /// <summary>The planner's column kept at its width for a picture, and how it was before.</summary>
-    private (Control Column, Control.SizeFlags Flags, Vector2 Least)? _helpPinned;
-
-    /// <summary>The mark chosen and whether the right edge was folded before a picture opened Facts, to be put back after.</summary>
-    private (string Selected, bool Collapsed)? _helpFactsWas;
-
-    /// <summary>
-    /// Open what a recipe names for its picture, the scan being shown: "facts",
-    /// the Facts part on the bone (no mark chosen), at the top of the right
-    /// edge; "attachments", Show attachments on; "beyond-names", Plan a
-    /// session… with its Beyond names group unfolded and its counts done.
-    /// </summary>
-    private async Task OpenForHelpPicture(string open)
-    {
-        switch (open)
-        {
-            case "facts":
-                _helpFactsWas = (_modelPanel.SelectedId, _rightDock.Collapsed);
-                _modelPanel.Select("");
-                ShowFactsPart();
-                await Frames(3);
-                break;
-            case "attachments":
-                SetAttachments(true);
-                await Frames(3);
-                break;
-            case "beyond-names":
-                _helpLeftWas = (_leftPage, _leftDock.Collapsed);
-                OpenPlan();
-                _planBeyondOpen = true;
-                ShowPlanBeyond();
-                await Frames(2);
-                for (int i = 0; i < 60 * 120 && (_planCounting != null || _planCountDue); i++) await Frames(1);
-                // The column scrolled to the group, as a person unfolding it sees it.
-                Control? group = _planAskScroll.FindChild("BeyondNames", true, false) as Control;
-                if (group != null) _planAskScroll.ScrollVertical = Mathf.Max(0, Mathf.RoundToInt(group.GlobalPosition.Y - _planAskScroll.GlobalPosition.Y + _planAskScroll.ScrollVertical) - 4);
-                // Its column kept at the width it has among the planner's four, so that it does not widen over the window when the others are hidden.
-                if (AncestorsOf(_planBeyondBody, this).OfType<Control>().FirstOrDefault(c => c.GetParent() is HBoxContainer row && row.GetChildren().OfType<Control>().Count(o => o.Visible) > 1) is { } column)
-                {
-                    _helpPinned = (column, column.SizeFlagsHorizontal, column.CustomMinimumSize);
-                    column.CustomMinimumSize = new Vector2(column.Size.X, column.CustomMinimumSize.Y);
-                    column.SizeFlagsHorizontal = Control.SizeFlags.ShrinkBegin;
-                }
-                await Frames(3);
-                break;
-        }
-    }
-
-    /// <summary>Close what <see cref="OpenForHelpPicture"/> opened, the window as it was.</summary>
-    private void CloseAfterHelpPicture(string open)
-    {
-        switch (open)
-        {
-            case "facts":
-                if (_helpFactsWas is { } facts)
-                {
-                    if (facts.Selected.Length > 0) _modelPanel.Select(facts.Selected);
-                    if (facts.Collapsed != _rightDock.Collapsed)
-                    {
-                        _rightDock.Collapsed = facts.Collapsed;
-                        WindowChanged();
-                    }
-                }
-                _helpFactsWas = null;
-                break;
-            case "attachments":
-                SetAttachments(false);
-                break;
-            case "beyond-names":
-                if (_helpPinned is { } pinned && IsInstanceValid(pinned.Column))
-                {
-                    pinned.Column.SizeFlagsHorizontal = pinned.Flags;
-                    pinned.Column.CustomMinimumSize = pinned.Least;
-                }
-                _helpPinned = null;
-                _planBeyondOpen = false;
-                ShowPlanBeyond();
-                ClosePlan();
-                if (_helpLeftWas is { } was)
-                {
-                    _leftPage = was.Page;
-                    _leftDock.Collapsed = was.Collapsed;
-                    ApplyLeftPage();
-                    WindowChanged();
-                }
-                _helpLeftWas = null;
-                break;
-        }
+        if (picture.Subject == "bone" && !picture.View.StartsWith("close")) await FillViewWithBone();
+        return await OpenForHelpPicture(picture);
     }
 
     /// <summary>The control a recipe names, anywhere in the window's controls.</summary>
     private Control? HelpPictureControl(string name) =>
-        GetNodeOrNull<CanvasLayer>("Interface")?.FindChild(name, recursive: true, owned: false) as Control;
+        // A name used twice (the bar's Bookmarks, and the panel's) has what it is in before it: "LeftPages/Bookmarks".
+        name.Contains('/') ? NamedControl(name)
+        : GetNodeOrNull<CanvasLayer>("Interface")?.FindChild(name, recursive: true, owned: false) as Control
+        ?? EveryNodeUnder(this).OfType<Control>().FirstOrDefault(c => c.Name == name && c.IsVisibleInTree());
+
+    /// <summary>The controls a recipe names besides its subject: over a bone, or beside a control. "marks" is the names of the marks, drawn over the bone.</summary>
+    private List<Control> HelpPictureOthers(HelpTopics.Picture picture, out string notFound)
+    {
+        notFound = "";
+        List<Control> others = new();
+        foreach (string name in picture.With)
+            if (name == "marks") others.Add(_labels);
+            else if (HelpPictureControl(name) is { } control) others.Add(control);
+            else notFound = $"there is no control called \"{name}\"";
+        return others;
+    }
 
     /// <summary>
     /// Hide everything but the picture's subject: for a bone, the window's
@@ -251,14 +269,25 @@ public partial class Main
             part.Visible = false;
             hidden.Parts.Add(part);
         }
-        Hide3D(_annotationLayer);
+        List<Control> others = HelpPictureOthers(picture, out notFound);
+        if (notFound.Length > 0) return hidden;
+        if (!picture.With.Contains("marks")) Hide3D(_annotationLayer);
+        // The whole skeleton's key and card stand over the view by themselves, on no layer.
+        foreach (Control? own in new Control?[] { _wholeLegend, _mapCard })
+            if (own is { Visible: true } && own.Name != picture.Control)
+            {
+                own.Visible = false;
+                hidden.Items.Add(own);
+            }
         if (picture.Subject == "bone")
         {
-            if (layer.Visible)
+            if (others.Count > 0) HideRest(hidden, layer, others);
+            else if (layer.Visible)
             {
                 layer.Visible = false;
                 hidden.Interface = layer;
             }
+            // The grid is behind the bone, on a layer of its own; the rest of what is drawn on other layers (a lesson's card) goes.
             return hidden;
         }
         Control? subject = HelpPictureControl(picture.Control);
@@ -267,6 +296,15 @@ public partial class Main
             notFound = $"there is no control called \"{picture.Control}\"";
             return hidden;
         }
+        // A lesson's card and the whole skeleton's stand over the view: what is under them goes.
+        if (_tutorialLayer != null && _tutorialLayer.IsAncestorOf(subject) || subject == _mapCard)
+        {
+            Hide3D(_subject);
+            layer.Visible = false;
+            hidden.Interface = layer;
+        }
+        // There, in a menu or in a window of the app's own, it stands alone as it is.
+        if (!layer.IsAncestorOf(subject)) return hidden;
         Hide3D(_subject);
         // A control in a folded part of the right edge is brought out (the turn buttons, in Turning); the colour map's key on the view
         // shows only while the one in the Display part cannot be seen, so that part is folded for its picture (B3).
@@ -286,20 +324,26 @@ public partial class Main
             _displayPart.Open = false;
             PollPanelKey();
         }
-        foreach (CanvasItem item in EveryCanvasItem(layer))
+        others.Insert(0, subject);
+        HideRest(hidden, layer, others);
+        return hidden;
+    }
+
+    /// <summary>Hide every control but these, what they hold and what holds them; the containers they sit in stay, but draw nothing of their own over the picture.</summary>
+    private static void HideRest(HiddenForPicture hidden, CanvasLayer layer, List<Control> kept)
+    {
+        foreach (CanvasItem item in EveryCanvasItem(layer).ToList())
         {
-            if (!item.Visible || item == subject || item.IsAncestorOf(subject) || subject.IsAncestorOf(item)) continue;
+            if (!item.Visible || kept.Any(k => item == k || item.IsAncestorOf(k) || k.IsAncestorOf(item))) continue;
             item.Visible = false;
             hidden.Items.Add(item);
         }
-        // The containers it sits in stay, but draw nothing of their own over the picture.
-        foreach (CanvasItem above in AncestorsOf(subject, layer).OfType<CanvasItem>())
+        foreach (CanvasItem above in kept.SelectMany(k => AncestorsOf(k, layer)).OfType<CanvasItem>().Distinct())
         {
-            if (above is not (PanelContainer or Panel)) continue;
+            if (above is not (PanelContainer or Panel) || kept.Contains(above)) continue;
             hidden.Faded.Add((above, above.SelfModulate));
             above.SelfModulate = new Color(1f, 1f, 1f, 0f);
         }
-        return hidden;
     }
 
     private static IEnumerable<Node> AncestorsOf(Node node, Node upTo)
@@ -335,19 +379,25 @@ public partial class Main
     {
         List<string> showing = new();
         CanvasLayer layer = GetNode<CanvasLayer>("Interface");
-        if (_annotationLayer.IsVisibleInTree()) showing.Add("the features");
+        if (_annotationLayer.IsVisibleInTree() && !picture.With.Contains("marks")) showing.Add("the features");
+        List<Control> others = HelpPictureOthers(picture, out _);
         if (picture.Subject == "bone")
         {
-            if (layer.Visible) showing.Add("the window's controls");
+            if (others.Count == 0 && layer.Visible) showing.Add("the window's controls");
             if (_subject == null || !_subject.IsVisibleInTree()) showing.Add("not the scan");
+            if (others.Count > 0)
+                showing.AddRange(EveryCanvasItem(layer).Where(i => i.IsVisibleInTree() && !DrawsNothing(i) && !others.Any(k => i == k || i.IsAncestorOf(k) || k.IsAncestorOf(i))).Select(i => i.Name.ToString()));
+            showing.AddRange(others.Where(o => o != _labels && !o.IsVisibleInTree()).Select(o => $"not {o.Name}"));
             return showing;
         }
         Control? subject = HelpPictureControl(picture.Control);
         if (subject == null || !subject.IsVisibleInTree()) showing.Add("not the control");
+        if (subject != null && !layer.IsAncestorOf(subject)) return showing;
         if (_subject != null && _subject.IsVisibleInTree()) showing.Add("the scan");
         foreach (CanvasItem item in EveryCanvasItem(layer))
         {
-            if (subject == null || !item.IsVisibleInTree() || item == subject || item.IsAncestorOf(subject) || subject.IsAncestorOf(item)) continue;
+            if (subject == null || !item.IsVisibleInTree() || DrawsNothing(item) || item == subject || item.IsAncestorOf(subject) || subject.IsAncestorOf(item)) continue;
+            if (others.Any(k => item == k || item.IsAncestorOf(k) || k.IsAncestorOf(item))) continue;
             showing.Add(item.Name);
         }
         foreach (Window window in GetTree().Root.GetChildren().OfType<Window>().Concat(FindChildren("*", "Window", true, false).OfType<Window>()))
@@ -355,11 +405,51 @@ public partial class Main
         return showing;
     }
 
+    /// <summary>A container that only lays out what it holds: nothing of it can be seen (what it holds is looked at by itself).</summary>
+    private static bool DrawsNothing(CanvasItem item) => item is BoxContainer or MarginContainer or CenterContainer or GridContainer or FlowContainer || item.GetType() == typeof(Control);
+
+    /// <summary>
+    /// Come so close, or go so far, that all of the bone is seen and fills
+    /// most of the view, however it is turned: a long bone would be cut at the
+    /// title line otherwise, and one seen from its end be small.
+    /// </summary>
+    private async Task FillViewWithBone()
+    {
+        const float wanted = 0.9f;
+        List<Vector3> points = new();
+        foreach (MeshInstance3D mesh in _meshes.Where(m => IsInstanceValid(m) && m.Mesh != null))
+        {
+            Vector3[] all = mesh.Mesh.SurfaceGetArrays(0)[(int)Mesh.ArrayType.Vertex].AsVector3Array();
+            for (int i = 0; i < all.Length; i += System.Math.Max(1, all.Length / 3000)) points.Add(mesh.GlobalTransform * all[i]);
+        }
+        if (points.Count == 0) return;
+        Rect2 room = _viewArea.GetGlobalRect();
+        Vector2 middle = room.GetCenter();
+        for (int tries = 0; tries < 6; tries++)
+        {
+            // How much of the way from the middle of the view to its edge the bone reaches, on whichever side it reaches furthest.
+            float share = 0f;
+            foreach (Vector3 point in points)
+            {
+                Vector2 at = (_rig.Camera.UnprojectPosition(point) - middle).Abs();
+                share = Mathf.Max(share, Mathf.Max(at.X / (room.Size.X * 0.5f), at.Y / (room.Size.Y * 0.5f)));
+            }
+            if (Mathf.Abs(share - wanted) < 0.02f) return;
+            _rig.ZoomBy(share / wanted);
+            await ViewSettled();
+        }
+    }
+
     /// <summary>Where to cut the picture from the window: round the bone as seen, or round the control, with a margin.</summary>
     private Rect2I HelpPictureCrop(HelpTopics.Picture picture, Vector2I size)
     {
         Rect2 around;
-        if (picture.Subject == "bone" && _subject != null)
+        // With words or controls over the bone, all of the view: what is drawn on it is found by OutlineOfBone.
+        if (picture.Subject == "bone" && picture.With.Count > 0)
+        {
+            around = _viewArea.GetGlobalRect();
+        }
+        else if (picture.Subject == "bone" && _subject != null)
         {
             Aabb box = SubjectBox();
             List<Vector2> seen = new();
@@ -370,10 +460,14 @@ public partial class Main
         }
         else if (HelpPictureControl(picture.Control) is { } control)
         {
-            around = control.GetGlobalRect().Grow(8f);
+            around = control.GetGlobalRect();
+            foreach (Control other in HelpPictureOthers(picture, out _)) around = around.Merge(other.GetGlobalRect());
+            around = around.Grow(8f);
             // A control in a scrolling column is seen only within the column's frame.
             foreach (ScrollContainer scroll in AncestorsOf(control, GetNode<CanvasLayer>("Interface")).OfType<ScrollContainer>())
                 around = around.Intersection(scroll.GetGlobalRect().Grow(8f));
+            // One in a window of the app's own is where that window stands.
+            if (control.GetWindow() is { } own && own != GetWindow()) around.Position += own.Position;
         }
         else
         {
@@ -419,6 +513,22 @@ public partial class Main
             box = box is { } so ? so.Merge(part) : part;
         }
         return box ?? new Aabb(Vector3.Zero, Vector3.One);
+    }
+
+    /// <summary>A panel's picture without the empty part under what it holds (rows of pixels all alike), so that its words are larger beside the topic's.</summary>
+    private static Image WithoutEmptyFoot(Image picture)
+    {
+        const int kept = 14, frame = 12;
+        int width = picture.GetWidth(), height = picture.GetHeight(), last = height - frame;
+        bool Alike(int row)
+        {
+            for (int x = 0; x < width; x += 2)
+                if (!picture.GetPixel(x, row).IsEqualApprox(picture.GetPixel(x, last))) return false;
+            return true;
+        }
+        int foot = last;
+        while (foot > 0 && Alike(foot - 1)) foot--;
+        return last - foot < 60 ? picture : picture.GetRegion(new Rect2I(0, 0, width, foot + kept));
     }
 
     /// <summary>A picture fitted inside a size, kept to its shape, in the middle of the view's own background.</summary>

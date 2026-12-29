@@ -75,12 +75,13 @@ public partial class Main
             if (id == "last" && _studyFile.Last is { } last) StartStudySession(last, "The same as last time");
             else if (_studyReadyMade.Concat(_studyFile.Sessions).FirstOrDefault(s => s.Id == id) is { } session) StartStudySession(session.Options, session.Name);
         };
-        // "?" sits before « in the heading, as S1 draws it; the help itself waits (it is not changed for now).
+        // "?" sits before « in the heading, as S1 draws it: the help's page on the study mode.
         _studyHelp = new Button
         {
-            Name = "StudyHelp", Text = "?", Flat = true, FocusMode = Control.FocusModeEnum.None, Disabled = true, Visible = false, CustomMinimumSize = new Vector2(30f, 30f),
-            TooltipText = Bones.Ui.Tips.Text(NotReady + "what the study mode is and how it chooses what to ask, in the help"),
+            Name = "StudyHelp", Text = "?", Flat = true, FocusMode = Control.FocusModeEnum.None, Visible = false, CustomMinimumSize = new Vector2(30f, 30f),
+            TooltipText = Bones.Ui.Tips.Text("What the study mode is and how it chooses what to ask, in the help"),
         };
+        _studyHelp.Pressed += () => OpenHelp(Bones.Ui.HelpWindow.TopicPage + "study");
         if (_leftDock.FoldButton?.GetParent() is Control header)
         {
             header.AddChild(_studyHelp);

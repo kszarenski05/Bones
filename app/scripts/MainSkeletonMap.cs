@@ -93,7 +93,7 @@ public partial class Main
         Bones.Ui.Tips.Line(colours, MapColourResults, "How well you know each bone, from your answers so far and the schedule: known well, shaky, weak, not studied yet (as in Your results)");
         colours.IdPressed += id => SetMapColouring(id switch { MapColourOne => MapColouring.OneColour, MapColourCodes => MapColouring.ColourCodes, MapColourResults => MapColouring.Results, _ => MapColouring.HasScan });
         topRow.AddChild(_mapColourButton);
-        topRow.MoveChild(_mapColourButton, _modelMenuButton.GetIndex());
+        topRow.MoveChild(_mapColourButton, _modelMenuButton!.GetIndex());
 
         _mapBackButton = new Button
         {
@@ -173,6 +173,8 @@ public partial class Main
         ShowSubject(ready.Root, $"The whole skeleton\nA reference model (BodyParts3D, CC BY 4.0), standing in anatomical position · {has + none} of the {has + none + missing} bones and teeth");
         _subjectScan = ready;
         _mapOnShow = true;
+        // Its file is in metres, a scan's in millimetres: the rulers, the grid, the scale bar and a saved picture go by this.
+        Measure.ModelScale = Bones.Core.Import.ImportRules.MillimetresPer(skeleton.Units) is > 0 and var worth ? worth : 1.0;
         _mapMeshes.Clear();
         foreach (MeshInstance3D mesh in _meshes)
         {
@@ -196,6 +198,12 @@ public partial class Main
             _mapFoldedRight = true;
         }
         ChooseOnMap(chosen);
+        if (chosen.Length == 0)
+        {
+            // The bone list follows: left on the scan that was on show, its row would do nothing when pressed to go back to it.
+            if (RowWith(SkeletonEntry) is { } row) SelectListRowQuietly(row, keepChoice: true);
+            else _tree.DeselectAll();
+        }
         ShowMapBits(true);
         UpdateStatus();
         return true;
@@ -206,6 +214,7 @@ public partial class Main
     {
         if (!_mapOnShow) return;
         _mapOnShow = false;
+        Measure.ModelScale = 1.0;
         _mapMeshes.Clear();
         _mapChosen = _mapHover = "";
         ShowMapBits(false);
@@ -442,6 +451,13 @@ public partial class Main
     private List<Specimen> MapScans(string bone) =>
         _pack == null ? new List<Specimen>() : SkeletonMap.ScansOf(_pack, bone, s => _marks.IsIgnored(s.Id), ToVerify);
 
+    /// <summary>How many scans of real bone there are of a bone, in words: its generic model is not one of them.</summary>
+    private string ScanCountWords(string bone)
+    {
+        int scans = MapScans(bone).Count(s => !s.Generic);
+        return scans == 0 ? "no scan yet" : scans == 1 ? "1 scan" : $"{scans} scans";
+    }
+
     /// <summary>Open a bone's scan from the map: its last opened, else the first its card lists.</summary>
     private void OpenFromMap(string bone)
     {
@@ -526,19 +542,24 @@ public partial class Main
         }
 
         List<Specimen> scans = MapScans(bone.Id);
-        Words(scans.Count == 0 ? "SCANS OF THIS BONE · none yet" : $"SCANS OF THIS BONE · {scans.Count}", 12, Bones.Ui.Look.Dim, strong: true);
+        int real = scans.Count(s => !s.Generic);
+        Words($"SCANS OF THIS BONE · {(real == 0 ? "none yet" : real.ToString(System.Globalization.CultureInfo.InvariantCulture))}{(real < scans.Count ? " · and a generic model" : "")}", 12, Bones.Ui.Look.Dim, strong: true);
         foreach (Specimen scan in scans)
         {
             HBoxContainer row = new();
             row.AddThemeConstantOverride("separation", 10);
             VBoxContainer words = new() { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
-            Label title = new() { Text = ScanTitle(scan), AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(280f, 0f) };
+            string kind = DescribeKind(scan);
+            Label title = new() { Text = scan.Generic ? char.ToUpperInvariant(kind[0]) + kind[1..] : ScanTitle(scan), AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(280f, 0f) };
             Bones.Ui.Look.FontSize(title, 14);
             words.AddChild(title);
             string where = _pack.IsOwn(scan) ? "your own" : ToVerify(scan) ? "to verify" : "the collection";
             string licence = scan.Provenance.Licence.Length > 0 ? " · " + scan.Provenance.Licence : "";
             int stars = _marks.RatingOf(scan.Id);
-            Label more = new() { Text = $"{scan.Provenance.Method}{(scan.Provenance.Method.Length > 0 ? " · " : "")}{where}{licence}{(stars > 0 ? " · " + new string('★', stars) : "")}" };
+            // The title says what a generic model is: where it is from is enough here. A long line wraps within the card.
+            string how = scan.Generic ? SourceOf(scan) : scan.Provenance.Method;
+            Label more = new() { Text = $"{how}{(how.Length > 0 ? " · " : "")}{where}{licence}{(stars > 0 ? " · " + new string('★', stars) : "")}",
+                AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(280f, 0f) };
             Bones.Ui.Look.FontSize(more, 12);
             more.AddThemeColorOverride("font_color", Bones.Ui.Look.Quiet);
             words.AddChild(more);
@@ -559,7 +580,6 @@ public partial class Main
         _mapCardRows.AddChild(links);
         if (OtherSide(bone) is { } other)
         {
-            int count = MapScans(other.Id).Count;
             HBoxContainer side = new();
             Label words = new() { Text = "The other side:" };
             Bones.Ui.Look.FontSize(words, 13);
@@ -567,7 +587,7 @@ public partial class Main
             side.AddChild(words);
             string otherId = other.Id;
             side.AddChild(Link(MapBoneName(other), "Choose the same bone of the other side on the map", () => ChooseOnMap(otherId)));
-            Label scansWords = new() { Text = count == 0 ? "· no scan yet" : count == 1 ? "· 1 scan" : $"· {count} scans" };
+            Label scansWords = new() { Text = "· " + ScanCountWords(other.Id) };
             Bones.Ui.Look.FontSize(scansWords, 13);
             scansWords.AddThemeColorOverride("font_color", Bones.Ui.Look.Quiet);
             side.AddChild(scansWords);
@@ -636,8 +656,7 @@ public partial class Main
             string words = MapBoneName(bone) + (SkeletonMap.LookOf(_pack, bone.Id, s => _marks.IsIgnored(s.Id)) switch
             {
                 MapBoneLook.NotInMap => " · not in the map",
-                MapBoneLook.NoScan => " · no scan yet",
-                _ => MapScans(bone.Id).Count == 1 ? " · 1 scan" : $" · {MapScans(bone.Id).Count} scans",
+                _ => " · " + ScanCountWords(bone.Id),
             });
             marks.Words(pointer - origin + new Vector2(16f, 12f), words, Bones.Ui.Look.Text);
         }

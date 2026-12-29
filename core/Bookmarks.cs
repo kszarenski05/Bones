@@ -146,7 +146,7 @@ public static class KeptPanels
     {
         if (!Finite(q, 4)) return new double[] { 0, 0, 0, 1 };
         double length = Math.Sqrt(q!.Sum(x => x * x));
-        return length < 1e-9 ? new double[] { 0, 0, 0, 1 } : q.Select(x => x / length).ToArray();
+        return length < 1e-9 ? new double[] { 0, 0, 0, 1 } : q!.Select(x => x / length).ToArray();
     }
 
     /// <summary>A place as kept: inside the view, no smaller than <see cref="SmallestShare"/>; the starting place when it cannot be used.</summary>

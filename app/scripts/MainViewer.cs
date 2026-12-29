@@ -981,6 +981,12 @@ void fragment() {" + (cut ? CutAwayHere : "") + @"
                 case "scalebar": _scaleBarShown = true; break;
                 case "directions": _directionMarksShown = true; break;
                 case "white": _backdrop = Backdrop.White; break;
+                case "grey": _backdrop = Backdrop.Mid; break;
+                case "black": _backdrop = Backdrop.Black; break;
+                case "raking": SetLight(RakingLight); break;
+                case "headlight": SetLight(HeadLight); break;
+                case "rulers": SetRulersOrGrid(true, true); break;
+                case "grid": SetRulersOrGrid(false, true); break;
                 case "section": _sectionFromCommandLine = SectionKind.AcrossLength; break;
                 case "sectionview": _sectionFromCommandLine = SectionKind.FacingView; break;
                 case "slab": _sectionShapeFromCommandLine = "slab"; break;

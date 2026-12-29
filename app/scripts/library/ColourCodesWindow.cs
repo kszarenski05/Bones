@@ -22,7 +22,7 @@ public partial class ColourCodesWindow : Window
     public event Action? Changed;
 
     private ScanMarks _marks = new();
-    private IReadOnlyList<(string Source, int Scans)> _sourcesNow = Array.Empty<(string, int)>();
+    private IReadOnlyList<(string Source, string Count)> _sourcesNow = Array.Empty<(string, string)>();
     private string _scan = "", _scanName = "";
     private Label _about = null!;
     private VBoxContainer _sources = null!, _codes = null!;
@@ -92,7 +92,7 @@ public partial class ColourCodesWindow : Window
     }
 
     /// <summary>Show the window for these marks. <paramref name="scanId"/> is the scan on show, if any, whose codes can be ticked.</summary>
-    public void Open(ScanMarks marks, IReadOnlyList<(string Source, int Scans)> sources, string scanId, string scanName)
+    public void Open(ScanMarks marks, IReadOnlyList<(string Source, string Count)> sources, string scanId, string scanName)
     {
         _marks = marks;
         _sourcesNow = sources;
@@ -110,13 +110,13 @@ public partial class ColourCodesWindow : Window
         foreach (Node child in _sources.GetChildren()) { _sources.RemoveChild(child); child.QueueFree(); }
         foreach (Node child in _codes.GetChildren()) { _codes.RemoveChild(child); child.QueueFree(); }
 
-        foreach ((string source, int scans) in _sourcesNow)
+        foreach ((string source, string count) in _sourcesNow)
         {
             HBoxContainer row = new();
             row.AddThemeConstantOverride("separation", 10);
             string name = source;
-            row.AddChild(Picker(_marks.SourceColour(source), $"The colour scans from {source} are shown in", colour => _marks.SetSourceColour(name, colour)));
-            Label label = new() { Text = $"{source}  ({(scans == 1 ? "1 scan" : scans + " scans")})", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, ClipText = true, VerticalAlignment = VerticalAlignment.Center };
+            row.AddChild(Picker(_marks.SourceColour(source), $"The colour shown beside what is from {source}", colour => _marks.SetSourceColour(name, colour)));
+            Label label = new() { Text = $"{source}  ({count})", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, ClipText = true, VerticalAlignment = VerticalAlignment.Center };
             Bones.Ui.Look.FontSize(label, 15);
             row.AddChild(label);
             _sources.AddChild(row);
@@ -210,5 +210,6 @@ public partial class ColourCodesWindow : Window
 
     /// <summary>The sources listed, and how many codes.</summary>
     public IReadOnlyList<string> SourcesListed => _sourcesNow.Select(s => s.Source).ToList();
+    public string CountListed(string source) => _sourcesNow.FirstOrDefault(s => s.Source == source).Count ?? "";
     public int CodesListed => _marks.Codes.Count;
 }

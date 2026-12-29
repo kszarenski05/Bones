@@ -189,9 +189,15 @@ public partial class Main
         BarChosen(BarTooltips);
         bool tipsBack = _tooltipsOn && Find<CheckBox>("ShowTooltips") is { Disabled: false };
         Check("preferences, tooltips and help: Show tooltips turns every tooltip off and on (Display › Tooltips and Help › Tooltips alike)", tipsOff && tipsBack);
-        bool later = Find<CheckBox>("FOneForMore") is { Disabled: true } fOne && fOne.TooltipText.StartsWith(NotReady)
-            && Find<OptionButton>("TooltipWait") is { Disabled: true, Selected: 1 } wait && wait.TooltipText.StartsWith(NotReady);
-        Check("preferences, tooltips and help: Show hints on the view folds and unfolds the hints under the view (Display › Hints on the view alike); how long tooltips wait and \"F1 for more\" are greyed, saying why",
+        bool hintAsStarted = _helpHintOn && Find<CheckBox>("FOneForMore") is { Disabled: false, ButtonPressed: true };
+        Tick("FOneForMore", false);
+        bool hintOff = !_helpHintOn;
+        PutPreferencesBack(PreferencePart.TooltipsAndHelp);
+        bool hintBack = _helpHintOn && Find<CheckBox>("FOneForMore") is { ButtonPressed: true };
+        Check($"preferences, tooltips and help: End tooltips with \"F1 for more\" is ticked as Bones starts, is unticked and put back, and the section leads to the tutorial (ticked {hintAsStarted}, off {hintOff}, back {hintBack})",
+            hintAsStarted && hintOff && hintBack && Find<Button>("OpenTutorial") is { Disabled: false } && Find<Button>("ForgetTutorial") is { Disabled: false });
+        bool later = Find<OptionButton>("TooltipWait") is { Disabled: true, Selected: 1 } wait && wait.TooltipText.StartsWith(NotReady);
+        Check("preferences, tooltips and help: Show hints on the view folds and unfolds the hints under the view (Display › Hints on the view alike); how long tooltips wait is greyed, saying why",
             hintsOff && !_helpFold.Folded && later);
         await Snapshot("preferences-2-tooltips");
 

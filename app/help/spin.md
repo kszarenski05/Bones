@@ -36,5 +36,6 @@ While Spin is on, On now, at the top of the right edge, shows "Spinning"; clicki
 
 ## Related topics
 
+- [Rock](rock)
 - [Turning the model](turning)
-- [The gyro ball](gyro-ball)
+- [Named views and the turn buttons](named-views)

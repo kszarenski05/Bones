@@ -20,8 +20,9 @@ Use it to keep your bearings while you turn a bone, and to jump straight to a st
 
 1. Drag the ball to turn the bone with it.
 2. Drag round its outer ring to roll the bone in the plane of the screen.
-3. Pull the ring across the ball to flip the bone over the way you pull: right across is half a turn.
+3. Click the ring to flip the bone over to its other side, or pull the ring across the ball to flip it the way you pull: right across is half a turn.
 4. Press one of the six labelled ends to look straight at that side of the bone.
+5. To change how the ball looks, open Preferences › Window: a globe, as Bones starts, lines alone, or a cube with the names on its faces. There you can also have it stay at its full size instead of growing when you point at it.
 
 ## Reading the result
 
@@ -35,4 +36,6 @@ The labelled end nearest you is the side you are looking at. Ends drawn larger a
 ## Related topics
 
 - [Turning the model](turning)
-- [Spin](spin)
+- [Named views and the turn buttons](named-views)
+- [Setting up a scan's views](set-up)
+- [Preferences](preferences)

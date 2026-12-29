@@ -76,7 +76,7 @@ public partial class Main
 
     private void BuildLoupe(Node layer)
     {
-        _loupe = new Loupe { Name = "Magnifier", Visible = false };
+        _loupe = new Loupe { Name = "MagnifierLens", Visible = false };
         layer.AddChild(_loupe);
     }
 

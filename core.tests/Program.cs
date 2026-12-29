@@ -165,7 +165,7 @@ public static class Program
         Check($"nothing in app, core, core.tests, packs, tools or the files at the top holds a banned word, in its text, its name or its bytes; the help's {helpFiles} files among them ({WordList.Banned.Count} words)", offenders.Count == 0 && helpFiles > 0);
 
         LicenceTests.Run(repo);
-        PublishTests.Run(repo);
+        PublishTests.Run(repo, pack);
 
         Check("loader: a folder that does not exist is an error", PackLoader.Load(Path.Combine(packs, "no-such-pack")).HasErrors);
 

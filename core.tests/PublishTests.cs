@@ -4,9 +4,10 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Text;
-using System.Text.Json.Nodes;
+using Bones.Publish;
 
 namespace Bones.Core.Tests;
 
@@ -15,48 +16,56 @@ namespace Bones.Core.Tests;
 /// them. Bones run from the Godot editor writes a block of the scan's details,
 /// and any marks, into a scan's display.glb when it is shown; marks and renamed
 /// view directions go into a model.json beside it. Before publishing,
-/// tools/scans/clean_pack_scans.py --clean takes them out.
+/// tools/scans/clean-pack-scans.cmd --clean takes them out (tools/publish,
+/// whose own code is checked here), and the Windows build is packed into the
+/// two downloads.
 /// </summary>
 internal static class PublishTests
 {
-    private static readonly string[] Markers = { "bones_annotations", "bones_feature", "KHR_node_visibility" };
-    private static readonly Dictionary<string, string> DefaultLabels = new()
+    internal static void Run(string repo, ContentPack pack)
     {
-        ["anterior"] = "Anterior", ["posterior"] = "Posterior", ["superior"] = "Superior", ["inferior"] = "Inferior", ["right"] = "Right", ["left"] = "Left",
-    };
-
-    internal static void Run(string repo)
-    {
-        List<string> found = new();
-        int glbs = 0;
-        foreach (string folder in Directory.Exists(Path.Combine(repo, "packs")) ? Directory.GetDirectories(Path.Combine(repo, "packs")) : Array.Empty<string>())
-        {
-            string specimens = Path.Combine(folder, "specimens");
-            if (!Directory.Exists(specimens)) continue;
-            foreach (string scan in Directory.GetDirectories(specimens).OrderBy(d => d, StringComparer.Ordinal))
-            {
-                string relative = Path.GetRelativePath(repo, scan).Replace('\\', '/');
-                string glb = Path.Combine(scan, "display.glb"), settings = Path.Combine(scan, "model.json");
-                if (File.Exists(glb))
-                {
-                    glbs++;
-                    string json = GlbJson(glb);
-                    string[] held = Markers.Where(m => json.Contains(m, StringComparison.Ordinal)).ToArray();
-                    if (held.Length > 0) found.Add($"{relative}/display.glb holds {string.Join(", ", held)}");
-                }
-                if (File.Exists(settings) && SettingsProblems(File.ReadAllText(settings)) is { Count: > 0 } problems)
-                    found.Add($"{relative}/model.json holds {string.Join(", ", problems)}");
-            }
-        }
-        foreach (string line in found.Take(20)) Console.WriteLine("  not as it came: " + line);
-        if (found.Count > 0) Console.WriteLine("  to clean them: python tools/scans/clean_pack_scans.py --clean");
-        Program.Check($"publish: the collection's {glbs} scan files hold only what came with them: no details block, no marks, no renamed view directions{(found.Count > 0 ? $" ({found.Count} do not)" : "")}",
-            glbs > 0 && found.Count == 0);
+        List<PackScans.Held> found = PackScans.Look(repo, out int scans);
+        foreach (PackScans.Held held in found.Take(20))
+            Console.WriteLine($"  not as it came: {Path.GetRelativePath(repo, held.Folder).Replace('\\', '/')}/{held.Name} holds {string.Join(", ", held.What)}");
+        if (found.Count > 0) Console.WriteLine("  to clean them: tools\\scans\\clean-pack-scans.cmd --clean");
+        Program.Check($"publish: the collection's {scans} scan files hold only what came with them: no details block, no marks, no renamed view directions{(found.Count > 0 ? $" ({found.Count} do not)" : "")}",
+            scans > 0 && found.Count == 0);
 
         Program.Check("publish: the check finds marks and renamed view directions in a model.json, and passes one with the default directions and a scale only",
-            SettingsProblems("{\"labels\":{\"right\":\"Medial\",\"left\":\"Lateral\"},\"annotations\":[{\"id\":\"a1\"}]}").Count == 2
-            && SettingsProblems("{\"notOnScan\":[\"x\"]}").Count == 1
-            && SettingsProblems("{\"labels\":{\"anterior\":\"Anterior\",\"right\":\"Right\"},\"annotations\":[],\"scale\":{\"units\":\"mm\"}}").Count == 0);
+            PackScans.SettingsProblems("{\"labels\":{\"right\":\"Medial\",\"left\":\"Lateral\"},\"annotations\":[{\"id\":\"a1\"}]}").Count == 2
+            && PackScans.SettingsProblems("{\"notOnScan\":[\"x\"]}").Count == 1
+            && PackScans.SettingsProblems("{\"labels\":{\"anterior\":\"Anterior\",\"right\":\"Right\"},\"annotations\":[],\"scale\":{\"units\":\"mm\"}}").Count == 0);
+        Program.Check("publish: a number in a cleaned file is written in its shortest form, whole numbers as they stand",
+            new[] { "12", "-0", "0.5", "1.0", "1E-05", "0.0001", "123456789012345680.0", "1000000000000000.0", "-0.10000000149011612", "2.5e-7", "0.0" }.Select(PackScans.Number)
+                .SequenceEqual(new[] { "12", "0", "0.5", "1.0", "1e-05", "0.0001", "1.2345678901234568e+17", "1000000000000000.0", "-0.10000000149011612", "2.5e-07", "0.0" }));
+
+        string folder = Path.Combine(Path.GetTempPath(), "bones-publish-" + Guid.NewGuid().ToString("N"));
+        // What the two jobs say as they go is not a result of the tests.
+        TextWriter console = Console.Out;
+        bool cleaned = false, packed = false, packedAsItCame = false;
+        int tried = 0;
+        try
+        {
+            Console.SetOut(new StringWriter());
+            cleaned = CleanedAsItCame(pack, Path.Combine(folder, "scans"), out tried);
+            packed = PackedInTwo(repo, pack, Path.Combine(folder, "build"), Path.Combine(folder, "zips"), out packedAsItCame);
+        }
+        finally
+        {
+            Console.SetOut(console);
+            if (Directory.Exists(folder)) Directory.Delete(folder, recursive: true);
+        }
+        Program.Check($"publish: marks, a hidden one and the scan's details written into each of the {tried} real scans are found and taken out again, each file is left as it came to the byte, its model.json is moved aside, and the files as they were are kept",
+            cleaned && tried > 0);
+        Program.Check("publish: the build is packed into two downloads: the program in a folder of its own with the licence and the readme, and the packs with the readme",
+            packed);
+        Program.Check("publish: a scan looked at from the editor before the build was made is packed as it came, to the byte, without its marks; the project's own file is left alone, and the licence and readme beside the program are the project's",
+            packedAsItCame);
+
+        string[] commands = Directory.GetFiles(Path.Combine(repo, "tools"), "*.cmd", SearchOption.AllDirectories);
+        string[] otherEnds = commands.Where(f => File.ReadAllText(f).Replace("\r\n", "").Contains('\n')).Select(f => Path.GetFileName(f)).ToArray();
+        Program.Check($"publish: every command file in tools has Windows line endings: with others Windows can lose its place in one{(otherEnds.Length > 0 ? $" (not {string.Join(", ", otherEnds)})" : "")}",
+            commands.Length > 0 && otherEnds.Length == 0);
 
         IconChecks(repo);
     }
@@ -108,27 +117,70 @@ internal static class PublishTests
         return Enumerable.Range(0, count).Select(i => bytes[6 + 16 * i] == 0 ? 256 : bytes[6 + 16 * i]).OrderBy(s => s).ToArray();
     }
 
-    /// <summary>The JSON part of a binary glTF file, or "" if the file is not one.</summary>
-    internal static string GlbJson(string path)
+    /// <summary>Write into copies of the real scans what Bones writes run from the editor, clean them, and compare.</summary>
+    private static bool CleanedAsItCame(ContentPack pack, string root, out int tried)
     {
-        using FileStream stream = File.OpenRead(path);
-        byte[] head = new byte[20];
-        if (stream.Read(head, 0, 20) < 20 || Encoding.ASCII.GetString(head, 0, 4) != "glTF") return "";
-        int length = BitConverter.ToInt32(head, 12);
-        byte[] json = new byte[length];
-        int read = 0;
-        while (read < length && stream.Read(json, read, length - read) is var n && n > 0) read += n;
-        return Encoding.UTF8.GetString(json, 0, read);
+        Dictionary<string, byte[]> asItCame = new();
+        foreach (Specimen scan in pack.Specimens.Where(s => !s.Generic))
+        {
+            string from = Path.Combine(pack.Directory, "specimens", scan.Id, "display.glb"), folder = Path.Combine(root, "packs", "trial", "specimens", scan.Id);
+            if (!File.Exists(from)) continue;
+            string file = Path.Combine(folder, "display.glb");
+            asItCame[file] = LookedAtFromTheEditor(pack, scan, from, file);
+        }
+        tried = asItCame.Count;
+        bool found = PackScans.Look(root, out _).Count == 2 * tried && PackScans.Run(root, clean: false) == 1;
+        bool clean = PackScans.Run(root, clean: true) == 0 && PackScans.Look(root, out _).Count == 0;
+        string kept = Path.Combine(root, "build", "scan-clean-backup");
+        return found && clean
+            && asItCame.All(f => File.ReadAllBytes(f.Key).SequenceEqual(f.Value) && !File.Exists(Path.Combine(Path.GetDirectoryName(f.Key)!, "model.json")))
+            && Directory.GetFiles(kept, "display.glb", SearchOption.AllDirectories).Length == tried && Directory.GetFiles(kept, "model.json", SearchOption.AllDirectories).Length == tried;
     }
 
-    /// <summary>What a scan's model.json holds that did not come with the scan: marks, "not on this scan", renamed view directions.</summary>
-    internal static List<string> SettingsProblems(string text)
+    /// <summary>
+    /// Copy a scan and write into the copy what Bones writes run from the editor: three marks, one of them
+    /// hidden, the scan's details, and a model.json with a mark in it. The copy as it was before is returned.
+    /// </summary>
+    private static byte[] LookedAtFromTheEditor(ContentPack pack, Specimen scan, string from, string to)
     {
-        List<string> problems = new();
-        if (JsonNode.Parse(text) is not JsonObject root) return problems;
-        if (root["annotations"] is JsonArray { Count: > 0 } marks) problems.Add($"{marks.Count} marks");
-        if (root["notOnScan"] is JsonArray { Count: > 0 }) problems.Add("a \"not on this scan\" list");
-        if (root["labels"] is JsonObject labels && DefaultLabels.Any(d => labels[d.Key] is JsonValue v && v.GetValue<string>() != d.Value)) problems.Add("renamed view directions");
-        return problems;
+        List<Annotation> marks = new()
+        {
+            new Annotation { Id = "a1", Kind = AnnotationKind.Point, Name = "Point \u00e9", Note = "A note.", Start = new double[] { 1, 1, 0 }, Colour = "#ff5a5f" },
+            new Annotation { Id = "a2", Kind = AnnotationKind.Distance, Name = "Width", Start = new double[] { 0, 0, 0 }, Path = { new double[] { 0, 0, 0 }, new double[] { 3, 4, 0 } }, Shown = false },
+            new Annotation { Id = "a3", Kind = AnnotationKind.Polygon, Name = "Facet", Start = new double[] { 0, 0, 0 }, Path = { new double[] { 0, 0, 0 }, new double[] { 4, 0, 0 }, new double[] { 4, 3, 0 } } },
+        };
+        byte[] asItCame = PackScans.Cleaned(File.ReadAllBytes(from));
+        string folder = Path.GetDirectoryName(to)!;
+        Directory.CreateDirectory(folder);
+        File.WriteAllBytes(to, asItCame);
+        GlbAnnotations.Write(to, marks, null, 100.0, model: ModelRecord.Of(pack, scan, new ModelSettings()));
+        File.WriteAllText(Path.Combine(folder, "model.json"), "{\"annotations\":[{\"id\":\"a1\"}]}");
+        return asItCame;
+    }
+
+    /// <summary>Pack a made-up build, one of its scans looked at from the editor, and look at what is in the two downloads.</summary>
+    private static bool PackedInTwo(string repo, ContentPack pack, string build, string to, out bool asItCame)
+    {
+        asItCame = false;
+        foreach (string file in new[] { "Bones.exe", "Bones.pck", "LICENSE.txt", "readme.txt", "old.zip", "data_Bones/Bones.dll", "packs/human-adult/pack.json", "packs/human-adult/specimens/a/display.glb" })
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(build, file))!);
+            File.WriteAllText(Path.Combine(build, file), "trial");
+        }
+        (Specimen scan, string from) = pack.Specimens.Where(s => !s.Generic).Select(s => (Scan: s, File: Path.Combine(pack.Directory, "specimens", s.Id, "display.glb")))
+            .Where(s => File.Exists(s.File)).OrderBy(s => new FileInfo(s.File).Length).First();
+        string inside = $"packs/human-adult/specimens/{scan.Id}/display.glb", copy = Path.Combine(build, inside);
+        byte[] project = File.ReadAllBytes(from), came = LookedAtFromTheEditor(pack, scan, from, copy);
+        bool written = PackScans.Look(build, out _).Count == 2;
+        if (WindowsZips.Run(repo, new[] { build, "--out", to }) != 0) return false;
+        string[] zips = Directory.GetFiles(to).OrderBy(f => f, StringComparer.Ordinal).ToArray();
+        static string[] Names(string zip) { using ZipArchive read = ZipFile.OpenRead(zip); return read.Entries.Select(e => e.FullName).OrderBy(n => n, StringComparer.Ordinal).ToArray(); }
+        static byte[] Entry(string zip, string name) { using ZipArchive read = ZipFile.OpenRead(zip); using Stream from = read.GetEntry(name)!.Open(); using MemoryStream all = new(); from.CopyTo(all); return all.ToArray(); }
+        asItCame = written && zips.Length == 2 && Entry(zips[0], inside).SequenceEqual(came) && File.ReadAllBytes(copy).SequenceEqual(came) && File.ReadAllBytes(from).SequenceEqual(project)
+            && new[] { "LICENSE.txt", "readme.txt" }.All(t => File.ReadAllBytes(Path.Combine(build, t)).SequenceEqual(File.ReadAllBytes(Path.Combine(repo, t))));
+        return zips.Length == 2
+            && Path.GetFileName(zips[0]).EndsWith("-scans.zip", StringComparison.Ordinal) && Path.GetFileName(zips[1]).EndsWith("-windows.zip", StringComparison.Ordinal)
+            && Names(zips[0]).SequenceEqual(new[] { "packs/human-adult/pack.json", "packs/human-adult/specimens/a/display.glb", inside, "readme.txt" }.OrderBy(n => n, StringComparer.Ordinal))
+            && Names(zips[1]).SequenceEqual(new[] { "Bones/Bones.exe", "Bones/Bones.pck", "Bones/LICENSE.txt", "Bones/data_Bones/Bones.dll", "Bones/readme.txt" });
     }
 }

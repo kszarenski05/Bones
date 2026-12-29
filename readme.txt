@@ -24,6 +24,7 @@ CONTENTS
    9. How to: common jobs for developers
   10. Contributing
   11. Credits and the licences of others' work
+  12. No warranty; not a medical device
 
 
 ---------------------------------------------------------------------------
@@ -123,10 +124,14 @@ rights it gives end automatically for anyone who breaks its terms.
 ---------------------------------------------------------------------------
 
 Installing a build
-  1. Unzip the Windows build into a folder of your own.
-  2. Keep the "packs" folder beside Bones.exe: it holds the bone list and
-     the scans.
-  3. Run Bones.exe. There is nothing to install and nothing is sent over the
+  Bones comes as two downloads: Bones-<version>-windows.zip (the program)
+  and Bones-<version>-scans.zip (the bone list and the scans).
+  1. Unzip Bones-<version>-windows.zip into a folder of your own. It holds
+     a folder "Bones" with Bones.exe in it.
+  2. Open Bones-<version>-scans.zip and put its "packs" folder into that
+     "Bones" folder, beside Bones.exe.
+  3. Run Bones.exe. Windows may say "Windows protected your PC", because
+     the program is not signed: choose More info, then Run anyway. There is nothing to install and nothing is sent over the
      internet, except when you import a scan from a web page yourself.
 
 Getting about
@@ -142,6 +147,15 @@ Getting about
   - Keys: arrows turn (Shift slides), + and - zoom, Q and E roll, Home goes
     back to the starting view, Ctrl+F finds a bone, a scan, a bookmark or
     any menu option.
+
+Learning Bones
+  - Help > Tutorial... has 28 short lessons, done in Bones itself on the
+    scans. Each step says what to do and ticks itself when you have done
+    it. Take them in order or start with any one; a lesson you leave is
+    carried on where you left it. Bones offers the tutorial once, the
+    first time it opens.
+  - Help > Help topics... explains every part of the app and can be
+    searched. Point at anything and press F1 to read about it.
   - Help > Keys and mouse lists every control. Every button and menu line
     has a tooltip; Help > Tooltips turns them all on or off.
 
@@ -179,8 +193,9 @@ site:
     in Godot, Editor > Manage Export Templates > Download and Install.
   - The .NET 8 SDK: https://dotnet.microsoft.com/download
   - Git: https://git-scm.com
-  - Python 3, only for the helper scripts in tools/, with the packages they
-    use: numpy, trimesh, scipy, matplotlib, pillow and fast-simplification
+  - Python 3, only for the .py helper scripts in tools/ (none of them is
+    needed to run, build or publish Bones), with the packages they use:
+    numpy, trimesh, scipy, matplotlib, pillow and fast-simplification
     (pip install numpy trimesh scipy matplotlib pillow fast-simplification).
     tools/ta2 also uses pdftotext, from Poppler.
   - Any code editor you like (Visual Studio, Visual Studio Code, Rider).
@@ -246,7 +261,15 @@ Run both before every commit; both must pass.
          tools\export\export-windows.cmd debug      (a build that reports more)
      The build goes to build\windows (or build\windows-debug), with the
      packs folder beside Bones.exe.
-  4. Zip the whole folder to give it away. Keep LICENSE.txt with it.
+  4. The build for students is then packed into the two downloads given
+     away, in build\: Bones-<version>-windows.zip (the program, with
+     LICENSE.txt and readme.txt) and Bones-<version>-scans.zip (the packs
+     folder). Two downloads keep each one under 100 MB. To pack again
+     without building, run
+         dotnet run --project tools/publish -- zips
+     The version in the names is app/project.godot's config/version; change
+     it there and in app/export_presets.cfg (file and product version)
+     for each new version.
 
   The build carries the licence, the authors, the list of contributing
   authors and the licences and notices of Godot, .NET, the type and the
@@ -261,10 +284,11 @@ Run both before every commit; both must pass.
   app/              The Godot project (C#). app/scripts/Main*.cs are one
                     partial class, Main, the window; app/scripts/ui,
                     view, model, import, library and data hold the parts it
-                    is built from. app/help holds the help topics,
-                    app/fonts the type, app/licences the licences that
-                    travel with a build, app/CONTRIBUTORS.txt the
-                    contributing authors.
+                    is built from. app/help holds the help topics and
+                    their pictures, app/help/lessons the tutorial's
+                    lessons, app/fonts the type, app/licences the
+                    licences that travel with a build,
+                    app/CONTRIBUTORS.txt the contributing authors.
   core/             Everything that does not need the engine: the data
                     model, the pack's loader and validator, measuring,
                     slicing, colour maps, importing, the study mode.
@@ -279,8 +303,9 @@ Run both before every commit; both must pass.
                     pictures (help-pictures), the app's icon (icon), the
                     whole skeleton from BodyParts3D (bp3d), the landmark
                     catalogue from Terminologia Anatomica (ta2), checking,
-                    converting and cleaning scans (scans), and the first
-                    bone list (packgen).
+                    converting and cleaning scans (scans), the jobs done
+                    before publishing (publish, a small .NET program), and
+                    the first bone list (packgen).
   LICENSE.txt       The licence and the authors' notice.
   readme.txt        This file.
 
@@ -322,18 +347,31 @@ Keep the collection's scan files as they came (before every publish)
   any marks made on it, into the scan's display.glb when it is shown. The
   published collection holds only what came with each scan, so before
   publishing run:
-      python tools/scans/clean_pack_scans.py            (lists what it finds)
-      python tools/scans/clean_pack_scans.py --clean    (takes it out)
+      tools\scans\clean-pack-scans.cmd            (lists what it finds)
+      tools\scans\clean-pack-scans.cmd --clean    (takes it out)
+  or, on any system, dotnet run --project tools/publish -- scans --clean.
   It keeps every bone's mesh and colour byte for byte and copies what it
   replaces to build/scan-clean-backup/. The core tests fail while any of
   the collection's scan files holds such things.
 
 Remake the help's pictures or the icon
   tools\help-pictures\make-help-pictures.cmd runs the app's picture mode
-  for every help topic, then draws the icon with tools/icon/make_icon.py
-  (python tools/icon/make_icon.py app/icon.png does the icon alone). It
+  for every help topic (add a topic's name for its pictures only). The icon
+  is drawn by tools/icon/make_icon.py, and only has to be drawn again when
+  that script is changed: python tools/icon/make_icon.py app/icon.png
   writes app/icon.png and, beside it, app/icon.ico, the icon Windows shows
   for Bones.exe, on the window's title bar and on the taskbar.
+
+Write a help topic or a lesson
+  A topic is a text file in app/help: its title, where it is found, then
+  its parts, always in the same order (What it is ... Related). A picture
+  is one line with its caption and a recipe, which tells the picture mode
+  what to show. A lesson is a text file in app/help/lessons: each step
+  says what to do, what the app looks for to tick it ("Done when:"), what
+  to draw a ring round ("Point at:") and which topics say more ("More:").
+  The contents.txt in each folder puts them in order. The core tests read
+  every one and say what is wrong with it; the self-test does every step
+  of every lesson.
 
 Rules the code keeps
   - Real bone only. The app never invents a bone's shape; aids drawn on
@@ -342,6 +380,8 @@ Rules the code keeps
     deletes a person's files without asking.
   - Every control and menu line has a tooltip, given through
     Bones.Ui.Tips.Text(...); the core tests check it.
+  - Every control and menu line leads to a help topic (F1), and what a
+    topic explains to a student is used in a lesson; the tests check both.
   - Long work runs off the main thread, so the window keeps 30 fps.
   - Every new source file starts with the licence notice the others carry.
   - Both test runs pass before a change is committed.
@@ -407,6 +447,15 @@ These parts were made by others and keep their own licences:
   this source; a build carries their licences and notices
   (app/licences/dotnet-*.txt, and Godot's own, shown under Help > Sources
   and licences).
+
+
+---------------------------------------------------------------------------
+12. NO WARRANTY; NOT A MEDICAL DEVICE
+---------------------------------------------------------------------------
+
+Bones is a study aid, offered as it is, without warranty of any kind (see
+the licence's section 5). It is not a medical device, and nothing it shows
+is for diagnosing or treating anyone.
 
 
 Copyright (c) 2026 David Szarenski and Kaitlyn Szarenski.

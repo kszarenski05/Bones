@@ -38,11 +38,32 @@ public partial class Main
         Check($"map: the whole skeleton is shown in the view in place of a scan, every one of its {_mapMeshes.Count} bones its own part; no scan on show",
             shown && _mapOnShow && _mapMeshes.Count == 228 && _specimenOnShow == null && _subject != null);
         Check("map: its title says what it is: The whole skeleton, A map, not bone; the model's menu is not offered on it; Colour ▾ is",
-            _titleLabel.Text == "The whole skeleton" && _mapTag!.Visible && !_modelMenuButton.Visible && _mapColourButton!.Visible && _statusLabel.Text.Contains("reference model"));
+            _titleLabel.Text == "The whole skeleton" && _mapTag!.Visible && !_modelMenuButton!.Visible && _mapColourButton!.Visible && _statusLabel.Text.Contains("reference model"));
         Check("map: coloured by what the collection has: a bone with a scan light, one with none darker; the legend counts them",
             MaterialOf("humerus_l")?.AlbedoColor == MapIvory && MaterialOf("femur_r")?.AlbedoColor == MapGrey
             && _wholeLegend!.Visible && _wholeLegendText!.Text.Contains("Has a scan   4") && _wholeLegendText.Text.Contains("Not in the map   10") && _rightDock.Collapsed);
         Check("map: it faces the viewer in anatomical position: the camera looks from its front (+Z)", _rig.Camera.GlobalTransform.Basis.Z.Z > 0.95f);
+        // Shown while a scan was chosen in the list, the list's own row for it is chosen, so that the scan's row can be pressed to go back.
+        if (humerus != null)
+        {
+            SelectInList(humerus.Id);
+            await Frames(3);
+            string scansRow = _tree.GetSelected()?.GetMetadata(0).AsString() ?? "";
+            ShowWholeSkeleton();
+            await Frames(3);
+            string chosenRow = _tree.GetSelected()?.GetMetadata(0).AsString() ?? "";
+            Check($"map: shown over a scan, the bone list's row for the whole skeleton is chosen, not the scan's (\"{scansRow}\", then \"{chosenRow}\")",
+                scansRow.Length > 0 && scansRow != SkeletonEntry && _mapOnShow && chosenRow == SkeletonEntry);
+        }
+        // Its file is in metres: what is drawn over the view to be read off must say its true size, that of a grown man.
+        bool rulersWere = _rulerSettings.Rulers;
+        _rulerSettings.Rulers = true;
+        await Frames(3);
+        double tall = _mapMeshes.Values.Select(m => m.GlobalTransform * m.GetAabb()).Aggregate((a, b) => a.Merge(b)).Size.Y * Measure.ModelScale;
+        double fromRulers = _rulers.WorkOutScale(out _) ? _rulers.ShownStep / _rulers.Step : 0;
+        _rulerSettings.Rulers = rulersWere;
+        Check($"map: its rulers, grid and scale bar go by its own units (metres): the skeleton is {tall:0} mm tall by them, with no warning",
+            tall is > 1500 and < 2000 && System.Math.Abs(fromRulers * Measure.MillimetresPer(Measure.Unit) - Measure.ModelScale) < 1e-6 && !Measure.ScaleUnconfirmed && !_rulers.Unconfirmed);
         await Snapshot("map-01-whole");
 
         // Choosing a bone: lit, its card with its real scans.
@@ -61,7 +82,7 @@ public partial class Main
             && _mapCardRows!.FindChildren("*", "Button", true, false).OfType<Button>().Any(b => b.Text == "Open")
             && _tree.GetSelected()?.GetMetadata(0).AsString() == "humerus_l");
         Check("map: the card names the bone with its side, and the other side, with its scans",
-            _mapCardRows.FindChildren("*", "Label", true, false).OfType<Label>().Any(l => l.Text == "Humerus (left)")
+            _mapCardRows!.FindChildren("*", "Label", true, false).OfType<Label>().Any(l => l.Text == "Humerus (left)")
             && _mapCardRows.FindChildren("*", "Button", true, false).OfType<Button>().Any(b => b.Text == "Humerus (right)"));
         await Snapshot("map-02-humerus-chosen");
 
@@ -69,7 +90,7 @@ public partial class Main
         ChooseOnMap("malleus_l");
         await Frames(3);
         Check("map: a bone the map lacks has its card: not in the map, and why; none of its scans yet",
-            _mapCard.Visible && _mapCardRows.FindChildren("*", "Label", true, false).OfType<Label>().Any(l => l.Text == "Not in the map")
+            _mapCard!.Visible && _mapCardRows.FindChildren("*", "Label", true, false).OfType<Label>().Any(l => l.Text == "Not in the map")
             && _mapCardRows.FindChildren("*", "Label", true, false).OfType<Label>().Any(l => l.Text.Contains("ear ossicles")));
         if (!headless && skeleton.EntryOf("malleus_l") is { } malleus && MapScreenPoint(malleus.At) is { } ring)
         {
@@ -110,12 +131,12 @@ public partial class Main
         await ScanShown();
         await Frames(3);
         Check("map: opening a bone's scan from the map shows it in place of the map; the map's bits go; the model's menu is back",
-            _specimenOnShow?.Id == "humerus_l_kontny" && !_mapOnShow && !_mapTag.Visible && !_wholeLegend.Visible && !_mapCard.Visible && _modelMenuButton.Visible && !_rightDock.Collapsed);
+            _specimenOnShow?.Id == "humerus_l_kontny" && !_mapOnShow && !_mapTag!.Visible && !_wholeLegend!.Visible && !_mapCard.Visible && _modelMenuButton!.Visible && !_rightDock.Collapsed);
         BarChosen(BarShowOnMap);
         await Frames(3);
         Check("map: This scan › Show it on the whole skeleton shows the map with the scan's bone chosen, and ⤡ Back to the scan",
             _mapOnShow && _mapChosen == "humerus_l" && _mapBackButton!.Visible && humerus != null && _mapBackButton.Text.Contains(ScanTitle(humerus)));
-        _mapBackButton.EmitSignal(BaseButton.SignalName.Pressed);
+        _mapBackButton!.EmitSignal(BaseButton.SignalName.Pressed);
         await ScanShown();
         await Frames(3);
         Check("map: ⤡ Back to … shows that scan again", _specimenOnShow?.Id == "humerus_l_kontny" && !_mapOnShow);
@@ -183,11 +204,11 @@ public partial class Main
         _navSides!.On = 1;
         _nav.Back = true;
         await Frames(3);
-        Check("navigator: Back shows it from behind: the left humerus now on the figure's left", Middle("humerus_l").X < _navPort.Size.X * 0.5f && _navCamera.GlobalTransform.Basis.Z.Z < -0.95f);
+        Check("navigator: Back shows it from behind: the left humerus now on the figure's left", Middle("humerus_l").X < _navPort.Size.X * 0.5f && _navCamera!.GlobalTransform.Basis.Z.Z < -0.95f);
         _nav.Back = false;
         SetNavigatorRegion(MapRegion.Hands);
         await Frames(3);
-        Check($"navigator: Hands zooms to the hand of the scan's side (the left: {_nav.RegionSide}, {_navCamera.Size:0.000} m high); the scaphoid is found there ({NavigatorBoneAt(Front("scaphoid_l"))})",
+        Check($"navigator: Hands zooms to the hand of the scan's side (the left: {_nav.RegionSide}, {_navCamera!.Size:0.000} m high); the scaphoid is found there ({NavigatorBoneAt(Front("scaphoid_l"))})",
             _nav.RegionSide == Bones.Core.Side.Left && _navCamera.Size < 0.4f && NavigatorBoneAt(Front("scaphoid_l")) == "scaphoid_l");
         await Snapshot("map-00-navigator-hand");
         _nav.Zoom = 2f;
@@ -204,10 +225,10 @@ public partial class Main
         await Frames(3);
         Check("navigator: while the whole skeleton fills the view it is folded to \"In the view · ⤡ Back to …\"",
             !_navBody.Visible && _navInView!.Visible && _navBack!.Visible && _navBack.Text.StartsWith("⤡ Back to "));
-        _navBack.EmitSignal(BaseButton.SignalName.Pressed);
+        _navBack!.EmitSignal(BaseButton.SignalName.Pressed);
         await ScanShown();
         await Frames(3);
-        Check("navigator: back to the scan, it is open again", _navBody.Visible && !_navInView.Visible && _specimenOnShow?.Id == "humerus_l_kontny");
+        Check("navigator: back to the scan, it is open again", _navBody.Visible && !_navInView!.Visible && _specimenOnShow?.Id == "humerus_l_kontny");
         _nav = kept;
         ApplyNavigatorShape();
     }

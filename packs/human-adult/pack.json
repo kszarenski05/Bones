@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "id": "human-adult",
+  "title": "Human skeleton",
+  "species": "Homo sapiens",
+  "version": "0.1.0",
+  "language": "en",
+  "notes": "Bone list drafted from standard anatomical terminology. Not yet reviewed by an anatomist."
+}

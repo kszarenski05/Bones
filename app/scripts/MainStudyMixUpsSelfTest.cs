@@ -159,7 +159,7 @@ public partial class Main
         string onMap = pack.Bones.First(b => StudyKeys.BoneOf(b) == asked).Id;
         ChooseResultsBone(onMap);
         await Frames(2);
-        int alone = _mixUpsTree.GetRoot().GetChildCount();
+        int alone = _mixUpsTree!.GetRoot().GetChildCount();
         ChooseResultsBone(onMap);
         await Frames(2);
         Check($"mix-ups: a click on a bone of the map keeps its pairs alone ({alone}); again, every pair",
@@ -167,7 +167,7 @@ public partial class Main
         ShowResultsTab(false);
         await Frames(2);
         Check("mix-ups: back on Everything asked, the map shows how well each bone is known again",
-            _resultsEverything.Visible && !_resultsMixUps.Visible && _resultsLegend.Text != MixUpsLegendText);
+            _resultsEverything!.Visible && !_resultsMixUps!.Visible && _resultsLegend!.Text != MixUpsLegendText);
         ShowResultsTab(true);
         await Frames(2);
         // Compare from the list: the two side by side, the results stepping aside.

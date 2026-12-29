@@ -1,0 +1,86 @@
+# The help's contents: a group's title on a line of its own, then its topics
+# in order, each a line "- " and the topic's id (its file's name without .md).
+# Every topic is in one group; core.tests checks it.
+
+Getting about
+- window
+- skeleton
+- bone-list
+- find
+- turning
+- gyro-ball
+- moving
+- named-views
+- spin
+- rock
+
+Looking closer
+- surface
+- relief-light
+- projection
+- curvature-map
+- thickness-map
+- slices
+- two-ends
+- slice-figures
+- rulers
+- magnifier
+- on-now
+
+Marking
+- marks
+- brush
+- changing-marks
+- checklist
+- cover-names
+
+Measuring
+- distance
+- angles
+- board
+- fitted-shapes
+- height
+- table
+- scale
+
+Comparing
+- view-panels
+- side-by-side
+
+What is known
+- facts
+- attachments
+
+Studying
+- study
+- learn
+- session
+- on-the-bone
+- beyond-names
+- plan
+- results
+- papers
+- make-paper
+- study-files
+- study-settings
+
+Keeping and sharing
+- bookmarks
+- tours
+- sorting-scans
+- pictures
+- copies
+- saving
+
+Scans of your own
+- about-scan
+- model-folders
+- set-up
+- make-your-own-scan
+- sources
+- adding-to-collection
+
+Making Bones yours
+- preferences
+- keys
+- help

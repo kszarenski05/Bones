@@ -208,8 +208,8 @@ public partial class Main
             && _makePaper.Spelling == Spelling.Close && _planBack!.Disabled;
         _makeSpelling.ButtonAt(0).EmitSignal(BaseButton.SignalName.Pressed);
         await Frames(1);
-        bool changed = _makePaper.Spelling == Spelling.Exact && _leftDock.Subtitle.Text.EndsWith("· yours, changed") && !_planBack.Disabled;
-        _planBack.EmitSignal(BaseButton.SignalName.Pressed);
+        bool changed = _makePaper.Spelling == Spelling.Exact && _leftDock.Subtitle.Text.EndsWith("· yours, changed") && !_planBack!.Disabled;
+        _planBack!.EmitSignal(BaseButton.SignalName.Pressed);
         await MakeReady();
         bool putBack = _makePaper.Spelling == Spelling.Close && _leftDock.Subtitle.Text.EndsWith("· yours") && _planBack.Disabled && _makePaper.Stations.Count == stations;
         _makeName.Text = "Week 7 practical, changed (test)";

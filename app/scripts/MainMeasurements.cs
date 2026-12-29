@@ -98,6 +98,7 @@ public partial class Main
         _tableToWindow = TableButton("⧉ Open as a window", "Take the table out of the right edge into a window of its own, which can be moved and sized", () => ShowTable(asWindow: true));
         top.AddChild(_tableToWindow);
         _tableToPanel = TableButton("⤡ Back to the panel", "Close the table and put the right edge back as it was: its parts, its width, and the Skeleton panel if it was open", CloseTable);
+        _tableToPanel.Name = "TableBack";
         top.AddChild(_tableToPanel);
 
         // Which kinds, then what can be done with them.
@@ -139,7 +140,9 @@ public partial class Main
         Button columns = TableButton("Columns…", "Choose which columns the table shows; the name is always shown", () => { });
         columns.Pressed += () => _bar.OpenAt(_columnsMenu, columns.GetGlobalRect().Position + new Vector2(0f, columns.Size.Y));
         actions.AddChild(columns);
-        actions.AddChild(TableButton("Copy every figure", "Put every figure on the clipboard, one to a row, in millimetres and degrees, ready to paste into a spreadsheet", () => DisplayServer.ClipboardSet(MeasurementText('\t'))));
+        Button copy = TableButton("Copy every figure", "Put every figure on the clipboard, one to a row, in millimetres and degrees, ready to paste into a spreadsheet", () => CopyFigures());
+        copy.Name = "TableCopy";
+        actions.AddChild(copy);
         actions.AddChild(TableButton("Save as CSV…", "Save every figure, one to a row, as a CSV file in millimetres and degrees, with each point's position, for a spreadsheet or a statistics program", AskWhereToSaveTable));
 
         // A word on the scale, while it is not confirmed.
@@ -261,7 +264,7 @@ public partial class Main
         heading.AddChild(_tablePlaceAgain);
         heading.AddChild(TableButton("Copy its figures", "Put this feature's figures on the clipboard, one to a row, in millimetres and degrees", () =>
         {
-            if (TableChosenFeature() is { } feature) DisplayServer.ClipboardSet(MeasurementText('\t', new[] { feature }));
+            if (TableChosenFeature() is { } feature) CopyFigures(new[] { feature });
         }));
         _tableDelete = TableButton("Delete", "Delete the feature (Ctrl+Z takes it back)", () =>
         {
@@ -692,6 +695,13 @@ public partial class Main
         _tableChosenId = _tableRows[row];
         _modelPanel.Select(_tableRows[row], focus: true);
         FillTableChosen();
+    }
+
+    /// <summary>Put every figure (of every feature, or of those given) on the clipboard.</summary>
+    private void CopyFigures(IEnumerable<Annotation>? features = null)
+    {
+        DisplayServer.ClipboardSet(MeasurementText('\t', features));
+        LessonSaw("figures copied");
     }
 
     /// <summary>Every figure (of every feature, or of those given), one to a row, in millimetres and degrees: comma-separated for a file, tab-separated for the clipboard.</summary>

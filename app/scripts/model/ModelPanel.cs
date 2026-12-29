@@ -203,6 +203,8 @@ public partial class ModelPanel : PanelContainer
     public static bool IsMark(AnnotationKind kind) => kind is AnnotationKind.Point or AnnotationKind.Line or AnnotationKind.Area or AnnotationKind.Brush;
 
     public bool IsPicking => _picking != null;
+    /// <summary>What is being placed now, if anything is.</summary>
+    public AnnotationKind? Placing => _picking;
     /// <summary>True while an existing feature's place is being picked again.</summary>
     public bool IsPlacingAgain => _replacingId.Length > 0 && _picking != null;
     /// <summary>The Undo button as it stands: its tooltip, and whether it can be pressed.</summary>
@@ -2094,8 +2096,10 @@ public partial class ModelPanel : PanelContainer
         _atTop.TooltipText = Bones.Ui.Tips.Text("The side of the bone that is at the top of the screen right now");
         _facing.ItemSelected += _ => Refresh();
         _atTop.ItemSelected += _ => Refresh();
-        page.AddChild(NewButton("Set from this view", () => SetFromView(AnatomicalFrame.Directions[_facing.Selected], AnatomicalFrame.Directions[_atTop.Selected]),
-            "Record the way the model sits from how it is turned now. The six view buttons and the gyro ball then use this model's names"));
+        Button setFrom = NewButton("Set from this view", () => SetFromView(AnatomicalFrame.Directions[_facing.Selected], AnatomicalFrame.Directions[_atTop.Selected]),
+            "Record the way the model sits from how it is turned now. The six view buttons and the gyro ball then use this model's names");
+        setFrom.Name = "SetFromView";
+        page.AddChild(setFrom);
         _ownViewsReset = NewButton("Use the collection's views again", () => UseTheCollectionsViews(),
             "Put away the names and the orientation you set for this scan, and go back to the ones it came with. Undo brings yours back");
         page.AddChild(_ownViewsReset);

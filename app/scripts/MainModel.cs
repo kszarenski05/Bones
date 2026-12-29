@@ -542,6 +542,7 @@ public partial class Main
     {
         if (_bookmarks.Find(id) is not { } bookmark || _pack == null) return false;
         _bookmarkAt = id;
+        LessonSaw("bookmark gone to");
         if (_pack.Specimens.All(s => s.Id != bookmark.Scan))
         {
             ShowNothing($"{bookmark.Name}\nThis bookmark's scan is no longer here.");
@@ -863,7 +864,7 @@ public partial class Main
         if (ScaleOnShow() == null) return;
         if (_scaleWindow == null)
         {
-            _scaleWindow = new AcceptDialog { Unresizable = false, Title = "Units and scale", OkButtonText = "Close", Size = new Vector2I(620, 430) };
+            _scaleWindow = new AcceptDialog { Name = "UnitsAndScale", Unresizable = false, Title = "Units and scale", OkButtonText = "Close", Size = new Vector2I(620, 430) };
             VBoxContainer box = new();
             box.AddThemeConstantOverride("separation", 10);
             _scaleWindow.AddChild(box);
@@ -1172,6 +1173,7 @@ public partial class Main
         _modelPanel.Changed += OnModelChanged;
         WireColours();
         WireKeys();
+        WireHelp();
         _modelPanel.Changed += OnChecklistModelChanged;
         _modelPanel.LandmarkMarked += OnLandmarkMarked;
         _modelPanel.PromptChanged += RefreshToolHint;
@@ -1189,7 +1191,7 @@ public partial class Main
         _modelPanel.MenuCloser = () => { if (_featureMenu >= 0 && _bar.OpenMenu == _featureMenu) _bar.Close(); };
         _modelPanel.MagnifierOn = () => _loupeOn;
         _modelPanel.MagnifierWanted += () => SetLoupe(!_loupeOn);
-        _modelPanel.CopyWanted += feature => DisplayServer.ClipboardSet(MeasurementText('\t', new[] { feature }));
+        _modelPanel.CopyWanted += feature => CopyFigures(new[] { feature });
         _modelPanel.SectionWanted += LayKeptSection;
         _modelPanel.SectionOutlineWanted += SaveKeptSectionOutline;
         _modelPanel.SectionOutlineSavable = kept => SectionPlane.FromWord(kept.Section) is { IsBox: false };

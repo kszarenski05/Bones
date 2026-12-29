@@ -22,7 +22,7 @@ Use it to find and trace features by their shape: the iliac crest and the arcuat
 
 ## How to use it
 
-1. In the right edge's Display part, choose Curvature on the Colour map row: convex and concave.
+1. In the right edge's Display part, choose Curvature on the Colour map row.
 2. The first time on a scan the map is worked out, which can take a few seconds; maps are often ready already, worked out in the background while you looked at the bone.
 3. Choose the level of detail: Fine for small ridges, pitting and the edges of facets, Medium to start with, Broad for the overall shape of fossae and condyles.
 4. Hold the pointer over the bone: the foot of the key gives the curvature there.
@@ -39,7 +39,6 @@ Use it to find and trace features by their shape: the iliac crest and the arcuat
 ## Limits and cautions
 
 - A figure marked (?) rests on a scale nobody has confirmed yet: the scan's file did not say which units it uses. Press "Scale not confirmed", at the top right of the view under the gyro ball, to read why, before you rely on it.
-
 - The map is drawn over the bone to help you read it; it is never part of the scan.
 - On a rough or noisy scan, Fine detail shows the scan's own roughness as speckle: use Medium or Broad there.
 - A saddle (curved one way and the other, like the neck of a rib) shows as grey, because its mean curvature is near zero.
@@ -47,4 +46,5 @@ Use it to find and trace features by their shape: the iliac crest and the arcuat
 ## Related topics
 
 - [Thickness map](thickness-map)
-- [Turning the model](turning)
+- [Relief and light](relief-light)
+- [Units and scale](scale)

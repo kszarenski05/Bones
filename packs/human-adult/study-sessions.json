@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "sessions": [
+    {
+      "id": "quick_10",
+      "name": "Quick 10",
+      "about": "",
+      "options": {
+        "length": 10,
+        "order": "mixed"
+      }
+    },
+    {
+      "id": "weak_spots",
+      "name": "My weak spots",
+      "about": "",
+      "options": {
+        "length": 15,
+        "order": "weakFirst"
+      }
+    },
+    {
+      "id": "mix_ups",
+      "name": "My mix-ups",
+      "about": "",
+      "options": {
+        "length": 20,
+        "order": "mixUps"
+      }
+    },
+    {
+      "id": "beyond_names",
+      "name": "Beyond names",
+      "about": "What attaches, what passes, what meets a surface, what is at risk if it breaks and what kind of bone it is, from the collection's facts and your own ticked “Ask me about it”; several right answers are all to be named.",
+      "options": {
+        "length": 12,
+        "order": "mixed",
+        "factsFrom": "both",
+        "kinds": {
+          "bone": { "on": false },
+          "side": { "on": false },
+          "feature": { "on": false },
+          "find": { "on": false },
+          "attaches": { "on": true, "answer": "choices" },
+          "whose": { "on": true, "answer": "choices" },
+          "passes": { "on": true, "answer": "choices" },
+          "meets": { "on": true, "answer": "choices" },
+          "breaks": { "on": true, "answer": "choices" },
+          "kind_of_bone": { "on": true, "answer": "choices" }
+        }
+      }
+    }
+  ]
+}

@@ -62,7 +62,7 @@ public partial class Main
     private const int BarShowIgnored = 20604, BarExplanations = 20314, BarRulersShown = 20315, BarGridShown = 20316;
     private const int BarNextScan = 20600, BarPreviousScan = 20601, BarFindOnShow = 20602, BarBookmarkView = 20610, BarNextBookmark = 20611, BarPreviousBookmark = 20612,
         BarNumberKeys = 20613, BarFind = 20620;
-    private const int BarHelpTopics = 20700, BarHelpHere = 20701, BarKeys = 20702, BarTooltips = 20703, BarSources = 20710, BarAboutBones = 20711, BarLicence = 20712;
+    private const int BarHelpTopics = 20700, BarHelpHere = 20701, BarKeys = 20702, BarTooltips = 20703, BarTutorial = 20704, BarSources = 20710, BarAboutBones = 20711, BarLicence = 20712;
 
     /// <summary>The start of the tooltip of a line whose action is still to be built.</summary>
     private const string NotReady = "Not ready yet: ";
@@ -81,7 +81,7 @@ public partial class Main
             + "What concerns the scan on show is on the model's menu (right-click the view, or ⋯ Model)", ScansLines);
         _bar.AddMenu("Bookmarks", "Keeping the view as a bookmark, going from bookmark to bookmark, and finding a bone, a scan, a bookmark or a menu option", BookmarksLines);
         _bar.AddMenu("Display", "The window: which panels are open, what is on the view beside the scan, the look, the text size and full screen. How the scan itself is drawn is on the right edge's Display part", DisplayLines);
-        _bar.AddMenu("Help", "Keys and mouse, where the scans come from and their licences, the app's licence and how it may be used, and about the app", HelpLines);
+        _bar.AddMenu("Help", "The tutorial and the help's topics, keys and mouse, where the scans come from and their licences, the app's licence and how it may be used, and about the app", HelpLines);
         // The model's menu and its sub-menus: no title anywhere; a right-click on the model view, ⋯ Model or a long press opens it (M13, M13-model).
         int model = _bar.AddPopupMenu("Model", ModelLines);
         int mark = _bar.AddPopupMenu("Mark", MarkLines);
@@ -348,8 +348,9 @@ public partial class Main
 
     private List<BarLine> HelpLines() => new()
     {
-        BarLine.Item(BarHelpTopics, "Help topics…", NotReady + "the help, topic by topic, with pictures of each part of the window", disabled: true),
-        BarLine.Item(BarHelpHere, "Help on this item", NotReady + "the help on whatever is under the pointer", key: "F1", disabled: true),
+        NewLine(BarLine.Item(BarTutorial, "Tutorial…", $"Short lessons done in Bones itself, on the scans: each step says what to do and ticks itself when you have done it. {TutorialWords()}")),
+        NewLine(BarLine.Item(BarHelpTopics, "Help topics…", "The help in a window of its own, topic by topic, with pictures: what each part of Bones is, what it can show you, when and how to use it. It can stay open while you work")),
+        BarLine.Item(BarHelpHere, "Help on this item", "The help on whatever is under the pointer: a button, a menu's line, a part of the window, a mark on the bone. Point at it and press F1", key: "F1"),
         BarLine.Item(BarKeys, "Keys and mouse", "What the mouse, touch and the keys do in the view, in a window of its own"),
         BarLine.Tick(BarTooltips, "Tooltips", _tooltipsOn, TooltipsLineTip),
         BarLine.Gap(),
@@ -682,7 +683,7 @@ public partial class Main
             case BarPolygon: _modelPanel.StartPicking(AnnotationKind.Polygon); break;
             case BarTable: OpenMeasurementTable(); break;
             case BarFigures: _modelPanel.SetAllFigures(!_modelPanel.AllFiguresShown); break;
-            case BarCopyFigures: if (_specimenOnShow != null) DisplayServer.ClipboardSet(MeasurementText('\t')); break;
+            case BarCopyFigures: if (_specimenOnShow != null) CopyFigures(); break;
             case BarCopySection: if (_section != null && _outline != null) MenuChosen(SectionCopy); break;
             case BarSaveCsv: AskWhereToSaveTable(); break;
             case BarMillimetres: SetUnits(LengthUnit.Millimetres); break;
@@ -702,6 +703,10 @@ public partial class Main
             case BarNumberKeys: SetBookmarksShown(true); break;
             case BarFind: _bar.FocusFind(); break;
             // Help
+            case BarTutorial: OpenTutorial(); break;
+            case BarHelpTopics: OpenHelp(); break;
+            // Chosen with the mouse, the pointer is on the menu itself: the topic then says how F1 is used.
+            case BarHelpHere: OpenHelpHere(); break;
             case BarKeys: OpenKeysWindow(); break;
             case BarSources: OpenSources(); break;
             case BarLicence: OpenLicence(); break;
@@ -770,6 +775,7 @@ public partial class Main
         _layoutLoading = false;
         ListAsStarted();
         WindowChanged();
+        LessonSaw("window as started");
     }
 
     // ---- Keys --------------------------------------------------------------------------
@@ -809,6 +815,7 @@ public partial class Main
     private bool SetTextSize(int step)
     {
         if (!Look.SetStep(GetTree().Root, step)) return false;
+        GiveEveryTickItsLook();
         SaveLayout();
         return true;
     }
@@ -941,6 +948,7 @@ public partial class Main
     {
         if (at < 0 || at >= _found.Count) return;
         Found found = _found[at];
+        LessonSaw("found by typing");
         switch (found.Kind)
         {
             case FoundKind.Menu:

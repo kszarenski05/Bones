@@ -193,7 +193,7 @@ public partial class Main
         // ---- A paper's first page (S5-start), and Not now.
         panel.PaperAt(at + 1).EmitSignal(BaseButton.SignalName.Pressed);
         await PaperMadeReady();
-        bool lackingShown = _paperFirstOn && _paperFirstPage.IsVisibleInTree() && !panel.IsVisibleInTree() && _paperFirstStations.Text.StartsWith("1, on 1 scan. 1 left out") && !_paperStart.Disabled;
+        bool lackingShown = _paperFirstOn && _paperFirstPage!.IsVisibleInTree() && !panel.IsVisibleInTree() && _paperFirstStations.Text.StartsWith("1, on 1 scan. 1 left out") && !_paperStart.Disabled;
         _paperNotNow.EmitSignal(BaseButton.SignalName.Pressed);
         await Frames(1);
         bool notNow = !_paperFirstOn && panel.IsVisibleInTree() && _rightDock.Collapsed == rightFolded && _paper == null;
@@ -201,14 +201,14 @@ public partial class Main
         _studyFile.Settings.StudyLog = true;
         panel.PaperAt(at).EmitSignal(BaseButton.SignalName.Pressed);
         await PaperMadeReady();
-        bool firstPage = _paperFirstOn && _paperFirstPage.IsVisibleInTree() && _leftDock.Subtitle.Text == "· Exam paper" && _rightDock.Collapsed
+        bool firstPage = _paperFirstOn && _paperFirstPage!.IsVisibleInTree() && _leftDock.Subtitle.Text == "· Exam paper" && _rightDock.Collapsed
             && _paperFirstName.Text == week.Name && _paperFirstWhose.Text == "yours · fixed" && _paperFirstNote.Text == week.Note
             && _paperFirstStations.Text == "3, on 2 scans; 1 has two parts" && _paperFirstTime.Text == "60 s a station, 90 s with two parts: about 4 minutes"
             && _paperFirstBell.Text == PaperBell && _paperFirstSpelling.On == 0 && _paperFirstSpellingWords.Text.StartsWith("The paper’s: Exact.") && _paperFirstSheetName.Text == "Jo Smith" && !_paperStart.Disabled;
         _paperFirstSpelling.ButtonAt(1).EmitSignal(BaseButton.SignalName.Pressed);
         bool spelling = _paperSpelling == Spelling.Close && _paperFirstSpelling.On == 1;
         await Snapshot("study-36-paper-first");
-        List<string> untipped = EveryNodeUnder(_paperFirstPage).Concat(EveryNodeUnder(_paperPage)).Concat(EveryNodeUnder(_paperSheetPage))
+        List<string> untipped = EveryNodeUnder(_paperFirstPage!).Concat(EveryNodeUnder(_paperPage!)).Concat(EveryNodeUnder(_paperSheetPage!))
             .Where(n => n is BaseButton or LineEdit).Cast<Control>().Where(c => c.TooltipText.Length == 0).Select(c => c.GetPath().ToString()).ToList();
         Check($"papers: a paper opens on its first page with its note, its stations ({_paperFirstStations.Text}), its time, the bell, its spelling (changed to Close) and the name for the sheet; "
             + $"a paper with a station not here says so; Not now puts the panel back; every button has a tooltip (lacking {lackingShown}, not now {notNow}, first page {firstPage}, spelling {spelling}, {untipped.Count} without)",
@@ -218,7 +218,7 @@ public partial class Main
         _paperStart.EmitSignal(BaseButton.SignalName.Pressed);
         await PaperStationReady();
         Question? one = _session?.Current;
-        bool station1 = PaperOn && one is { Station: 1, Kind: QuestionKind.NameFeature } && _paperPage.IsVisibleInTree() && !_sessionPage!.IsVisibleInTree() && !_paperFirstPage.IsVisibleInTree()
+        bool station1 = PaperOn && one is { Station: 1, Kind: QuestionKind.NameFeature } && _paperPage!.IsVisibleInTree() && !_sessionPage!.IsVisibleInTree() && !_paperFirstPage!.IsVisibleInTree()
             && _paperCount.Text == "Station 1 of 3" && !_paperTwoTag.Visible && _paperPrompt.Text == "Name the structure at pin 1." && _paperClockFigures.Text == "1:00"
             && _paperClockOf.Text == "left at this station, of 60 s" && _paperNext.Text == "Next station ›" && _paperSquares.GetChildCount() == 3 && _paperSoFar.Visible
             && _paperWords.Text == "Typed answers only. Spelling: Close. Nothing is marked until the answer sheet.";
@@ -263,7 +263,7 @@ public partial class Main
         _sessionClockOverride += 61;
         await Frames(3);
         PaperSheet? sheet = _paperSheet;
-        bool atSheet = _session == null && _sessionEndOn && _paperSheetOn && _paperSheetPage.IsVisibleInTree() && !_sessionEndPage!.IsVisibleInTree() && _leftDock.Fills && !_centreColumn.Visible
+        bool atSheet = _session == null && _sessionEndOn && _paperSheetOn && _paperSheetPage!.IsVisibleInTree() && !_sessionEndPage!.IsVisibleInTree() && _leftDock.Fills && !_centreColumn.Visible
             && _leftDock.Title == "Answer sheet" && _leftDock.Subtitle.Text == week.Name && _paperShrink is { Visible: true, Text: "⤡" };
         bool marked = sheet != null && sheet.OutOf == 4 && sheet.Marks == 2 && sheet.Lines[0].Mark == AnswerMark.Right && sheet.Lines[1].Given == "xx" && sheet.Lines[2].Counted
             && sheet.Lines[3].Note == "no answer: the bell" && sheet.Name == "Jo Smith" && sheet.Spelling == Spelling.Close
@@ -297,7 +297,7 @@ public partial class Main
             && _sessionEndAgain is { Disabled: true } && _leftDock.Title == "Study";
         PaperSheetWidth();
         await Frames(1);
-        bool widened = _paperSheetOn && _paperSheetPage.IsVisibleInTree() && _leftDock.Fills;
+        bool widened = _paperSheetOn && _paperSheetPage!.IsVisibleInTree() && _leftDock.Fills;
         PaperSheetShow(1);
         for (int i = 0; i < 2400 && (_sessionShowWanted != null || ScanIsLoading); i++) await Frames(1);
         await Frames(2);
@@ -307,7 +307,7 @@ public partial class Main
         await Frames(1);
         PaperSitAgain();
         await PaperMadeReady();
-        bool again = _paperFirstOn && !_sessionEndOn && _paperFirstPage.IsVisibleInTree() && _paperFirstSheetName.Text == "Jo Smith" && _paperFirstSpelling.On == 0 && !_leftDock.Fills && _paper?.Name == week.Name;
+        bool again = _paperFirstOn && !_sessionEndOn && _paperFirstPage!.IsVisibleInTree() && _paperFirstSheetName.Text == "Jo Smith" && _paperFirstSpelling.On == 0 && !_leftDock.Fills && _paper?.Name == week.Name;
         Check($"papers: Save the sheet… writes its lines as a CSV beside its picture; ⤡ narrows to the usual end and ⤢ widens again; a station's card shows it on the bone, named; Sit it again opens its first page "
             + $"(csv {csvSaved} [{csv.Length} lines], narrowed {narrowed}, widened {widened}, shows it {showsIt}, again {again})", csvSaved && narrowed && widened && showsIt && again);
 

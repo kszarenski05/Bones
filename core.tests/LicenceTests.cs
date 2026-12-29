@@ -58,7 +58,7 @@ internal static class LicenceTests
 
         // Every source file says, at its top, whose it is and on what terms: a part copied away takes its notice with it.
         List<string> without = new();
-        foreach ((string area, string[] kinds) in new[] { ("app", new[] { ".cs" }), ("core", new[] { ".cs" }), ("core.tests", new[] { ".cs" }), ("tools", new[] { ".py", ".cmd" }) })
+        foreach ((string area, string[] kinds) in new[] { ("app", new[] { ".cs" }), ("core", new[] { ".cs" }), ("core.tests", new[] { ".cs" }), ("tools", new[] { ".cs", ".py", ".cmd" }) })
         {
             string root = Path.Combine(repo, area);
             if (!Directory.Exists(root)) continue;

@@ -45,3 +45,4 @@ Once you know a bone's names: naming is the first step, and these questions are 
 
 - [Facts](facts)
 - [Attachments on the bone](attachments)
+- [Plan a session](plan)
