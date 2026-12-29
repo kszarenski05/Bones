@@ -38,6 +38,10 @@ generic model is always called generic. The
 whole skeleton, used as a map to find any bone, comes from the same
 reference model and is labelled "a map, not bone".
 
+![The main window of Bones: the skeleton map and the bone list on the left, a real scan of a humerus in the middle, the display settings and the landmark checklist on the right](app/help/pictures/window-whole.png)
+
+*The main window, with a real scan of a humerus open.*
+
 With Bones a student can:
 
   - start from the whole skeleton and click any bone to open its real
@@ -55,6 +59,10 @@ With Bones a student can:
     answers, practice sessions built to the student's own plan, spaced
     review, exam papers and results shown on the skeleton;
   - add their own scans for personal use, from folders on their computer.
+
+![Planning a study session: which bones to study, which questions to ask, how each is shown and how the session runs](app/help/pictures/plan-whole.png)
+
+*Planning a study session: what to study, what to ask, and how it runs.*
 
 Bones runs on Windows 10 or 11 (64-bit) with a mouse, keyboard or touch
 screen, and is built to run at 30 frames a second or better on an ordinary
