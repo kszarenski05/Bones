@@ -112,7 +112,7 @@ public partial class Main
             Stretch = true,
             CustomMinimumSize = new Vector2(0f, NavigatorHeight),
             MouseFilter = Control.MouseFilterEnum.Stop,
-            TooltipText = Bones.Ui.Tips.Text("The whole skeleton, a map and not bone. Point at a bone to name it; click to open its scan (a bone with none: its row in the list); double-click for the whole skeleton in the view with it chosen; right-click for more. Drag to turn it, the wheel to zoom"),
+            TooltipText = Bones.Ui.Tips.Text("The whole skeleton, a map and not bone. Point at a bone to name it; click to open its scan, or its generic model where there is no scan (a bone with neither: its row in the list); double-click for the whole skeleton in the view with it chosen; right-click for more. Drag to turn it, the wheel to zoom"),
         };
         // Drawn only when what it shows changes, never every frame (hard rule 9: the window draws on change).
         _navPort = new SubViewport { Name = "NavigatorPort", OwnWorld3D = true, TransparentBg = true, HandleInputLocally = false, Msaa3D = Viewport.Msaa.Msaa4X,
@@ -156,7 +156,7 @@ public partial class Main
         return _navBox;
     }
 
-    private const string NavigatorHint = "Point at a bone to name it; click to open its scan.";
+    private const string NavigatorHint = "Point at a bone to name it; click to open it.";
 
     /// <summary>What the navigator shows: folded to its heading, folded to "In the view" while the map fills the view, or open.</summary>
     private void ApplyNavigatorShape()
@@ -227,7 +227,7 @@ public partial class Main
         foreach ((string bone, MeshInstance3D mesh) in _navMeshes)
         {
             Color colour = bone == onShow ? MapTeal : bone == _navHover ? MapHoverTint
-                : SkeletonMap.LookOf(_pack, bone, s => _marks.IsIgnored(s.Id)) == MapBoneLook.HasScan ? MapIvory : MapGrey;
+                : Bones.View.SkeletonLook.Of(SkeletonMap.LookOf(_pack, bone, s => _marks.IsIgnored(s.Id)));
             mesh.MaterialOverride = WholeMaterial(colour);
         }
         FrameNavigator();
@@ -380,15 +380,15 @@ public partial class Main
     {
         _navMenuBone = NavigatorBoneAt(at);
         if (_navMenuBone.Length == 0 || _navMenu == null) return;
-        bool hasScan = MapScans(_navMenuBone).Count > 0;
+        Specimen? opens = MapScanToOpen(_navMenuBone);
         _navMenu.Clear();
-        _navMenu.AddItem("Open its scan", 1);
-        _navMenu.SetItemDisabled(_navMenu.GetItemIndex(1), !hasScan);
+        _navMenu.AddItem(OpenItsWords(opens), 1);
+        _navMenu.SetItemDisabled(_navMenu.GetItemIndex(1), opens == null);
         _navMenu.AddItem("Show on the whole skeleton", 2);
         _navMenu.AddItem("Show in the list", 3);
         _navMenu.AddItem("Find more scans…", 4);
-        Bones.Ui.Tips.Line(_navMenu, 1, hasScan ? "Show this bone's scan in the view" : "The collection has no scan of this bone yet");
-        Bones.Ui.Tips.Line(_navMenu, 2, "Show the whole skeleton in the view with this bone chosen, its scans listed beside it");
+        Bones.Ui.Tips.Line(_navMenu, 1, opens != null ? $"Show this bone's {ModelWords.One(opens)} in the view" : "The collection has no scan or model of this bone yet");
+        Bones.Ui.Tips.Line(_navMenu, 2, "Show the whole skeleton in the view with this bone chosen, its scans and models listed beside it");
         Bones.Ui.Tips.Line(_navMenu, 3, "Open the Skeleton list's groups down to this bone, and choose it there");
         Bones.Ui.Tips.Line(_navMenu, 4, "Sources and licences: the sites where scans of real bone can be found");
         _navMenu.Position = (Vector2I)(_navContainer!.GetGlobalRect().Position + at + GetWindow().Position);

@@ -8,8 +8,12 @@ using System.Linq;
 
 namespace Bones.Core;
 
-/// <summary>How a bone looks on the whole skeleton: one with a real scan, one with none yet, one the map lacks.</summary>
-public enum MapBoneLook { HasScan, NoScan, NotInMap }
+/// <summary>
+/// How a bone looks on the whole skeleton: one with a real scan, one with a
+/// generic model (D-315: there to open and to study, as a scan is), one with
+/// neither yet, one the map lacks.
+/// </summary>
+public enum MapBoneLook { HasScan, GenericModel, NoScan, NotInMap }
 
 /// <summary>What the whole skeleton is coloured by (Colour ▾ on its title line; D-266, D-267).</summary>
 public enum MapColouring { HasScan, OneColour, ColourCodes, Results }
@@ -27,13 +31,16 @@ public enum MapRegion { Whole, Skull, Teeth, Hands, Feet }
 /// </summary>
 public static class SkeletonMap
 {
-    /// <summary>A bone of the pack on the map: has it a real scan, none yet, or does the map lack it.</summary>
+    /// <summary>A bone of the pack on the map: has it a real scan, a generic model, neither yet, or does the map lack it.</summary>
     public static MapBoneLook LookOf(ContentPack pack, string boneId, Func<Specimen, bool>? ignored = null)
     {
         if (pack.Skeleton?.EntryOf(boneId) is { Status: GenericSkeleton.Missing }) return MapBoneLook.NotInMap;
-        // A generic model is not a scan: a bone with only that still shows as having no scan yet.
-        return pack.SpecimensOf(boneId).Any(s => !s.Generic && (ignored == null || !ignored(s))) ? MapBoneLook.HasScan : MapBoneLook.NoScan;
+        List<Specimen> there = pack.SpecimensOf(boneId).Where(s => ignored == null || !ignored(s)).ToList();
+        return there.Any(s => !s.Generic) ? MapBoneLook.HasScan : there.Count > 0 ? MapBoneLook.GenericModel : MapBoneLook.NoScan;
     }
+
+    /// <summary>Whether there is something to open and to study of a bone that looks so: a real scan or a generic model.</summary>
+    public static bool HasModel(MapBoneLook look) => look is MapBoneLook.HasScan or MapBoneLook.GenericModel;
 
     /// <summary>
     /// A bone's scans in the order its card lists them (D-266, G4-pick):
@@ -63,20 +70,21 @@ public static class SkeletonMap
         return scans.FirstOrDefault(s => s.Id == lastOpened) ?? scans.FirstOrDefault();
     }
 
-    /// <summary>The legend's counts: bones and teeth with a scan, with none yet, and those the map lacks.</summary>
-    public static (int hasScan, int noScan, int notInMap) Counts(ContentPack pack, Func<Specimen, bool>? ignored = null)
+    /// <summary>The legend's counts: bones and teeth with a real scan, with a generic model, with neither yet, and those the map lacks.</summary>
+    public static (int hasScan, int generic, int none, int notInMap) Counts(ContentPack pack, Func<Specimen, bool>? ignored = null)
     {
-        int has = 0, none = 0, missing = 0;
+        int has = 0, generic = 0, none = 0, missing = 0;
         foreach (Bone bone in pack.Bones)
         {
             switch (LookOf(pack, bone.Id, ignored))
             {
                 case MapBoneLook.HasScan: has++; break;
+                case MapBoneLook.GenericModel: generic++; break;
                 case MapBoneLook.NoScan: none++; break;
                 default: missing++; break;
             }
         }
-        return (has, none, missing);
+        return (has, generic, none, missing);
     }
 
     /// <summary>The pack's bone drawn by a node of the map, if any.</summary>

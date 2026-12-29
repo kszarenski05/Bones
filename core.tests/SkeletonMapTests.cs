@@ -16,14 +16,24 @@ public static class SkeletonMapTests
 {
     public static void Run(ContentPack pack)
     {
-        Check("map: a bone with a scan, one with none, one the map lacks",
-            SkeletonMap.LookOf(pack, "humerus_l") == MapBoneLook.HasScan && SkeletonMap.LookOf(pack, "humerus_r") == MapBoneLook.NoScan
+        Check("map: a bone with a real scan, one with a generic model alone, one with neither, one the map lacks",
+            SkeletonMap.LookOf(pack, "humerus_l") == MapBoneLook.HasScan && SkeletonMap.LookOf(pack, "humerus_r") == MapBoneLook.GenericModel
+            && SkeletonMap.LookOf(pack, "coccyx") == MapBoneLook.NoScan
             && SkeletonMap.LookOf(pack, "malleus_l") == MapBoneLook.NotInMap && SkeletonMap.LookOf(pack, "tooth_28") == MapBoneLook.NotInMap);
-        Check("map: an ignored scan does not count: its bone has none on the map",
-            SkeletonMap.LookOf(pack, "humerus_l", s => s.Id == "humerus_l_kontny") == MapBoneLook.NoScan);
-        (int has, int none, int missing) = SkeletonMap.Counts(pack);
-        Check($"map: the legend's counts are the collection's: {has} with a scan, {none} with none yet, {missing} not in the map",
-            has == pack.Bones.Count(b => pack.HasRealScan(b.Id)) && missing == 10 && has + none + missing == pack.Bones.Count);
+        Check("map: an ignored scan does not count: its bone has its generic model alone on the map, and nothing when that is ignored too",
+            SkeletonMap.LookOf(pack, "humerus_l", s => s.Id == "humerus_l_kontny") == MapBoneLook.GenericModel
+            && SkeletonMap.LookOf(pack, "humerus_l", s => s.Bone == "humerus_l") == MapBoneLook.NoScan);
+        (int has, int with, int none, int missing) = SkeletonMap.Counts(pack);
+        Check($"map: the legend's counts are the collection's: {has} with a real scan, {with} with a generic model alone, {none} with neither yet, {missing} not in the map",
+            has == pack.Bones.Count(b => pack.HasRealScan(b.Id)) && has + with == pack.BonesWithModel() && missing == 10 && has + with + none + missing == pack.Bones.Count);
+        Check("map: a bone with a real scan or a generic model has a model; one with neither, or not in the map, has none",
+            SkeletonMap.HasModel(MapBoneLook.HasScan) && SkeletonMap.HasModel(MapBoneLook.GenericModel) && !SkeletonMap.HasModel(MapBoneLook.NoScan) && !SkeletonMap.HasModel(MapBoneLook.NotInMap));
+        Check("words: scans and generic models are each counted by their own name, at length and in short",
+            ModelWords.Of(0, 0) == "none" && ModelWords.Of(1, 0) == "1 scan" && ModelWords.Of(4, 0) == "4 scans" && ModelWords.Of(0, 1) == "1 generic model"
+            && ModelWords.Of(0, 6) == "6 generic models" && ModelWords.Of(1, 2) == "1 scan and 2 generic models"
+            && ModelWords.Short(0, 0) == "none" && ModelWords.Short(4, 0) == "4 scans" && ModelWords.Short(0, 2) == "2 generic" && ModelWords.Short(1, 2) == "1 scan, 2 generic"
+            && ModelWords.Of(pack.SpecimensOf("humerus_l")) == "1 scan and 1 generic model" && ModelWords.Short(pack.SpecimensOf("femur_r")) == "1 generic"
+            && ModelWords.One(pack.SpecimensOf("humerus_l")[0]) == "scan" && ModelWords.One(pack.SpecimensOf("femur_r")[0]) == "generic model");
 
         Specimen own = new() { Id = "my_humerus", Bone = "humerus_l", Meshes = new SpecimenMeshes { Display = "my_humerus.ply" } };
         Specimen verify = new() { Id = "upper_arm_2", Bone = "humerus_l", Meshes = new SpecimenMeshes { Display = "upper arm 2.obj" } };
@@ -45,8 +55,8 @@ public static class SkeletonMapTests
         Check("generic models: a generic model comes into the collection without the confirmation that it is real bone; anything else still needs it",
             !Bones.Core.Import.ImportRules.Problems(new Bones.Core.Import.ImportRequest { Generic = true, BoneId = "femur_l" }, pack).Any(p => p.Contains("real bone"))
             && Bones.Core.Import.ImportRules.Problems(new Bones.Core.Import.ImportRequest { BoneId = "femur_l" }, pack).Any(p => p.Contains("real bone")));
-        Check("map: a bone with only the generic model shows on the map as having no scan yet; the pack lists it after the real scans",
-            SkeletonMap.LookOf(pack, "femur_r") == MapBoneLook.NoScan && pack.SpecimensOf("femur_r").All(s => s.Generic) && !pack.HasRealScan("femur_r")
+        Check("map: a bone with only the generic model is shown to have one; the pack lists it after the real scans",
+            SkeletonMap.LookOf(pack, "femur_r") == MapBoneLook.GenericModel && pack.SpecimensOf("femur_r").All(s => s.Generic) && !pack.HasRealScan("femur_r")
             && pack.SpecimensOf("humerus_l").Select(s => s.Generic).SequenceEqual(new[] { false, true }) && pack.ReferenceSpecimen("humerus_l")?.Id == "humerus_l_kontny");
         Check("map: a node of the map is its bone; a node it lacks is none",
             pack.Skeleton is { } skeleton && SkeletonMap.BoneOfNode(skeleton, "coccyx") == "coccyx" && SkeletonMap.BoneOfNode(skeleton, "malleus_l") == "");

@@ -32,6 +32,9 @@ internal static class WindowsZips
 {
     private const long Limit = 100L * 1024 * 1024;
 
+    /// <summary>The readme that goes with the downloads, as readme.txt: the project's own, or, in a copy of the project from GitHub, the README.md that is its front page there.</summary>
+    internal static string ReadmeOf(string root) => Path.Combine(root, File.Exists(Path.Combine(root, "readme.txt")) ? "readme.txt" : "README.md");
+
     internal static int Run(string root, string[] args)
     {
         string build = Path.Combine(root, "build", "windows"), to = Path.Combine(root, "build");
@@ -52,7 +55,9 @@ internal static class WindowsZips
         foreach (PackScans.Held held in cleaned)
             Console.WriteLine($"  {Path.GetRelativePath(build, held.Folder).Replace('\\', '/')}/{held.Name}: what Bones wrote into it from the editor is left out of the build");
         if (cleaned.Count > 0) Console.WriteLine("  (the project's own files are as they were: tools\\scans\\clean-pack-scans.cmd --clean before git or Perforce)");
-        foreach (string text in new[] { "LICENSE.txt", "readme.txt" }) File.WriteAllBytes(Path.Combine(build, text), File.ReadAllBytes(Path.Combine(root, text)));
+        string readme = ReadmeOf(root);
+        File.WriteAllBytes(Path.Combine(build, "LICENSE.txt"), File.ReadAllBytes(Path.Combine(root, "LICENSE.txt")));
+        File.WriteAllBytes(Path.Combine(build, "readme.txt"), File.ReadAllBytes(readme));
 
         Console.WriteLine("Packing the program into " + program);
         Pack(program, zip =>
@@ -65,13 +70,13 @@ internal static class WindowsZips
                 else Add(zip, path, "Bones/" + name);
             }
             Add(zip, Path.Combine(root, "LICENSE.txt"), "Bones/LICENSE.txt");
-            Add(zip, Path.Combine(root, "readme.txt"), "Bones/readme.txt");
+            Add(zip, readme, "Bones/readme.txt");
         });
         Console.WriteLine("Packing the scans into " + scans);
         Pack(scans, zip =>
         {
             AddFolder(zip, Path.Combine(build, "packs"), "packs");
-            Add(zip, Path.Combine(root, "readme.txt"), "readme.txt");
+            Add(zip, readme, "readme.txt");
         });
 
         long[] sizes = new[] { program, scans }.Select(p => new FileInfo(p).Length).ToArray();

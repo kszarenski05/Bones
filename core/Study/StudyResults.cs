@@ -177,8 +177,6 @@ public static class StudyScans
         {
             if (pack.BoneById(specimen.Bone) is not { } bone) continue;
             if (marks != null && marks.Ignored.Contains(specimen.Id)) continue;
-            // A generic model is for finding and looking at a bone, not for study (D-300).
-            if (specimen.Generic) continue;
             ModelSettings? set = settings(specimen);
             scans.Add(new StudyScan
             {

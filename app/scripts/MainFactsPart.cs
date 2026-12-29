@@ -804,7 +804,7 @@ public partial class Main
             _factScan = changing.Scan;
             _factFeature = changing.Feature;
             named = FactLookup.BoneNameOfStem(_pack, changing.Bone);
-            subject = _factLandmark != null ? _factLandmark.En : named.ToLowerInvariant();
+            subject = _factLandmark != null ? _factLandmark.En : Bones.Core.Study.StudyNames.InSentence(named);
             if (_factLandmark != null) named = _factLandmark.En;
         }
         else if (!aboutTheBone && _factsSheet?.Landmark is { } landmark)
@@ -821,14 +821,14 @@ public partial class Main
         else
         {
             named = FactLookup.BoneNameOfStem(_pack, ContentPack.StemOf(model.Bone));
-            subject = "the " + named.ToLowerInvariant();
+            subject = Bones.Core.Study.StudyNames.WithThe(named);
         }
         _factWindow.Title = collection ? (changing != null ? "Change a fact of the collection: " : "Add a fact to the collection: ") + named
             : (changing != null ? "Change a fact about " : "Add a fact about ") + subject;
         string stem = changing?.Bone ?? ContentPack.StemOf(model.Bone);
         _factWindowAbout.Text = collection
-            ? FactLookup.BoneNameOfStem(_pack, stem).ToLowerInvariant() + " · the collection's, written into the pack · left and right share it"
-            : FactLookup.BoneNameOfStem(_pack, stem).ToLowerInvariant() + " · yours, kept on this computer · left and right share it"
+            ? Bones.Core.Study.StudyNames.InSentence(FactLookup.BoneNameOfStem(_pack, stem)) + " · the collection's, written into the pack · left and right share it"
+            : Bones.Core.Study.StudyNames.InSentence(FactLookup.BoneNameOfStem(_pack, stem)) + " · yours, kept on this computer · left and right share it"
                 + (_factFeature.Length > 0 ? " · drawn on this painted area of this scan" : "");
         // A landmark's kinds; the bone's add what kind of bone and how it grows.
         bool whole = _factLandmark == null && (_factFeature.Length == 0 || collection);
@@ -1132,7 +1132,7 @@ public partial class Main
         List<Bones.Ui.BarLine> lines = new();
         if (_pack == null || _modelPanel.Model is not { } model || StudySessionOn || StudyHidesScan || !LandmarkChecklist.MarkingKinds.Contains(feature.Kind)) return lines;
         string landmarkId = LandmarkChecklist.LandmarkOfMark(_pack, model.Bone, feature);
-        string boneName = _pack.BoneName(model.Bone).ToLowerInvariant();
+        string boneName = Bones.Core.Study.StudyNames.InSentence(_pack.BoneName(model.Bone));
         string landmark = landmarkId.Length > 0 && _pack.LandmarkById(landmarkId) is { } found ? (found.En.Length > 0 ? found.En : found.Id).ToLowerInvariant() : "";
         lines.Add(Bones.Ui.BarLine.Item(BarMarkFacts, "Facts…", landmark.Length > 0
             ? $"Open Facts on the right edge on the {landmark}: what attaches there, what passes, what it meets, what is felt through the skin, what is at risk if it breaks; the collection's facts, then your own"
@@ -1219,7 +1219,7 @@ public partial class Main
         if (sheet == null || _pack == null) return;
         Label heading = FactsHeading("FACTS", 11, Bones.Ui.Look.Dim, "FactsHeading", 6);
         heading.MouseFilter = Control.MouseFilterEnum.Stop;
-        heading.TooltipText = Bones.Ui.Tips.Text($"What is known about the {sheet.Title.ToLowerInvariant()}: the collection's facts, written by the team, each with its source, then your own. Facts, on the right edge, has them all");
+        heading.TooltipText = Bones.Ui.Tips.Text($"What is known about {Bones.Core.Study.StudyNames.WithThe(sheet.Title)}: the collection's facts, written by the team, each with its source, then your own. Facts, on the right edge, has them all");
         box.AddChild(heading);
         int number = 0;
         foreach (FactSheetGroup group in sheet.Collection)

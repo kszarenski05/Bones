@@ -3780,7 +3780,7 @@ public partial class Main
             float tallMarks = _bookmarksPanel.Size.Y;
             SetViewPart(ViewPartNamed("Skeleton"), true);
             await Frames(3);
-            bool skeletonInstead = SkeletonShown && !_bookmarksPanel.IsVisibleInTree() && _tree.IsVisibleInTree() && _leftDock.Title == "Skeleton" && _leftDock.Subtitle.Text.Contains("scanned");
+            bool skeletonInstead = SkeletonShown && !_bookmarksPanel.IsVisibleInTree() && _tree.IsVisibleInTree() && _leftDock.Title == "Skeleton" && _leftDock.Subtitle.Text.Contains(" bones");
             SetViewPart(ViewPartNamed("Bookmarks"), true);
             await Frames(3);
             bool marksAgain = BookmarksShown && _bookmarksPanel.IsVisibleInTree() && !_tree.IsVisibleInTree() && _leftDock.Title == "Bookmarks" && _leftDock.Subtitle.Text.Contains("bookmark");

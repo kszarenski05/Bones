@@ -3,7 +3,7 @@
 Takes: 5 minutes
 Opens on: nothing
 Starts with: study-panel
-You will: be asked about real bones, and see how Bones decides what to ask next.
+You will: be asked about bones, and see how Bones decides what to ask next.
 
 ## The Study panel
 

@@ -40,9 +40,9 @@ More: sorting-scans
 
 ## Several at once
 
-In the bone list, press Scanned, click one scan, then hold Ctrl and click another. A right-click now acts on both.
+In the Skeleton panel, type femur in Find a bone. Click one femur, then hold Ctrl and click the other. A right-click now acts on both. The cross in the box brings every bone back.
 Done when: scans chosen 2
-Point at: #SkeletonFilters
+Point at: #FindABone
 More: bone-list
 
 ## Set one aside

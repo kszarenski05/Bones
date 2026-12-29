@@ -242,7 +242,10 @@ public sealed class ContentPack
 
     public int BonesWithReferenceScan() => Bones.Count(b => SpecimensOf(b.Id).Any(s => s.Kind == SpecimenKind.Reference && !s.Generic));
 
-    /// <summary>How many bones the pack itself has a reference scan of, leaving the person's own scans out.</summary>
+    /// <summary>How many bones the pack itself has something to look at of, a real scan or a generic model, leaving the person's own scans out (D-315).</summary>
+    public int BonesWithModel() => Bones.Count(b => SpecimensOf(b.Id).Any(s => s.Kind == SpecimenKind.Reference && !IsOwn(s)));
+
+    /// <summary>How many bones the pack itself has a real reference scan of, leaving the person's own scans out: said beside the count of them all, never in its place.</summary>
     public int BonesScannedInPack() => Bones.Count(b => SpecimensOf(b.Id).Any(s => s.Kind == SpecimenKind.Reference && !IsOwn(s) && !s.Generic));
 
     public string Text(string key) => Strings.TryGetValue(key, out string? value) ? value : key == "bone." + UnknownBoneId ? "Unknown bone" : key;

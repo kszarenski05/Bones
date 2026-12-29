@@ -4,7 +4,7 @@ Found in: the Study panel: Review, a ready-made or saved session, or Plan a sess
 
 ## What it is
 
-A run of questions on real scans, one at a time, each marked as you answer (or at the end, if you ask for that).
+A run of questions about bones, one at a time, each marked as you answer (or at the end, if you ask for that).
 
 ## What it can show you
 
@@ -37,7 +37,8 @@ A small ladder beside a question means Climb: right, and the same thing is asked
 
 ## Limits and cautions
 
-- The scan's name, source and details are hidden while a question about it is open.
+- The name, source and details of the bone on show are hidden while a question about it is open. A generic model is still said to be one.
+- While a bone or its side is asked, the gyro ball shows no names: palmar would tell the hand, and medial the side.
 - Marks, menus and tools wait until the session ends.
 - A session planned as practice keeps nothing.
 

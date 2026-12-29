@@ -19,7 +19,7 @@ When a ready-made session is too broad: a region the week you are taught it, Lat
 ## How to use it
 
 1. Press Plan a session… on the Study panel.
-2. Column 1, what to study: choose the collection's scans, your own, or both. Tick regions or single bones, study sets (bones that belong together or are easily confused), or your bookmark folders. You can keep to scans you rated, or that carry a colour code.
+2. Column 1, what to study: choose the collection's scans, your own, or both. Tick regions or single bones, study sets (bones that belong together or are easily confused), or your bookmark folders. The figure beside a region is how many of its bones can be asked. You can keep to scans you rated, or that carry a colour code.
 3. Column 2, what to ask: tick the kinds of question. Each has its own way of answering: from every name, from four choices, typed, or Climb, where Bones makes it harder as you get it right. The figure beside a kind is how many it can ask.
 4. Further down column 2 are the questions answered on the bone, and Beyond names, asked from the facts. Spelling for typed answers is there too: Exact, Close or Loose.
 5. Column 3, how it is shown: the view it starts from, whether you may turn it, the surface, and hints.
@@ -29,11 +29,11 @@ When a ready-made session is too broad: a region the week you are taught it, Lat
 
 ## Reading the result
 
-The line beside Start says how many questions the session will have. When it cannot start, the same line says what is missing. A kind that shows 0 has nothing to ask in what you ticked: most often because no landmark is marked on those scans.
+The line beside Start says how many questions the session will have. When it cannot start, the same line says what is missing. A kind that shows 0 has nothing to ask in what you ticked: most often because no landmark is marked on those bones.
 
 ## Limits and cautions
 
-- The collection has few real scans so far, so narrow choices soon run out. Add your own scans, and mark landmarks, to have more.
+- Questions about landmarks need landmarks marked on a scan or a model, and the collection has few marked so far. Mark your own to have more to ask.
 - A ready-made session cannot be changed. Its ⋯ makes a copy of your own.
 - Put the choices back, in the heading, undoes what you changed since the planner opened.
 

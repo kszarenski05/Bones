@@ -97,7 +97,7 @@ public static class Program
         Check("every bone has a Latin name", pack.Bones.All(b => b.Latin.Length > 0));
 
         // ---- Scans. None are recorded yet, and that must not be an error.
-        Equal("bones with a reference scan (real scans; generic models are not counted)", pack.Specimens.Where(s => s.Kind == SpecimenKind.Reference && !s.Generic).Select(s => s.Bone).Distinct().Count(), pack.BonesWithReferenceScan());
+        Equal("bones with a real reference scan (generic models are counted beside them, by their own name)", pack.Specimens.Where(s => s.Kind == SpecimenKind.Reference && !s.Generic).Select(s => s.Bone).Distinct().Count(), pack.BonesWithReferenceScan());
         Check("a bone without a scan reports none", pack.BoneById("vomer") is { } vomer && (pack.ReferenceSpecimen(vomer.Id) == null || pack.SpecimensOf(vomer.Id).Count > 0));
 
         // ---- The validator must catch the mistakes it exists for.

@@ -207,13 +207,16 @@ public static class StudyKinds
     public const string Attaches = "attaches", Whose = "whose", Passes = "passes", Meets = "meets", Breaks = "breaks", KindOfBone = "kind_of_bone";
     public const string Centre = "centre", Shows = "shows";
 
+    /// <summary>Said where a choice leaves nothing to be asked about: a real scan and a generic model count alike (D-315).</summary>
+    public const string NothingChosen = "No scan or model in what is chosen.";
+
     public static readonly IReadOnlyList<StudyKind> All = new[]
     {
         new StudyKind
         {
             Id = Bone, Kind = QuestionKind.NameBone, Title = "Which bone is this?", Skill = StudyKeys.SkillName,
             About = "Every bone: type to filter, or browse a tree collapsed to the skeleton's outline.",
-            NeedsText = "No scans in what is chosen.", Seconds = 20, Rank = 10,
+            NeedsText = NothingChosen, Seconds = 20, Rank = 10,
             Modes = new[] { AnswerMode.EveryName, AnswerMode.Choices, AnswerMode.Typed, AnswerMode.Climb },
         },
         new StudyKind
@@ -241,14 +244,14 @@ public static class StudyKinds
         {
             Id = Part, Kind = QuestionKind.PartOfBone, Title = "Which bone is this part of?", Skill = "part",
             About = "A close view of one part of a scan.", OnAtFirst = false, AnswersLike = Bone,
-            NeedsText = "No scans in what is chosen.", Seconds = 25, Rank = 0,
+            NeedsText = NothingChosen, Seconds = 25, Rank = 0,
             Modes = new[] { AnswerMode.EveryName, AnswerMode.Choices, AnswerMode.Typed },
         },
         new StudyKind
         {
             Id = Section, Kind = QuestionKind.SectionOfBone, Title = "Which bone is this slice from?", Skill = "section",
             About = "The scan cut through, seen face on.", OnAtFirst = false, AnswersLike = Bone,
-            NeedsText = "No scans in what is chosen.", Seconds = 25, Rank = 0,
+            NeedsText = NothingChosen, Seconds = 25, Rank = 0,
             Modes = new[] { AnswerMode.EveryName, AnswerMode.Choices, AnswerMode.Typed },
         },
         new StudyKind
@@ -256,7 +259,7 @@ public static class StudyKinds
             // Pieces and Refit, PC-3 (docs/PIECES-AND-SLICE-PLAN.md 3.5): answered as "which bone" is; its planner line is page N1's to draw.
             Id = Piece, Kind = QuestionKind.PieceOfBone, Title = "Which bone is this piece from?", Skill = "piece",
             About = "One piece of a scan cut for practice, at its real size, turned any way.", OnAtFirst = false, AnswersLike = Bone,
-            NeedsText = "No scans in what is chosen.", Seconds = 25, Rank = 0, WaitsOnPage = "N1",
+            NeedsText = NothingChosen, Seconds = 25, Rank = 0, WaitsOnPage = "N1",
             Modes = new[] { AnswerMode.EveryName, AnswerMode.Choices, AnswerMode.Typed },
         },
 
@@ -293,7 +296,7 @@ public static class StudyKinds
         {
             Id = Mystery, Kind = QuestionKind.MysteryBone, Title = "Mystery bone", Skill = "mystery", OnTheBone = true,
             About = "A part very close, then less close, look by look: the sooner you name the bone, the better.", OnAtFirst = false, AnswersLike = Bone,
-            NeedsText = "No scans in what is chosen.", Seconds = 30, Rank = 0,
+            NeedsText = NothingChosen, Seconds = 30, Rank = 0,
             Modes = new[] { AnswerMode.EveryName, AnswerMode.Choices, AnswerMode.Typed },
         },
 

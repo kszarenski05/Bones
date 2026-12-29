@@ -118,13 +118,14 @@ public static class LandmarkChecklist
         List<PackIssue> issues = new();
         Dictionary<string, List<List<Annotation>>> byStem = new(StringComparer.Ordinal);
         Dictionary<string, Bone> boneOfStem = new(StringComparer.Ordinal);
-        // The collection's real scans: a generic model is not marked with landmarks (D-300).
-        foreach (Specimen scan in pack.Specimens.Where(s => !pack.IsOwn(s) && !s.Generic))
+        foreach (Specimen scan in pack.Specimens.Where(s => !pack.IsOwn(s)))
         {
             if (pack.BoneById(scan.Bone) is not { } bone) continue;
             // A scan with no settings beside its mesh has no marks.
             string path = ModelSettingsStore.PathFor(pack.DirectoryOf(scan), scan);
             List<Annotation> marks = File.Exists(path) ? ModelSettingsStore.Load(path, out _).Annotations : new List<Annotation>();
+            // A generic model counts as a scan does once landmarks are marked on it; one with none asks for nothing here.
+            if (scan.Generic && marks.Count == 0) continue;
             List<string> outside = NamedOutside(pack, bone, marks).Select(m => m.Name.Trim().Length > 0 ? m.Name.Trim() : m.Id).ToList();
             if (outside.Count > 0)
                 issues.Add(new PackIssue(IssueSeverity.Warning, "model.json",

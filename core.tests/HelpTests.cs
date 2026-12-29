@@ -58,7 +58,6 @@ public static class HelpTests
         lessonProblems.AddRange(lessons.Where(l => l.OpensOn is not (HelpTopics.WholeSkeleton or Lessons.OpensOnNothing) && pack.Specimens.All(s => s.Id != l.OpensOn)).Select(l => $"{l.Id}: opens on \"{l.OpensOn}\", which is not in the pack"));
         foreach (string problem in lessonProblems) Console.WriteLine("  tutorial: " + problem);
         Check($"tutorial: the {lessons.Count} lessons shipped with the app are read with no problems, each listed once, in {lessonGroups.Count} groups, and open on scans of the pack", lessons.Count > 20 && lessonProblems.Count == 0);
-        Check("tutorial: every scan a lesson opens on is a real one, never a generic model", lessons.All(l => pack.Specimens.FirstOrDefault(s => s.Id == l.OpensOn) is not { Generic: true }));
         // Preparing the collection is the maintainers' work, not a student's: it has a topic and no lesson.
         List<string> unpractised = Lessons.TopicsWithNoLesson(lessons, topics.Select(t => t.Id)).Where(id => id != "adding-to-collection").ToList();
         Check($"tutorial: every feature the help explains is practised in a lesson that leads to its topic{(unpractised.Count > 0 ? " (not: " + string.Join(", ", unpractised) + ")" : "")}", unpractised.Count == 0);

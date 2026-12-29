@@ -232,7 +232,7 @@ public partial class Main
         _paperFirstSpelling.On = (int)_paperSpelling;
         _paperFirstSheetName.Text = _studyFile.Settings.SheetName;
         // The right edge is folded from here until the end of the paper; Not now puts it back.
-        if (!wasOn) _paperRightWasFolded = _rightDock.Collapsed;
+        if (!wasOn) _paperRightWasFolded = TakeRightFold();
         _rightDock.Collapsed = true;
         _leftPage = LeftStudy;
         _leftDock.Collapsed = false;
@@ -297,9 +297,11 @@ public partial class Main
             return;
         }
         List<Question> questions = made.Questions;
-        int stations = questions.Select(q => q.Station).Distinct().Count(), scans = questions.Select(q => q.SpecimenId).Distinct().Count();
+        int stations = questions.Select(q => q.Station).Distinct().Count();
+        List<string> on = questions.Select(q => q.SpecimenId).Distinct().ToList();
+        int generic = on.Count(id => ScanById(id) is { Generic: true });
         int two = questions.Count(q => q.StationPart == 2);
-        string stationWords = stations == 0 ? "none can be sat on this computer" : $"{stations}, on {scans} {(scans == 1 ? "scan" : "scans")}"
+        string stationWords = stations == 0 ? "none can be sat on this computer" : $"{stations}, on {ModelWords.Of(on.Count - generic, generic)}"
             + (two > 0 ? $"; {two} {(two == 1 ? "has" : "have")} two parts" : "");
         if (made.LeftOut.Count > 0)
             stationWords += $". {made.LeftOut.Count} left out: {(made.LeftOut.Count == 1 ? "its scan or its mark is" : "their scans or marks are")} not on this computer";
@@ -321,7 +323,7 @@ public partial class Main
         _paperMaking = null;
         _paperMade = null;
         if (!_paperSitting) _paper = null;
-        _rightDock.Collapsed = _paperRightWasFolded;
+        PutRightBack(_paperRightWasFolded);
     }
 
     // ---- Sitting it -------------------------------------------------------------------------
@@ -336,7 +338,7 @@ public partial class Main
         _paperMaking = null;
         _paperMade = null;
         // The right edge as it was before the first page: the session folds it, and puts it back after.
-        _rightDock.Collapsed = _paperRightWasFolded;
+        PutRightBack(_paperRightWasFolded);
         _paperSitting = true;
         _paperSheet = null;
         _paperSheetOn = false;

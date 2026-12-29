@@ -295,8 +295,8 @@ public partial class AssignWindow : Window
 
     /// <summary>The whole skeleton to click a bone on: its meshes are given by the window's owner, shared with the navigator's.</summary>
     public Bones.View.SkeletonFigure Figure { get; } = new() { Name = "AssignFigure" };
-    /// <summary>Whether a bone has a real scan (lighter on the map), as the owner knows it.</summary>
-    public Func<string, bool> HasScan { get; set; } = _ => false;
+    /// <summary>What there is of a bone (a real scan lightest on the map, a generic model next), as the owner knows it.</summary>
+    public Func<string, MapBoneLook> LookOf { get; set; } = _ => MapBoneLook.NoScan;
     /// <summary>The bone chosen, on the map or in the list; empty for none yet.</summary>
     public string Chosen => _chosen;
     /// <summary>The bone was chosen on the map, so its side came from where it was clicked.</summary>
@@ -477,11 +477,11 @@ public partial class AssignWindow : Window
             : _chosenOnMap ? "side from the map: " + side : "side from the list: " + side;
     }
 
-    /// <summary>A bone's colour on the map: the one chosen lit, the one pointed at faintly; a bone with a scan lighter than one with none.</summary>
+    /// <summary>A bone's colour on the map: the one chosen lit, the one pointed at faintly; else as the whole skeleton shows what there is of it.</summary>
     private Color MapColour(string bone) =>
         bone == _chosen ? Bones.View.SkeletonLook.Teal
         : bone == Figure.Hover ? Bones.View.SkeletonLook.HoverTint
-        : HasScan(bone) ? Bones.View.SkeletonLook.Ivory : Bones.View.SkeletonLook.Grey;
+        : Bones.View.SkeletonLook.Of(LookOf(bone));
 
     /// <summary>File the scan under the bone chosen (Assign).</summary>
     public void AssignChosen()

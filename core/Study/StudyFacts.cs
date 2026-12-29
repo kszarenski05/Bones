@@ -208,7 +208,7 @@ public static class StudyFacts
                 FactsFrom.Own => "None of your own facts of this kind is ticked Ask me about it.",
                 _ => "No such facts yet, in the collection or among your own ticked Ask me about it.",
             };
-        if (kind.Kind != QuestionKind.KindOfBone && inScope.Count == 0) return "No scans in what is chosen.";
+        if (kind.Kind != QuestionKind.KindOfBone && inScope.Count == 0) return StudyKinds.NothingChosen;
         if (options.AnswerChoice(kind.Id).Answer == AnswerMode.Choices)
         {
             StudyOptions typed = options.Copy();
@@ -381,7 +381,7 @@ public static class StudyFacts
             QuestionKind.PassesHere => "What passes here?",
             QuestionKind.MeetsSurface => "What meets this surface?",
             QuestionKind.AtRiskIfBreaks => "What is at risk if this breaks?",
-            QuestionKind.KindOfBone => boneNamed.Length > 0 ? $"What kind of bone is the {Lower(boneNamed)}?" : "What kind of bone is it?",
+            QuestionKind.KindOfBone => boneNamed.Length > 0 ? $"What kind of bone is {StudyNames.WithThe(boneNamed)}?" : "What kind of bone is it?",
             _ => "",
         };
         if (kind is QuestionKind.WhoseAttachment || (kind == QuestionKind.KindOfBone && rights == 1)) return asks;
@@ -738,7 +738,6 @@ public static class StudyFacts
 
     private static string Capitalised(string text) => text.Length == 0 ? text : char.ToUpperInvariant(text[0]) + text[1..];
 
-    /// <summary>A name inside a sentence: "teres minor", "humerus"; a name that is all capitals or starts with two (an abbreviation) kept.</summary>
-    private static string Lower(string text) =>
-        text.Length > 1 && char.IsUpper(text[0]) && !char.IsUpper(text[1]) ? char.ToLowerInvariant(text[0]) + text[1..] : text;
+    /// <summary>A name inside a sentence: "teres minor", "humerus"; one that starts with two capitals (an abbreviation), or a letter and a number, kept.</summary>
+    private static string Lower(string text) => StudyNames.InSentence(text);
 }

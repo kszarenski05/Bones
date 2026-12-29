@@ -160,12 +160,13 @@ public partial class Main
         if (bone == null || _pack == null) return;
         int things = _resultsBoneKeys?.Count ?? 0;
         string name = _pack.BoneName(bone);
-        _resultsBoneWords.Text = $"{name}{(bone.Side == Bones.Core.Side.Midline || bone.Kind == BoneKind.Tooth ? "" : ", left and right")} · {BoneResults.Words(_resultsStandings.GetValueOrDefault(bone.Id))}"
+        bool alone = bone.Side == Bones.Core.Side.Midline || bone.Kind == BoneKind.Tooth;
+        _resultsBoneWords.Text = $"{name}{(alone ? "" : ", left and right")} · {BoneResults.Words(_resultsStandings.GetValueOrDefault(bone.Id))}"
             + $" · {(things == 0 ? "nothing asked yet" : things == 1 ? "1 thing asked" : $"{things} things asked")}";
-        bool scanned = _pack.Bones.Where(b => StudyKeys.BoneOf(b) == StudyKeys.BoneOf(bone)).Any(b => SkeletonMap.LookOf(_pack, b.Id, s => _marks.IsIgnored(s.Id)) == MapBoneLook.HasScan);
-        _resultsStudyNow.Disabled = !scanned || StudySessionOn;
-        _resultsStudyNow.TooltipText = Bones.Ui.Tips.Text(scanned ? $"Start a session on the {name.ToLowerInvariant()}, both its sides, with the choices Bones starts with"
-            : "The collection has no scan of this bone yet, so there is nothing to ask about it");
+        bool there = _pack.Bones.Where(b => StudyKeys.BoneOf(b) == StudyKeys.BoneOf(bone)).Any(b => SkeletonMap.HasModel(SkeletonMap.LookOf(_pack, b.Id, s => _marks.IsIgnored(s.Id))));
+        _resultsStudyNow.Disabled = !there || StudySessionOn;
+        _resultsStudyNow.TooltipText = Bones.Ui.Tips.Text(there ? $"Start a session on {StudyNames.WithThe(name)}{(alone ? "" : ", both its sides")}, with the choices Bones starts with"
+            : "The collection has no scan or model of this bone yet, so there is nothing to ask about it");
     }
 
     /// <summary>Study it now: a session on the chosen bone (both its sides), with the choices Bones starts with; Your results steps aside.</summary>

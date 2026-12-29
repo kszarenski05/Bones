@@ -190,6 +190,12 @@ public partial class Main
             }
             return;
         }
+        // The right edge names the bone, its landmarks and where it is from: opened while a question hides them, it folds again and says why.
+        if (!session.IsOver && StudyHidesScan && !_rightDock.Collapsed)
+        {
+            _rightDock.Collapsed = true;
+            Notice("The panel at the right names the bone and its landmarks: it stays folded until you answer.");
+        }
         // Until it is answered, a fixed view (and a section seen face on) stays as the question shows it, and a close view of a part stays close, whatever asks otherwise.
         if (!session.IsOver && StudyHidesScan)
         {
@@ -254,7 +260,7 @@ public partial class Main
         // The view and its measurements are folded during the questions, and put back after.
         // Started from the end of a session (Ask the missed ones again), the right edge is still folded for that one: what to put back is what was kept then.
         if (_sessionEndOn) _sessionEndOn = false;
-        else _sessionRightWasFolded = _rightDock.Collapsed;
+        else _sessionRightWasFolded = TakeRightFold();
         _sessionShown = null;
         _sessionShowWanted = null;
         _rightDock.Collapsed = true;
@@ -312,7 +318,7 @@ public partial class Main
         else
         {
             _sessionEndOn = false;
-            _rightDock.Collapsed = _sessionRightWasFolded;
+            PutRightBack(_sessionRightWasFolded);
             ApplyLeftPage();
         }
         UpdateStatus();
@@ -358,6 +364,8 @@ public partial class Main
         _sessionSide = null;
         _sessionList.Clear();
         _sessionTicks.Clear();
+        // Opened to look at the bone just answered, the right edge folds for the next.
+        _rightDock.Collapsed = true;
         ShowSessionSubjectAgain();
         LeaveQuestionView();
         if (question.SpecimenId.Length == 0)
@@ -380,6 +388,8 @@ public partial class Main
     /// <summary>The question's scan is on show: turn it as the question starts, hide its name and marks, and ask.</summary>
     private void PutQuestionOnShow(Question question)
     {
+        // Before anything is put on the view: the marks a session puts there stay after it.
+        KeepDirectionsBack();
         // A bone's side asked straight after another question on the same scan: the scan stays as that question left it.
         bool follows = question.Follows.Length > 0 && _session?.Answers.LastOrDefault() is { } before && before.Question.Key == question.Follows && before.Question.SpecimenId == question.SpecimenId;
         // Each other question starts from the scan fitted in, whatever the one before left.
@@ -399,7 +409,7 @@ public partial class Main
             switch (question.Start.Way)
             {
                 case StartView.NamedView when question.Start.Named is { } named:
-                    LookAtEnd((int)named);
+                    LookAtEnd((int)named, plain: false);
                     break;
                 case StartView.AnyAngle when question.Start.Direction.Length == 3:
                     Vector3 from = ((_subject?.GlobalTransform.Basis ?? Basis.Identity) * SessionVector(question.Start.Direction)).Normalized();
@@ -611,6 +621,7 @@ public partial class Main
         _sessionPart = null;
         _sessionSpot = null;
         LeaveOnBoneQuestion();
+        KeepDirectionsBack();
     }
 
     /// <summary>The feature a question is about, as marked on the scan on show.</summary>
@@ -754,11 +765,14 @@ public partial class Main
         // Answered: the view is the person's again. A close view or a cut draws back to the whole scan; a feature is turned to where it is seen.
         _sessionHold = null;
         _sessionPart = null;
+        KeepDirectionsBack();
         if (session.Current is { } question)
         {
             if (question.Kind is QuestionKind.PartOfBone or QuestionKind.SectionOfBone or QuestionKind.MysteryBone) _rig.Fit();
             else if (question.Kind is QuestionKind.NameFeature or QuestionKind.FindFeature || question is { FromFacts: true, FeatureIds.Count: > 0 }) FaceSessionFeature(question);
             else if (OnTheBone(question)) SessionOnBoneAnswered(question);
+            // Its side told, the bone in position gets the mark that was kept back.
+            else if (question.Kind == QuestionKind.SideOfBone && _sessionMarksOn) ShowSessionDirections(question, sideAsked: false);
         }
         ShowSessionWords();
         UpdateStatus();
@@ -958,7 +972,7 @@ public partial class Main
         _sessionFigure = AddFigure(new Bones.View.SkeletonFigure
         {
             Name = "NoScanFigure", Visible = false, CustomMinimumSize = new Vector2(0f, Look.Px(260)),
-            TooltipText = Bones.Ui.Tips.Text("The whole skeleton (a map, not bone): the bone the question names in teal. The collection has no scan of it in what is chosen. A drag turns it, the wheel zooms about the pointer"),
+            TooltipText = Bones.Ui.Tips.Text("The whole skeleton (a map, not bone): the bone the question names in teal. There is no scan or model of it in what is chosen. A drag turns it, the wheel zooms about the pointer"),
         });
         _sessionFigure.ColourOf = SessionFigureColour;
         rows.AddChild(_sessionFigure);
@@ -1055,7 +1069,7 @@ public partial class Main
         _sessionCompare = new Button
         {
             Name = "Compare", Text = "Compare", FocusMode = Control.FocusModeEnum.None, CustomMinimumSize = new Vector2(0f, Look.Px(34)), Visible = false,
-            TooltipText = Bones.Ui.Tips.Text("The scan asked about beside a scan of the bone you chose, side by side: turning together, at the same scale, with their marks (the key C). Next question ends it"),
+            TooltipText = Bones.Ui.Tips.Text("The scan or model asked about beside one of the bone you chose, side by side: turning together, at the same scale, with their marks (the key C). Next question ends it"),
         };
         Look.FontSize(_sessionCompare, 14);
         _sessionCompare.Pressed += SessionCompare;
@@ -1159,7 +1173,7 @@ public partial class Main
                 : session.Look <= 1 ? "A part of the bone, very close: draw back for the next look. " : "More of the bone: draw back for the next look. ")
             : question.Kind == QuestionKind.SectionOfBone ? "The scan cut through, seen face on, until you answer. "
             : StudyViewFixed ? "The view is fixed for this question. " : ofBone ? "Turn it and zoom as you like. " : "";
-        _sessionWords.Text = waiting ? "Opening the scan…"
+        _sessionWords.Text = waiting ? (OnGenericModel(question) ? "Opening the model…" : "Opening the scan…")
             : question.FromFacts ? SessionFactWords(question)
             : onBone ? SessionOnBoneWords(question)
             : find ? "Turn the bone to it, then click on it. A click near enough counts."
@@ -1309,8 +1323,7 @@ public partial class Main
     }
 
     private static string SessionAnswerWords(Question question) =>
-        question.Answer.Length > 1 && char.IsUpper(question.Answer[0]) && !question.Answer.Skip(1).Any(c => char.IsUpper(c) || char.IsDigit(c))
-            ? "the " + char.ToLowerInvariant(question.Answer[0]) + question.Answer[1..] : question.Answer;
+        question.Answer.Length > 1 && char.IsUpper(question.Answer[0]) ? StudyNames.WithThe(question.Answer) : question.Answer;
 
     /// <summary>The controls a question is answered with: four choices; every name in a list that typing filters; a box to type in; or none, for a click on the bone.</summary>
     private void FillSessionAnswers(Question question, bool everyName, bool typed, bool find, bool waiting)
@@ -1736,7 +1749,7 @@ public partial class Main
     /// <summary>The line under a question from the facts: what is lit (or that there is no scan), and how it is answered.</summary>
     private string SessionFactWords(Question question)
     {
-        string what = question.SpecimenId.Length == 0 ? "No scan of it in what is chosen: the question names the bone. "
+        string what = question.SpecimenId.Length == 0 ? "No scan or model of it in what is chosen: the question names the bone. "
             : question.FeatureIds.Count > 0 ? "The place lit on the bone. " : "";
         string how = SessionAsksList(question)
             ? question.Mode switch

@@ -69,11 +69,8 @@ public static class LearnWalk
     /// <summary>The bone's name inside a sentence: "the humerus", "the atlas (C1)".</summary>
     public static string InSentence(string boneName)
     {
-        string name = boneName.Trim();
-        if (name.Length == 0) return "this bone";
-        // A name that is all capitals, or begins with a letter and a number (C7, T1), keeps its capitals.
-        bool keep = name.Length > 1 && (char.IsUpper(name[1]) || char.IsDigit(name[1]));
-        return "the " + (keep ? name : char.ToLowerInvariant(name[0]) + name[1..]);
+        string name = StudyNames.WithThe(boneName);
+        return name.Length == 0 ? "this bone" : name;
     }
 
     /// <summary>The end of a walk: "That is the humerus, once round."</summary>

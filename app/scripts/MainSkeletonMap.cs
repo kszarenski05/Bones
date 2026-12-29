@@ -64,7 +64,7 @@ public partial class Main
             Visible = false,
             SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
             MouseFilter = Control.MouseFilterEnum.Stop,
-            TooltipText = Bones.Ui.Tips.Text("The whole skeleton is a reference model (BodyParts3D, CC BY 4.0), not bone: a map of the body to find bones and their real scans. It is never listed, studied or measured as a scan"),
+            TooltipText = Bones.Ui.Tips.Text("The whole skeleton is a reference model (BodyParts3D, CC BY 4.0), not bone: a map of the body, to find a bone and open its scans and its generic model. The map itself is never listed, studied or measured as a scan"),
         };
         _mapTag.AddThemeColorOverride("font_color", Bones.Ui.Look.Accent);
         Bones.Ui.Look.FontSize(_mapTag, 14);
@@ -74,22 +74,22 @@ public partial class Main
         _mapColourButton = new MenuButton
         {
             Name = "MapColour",
-            Text = "Colour: Has a scan ▾",
+            Text = "Colour: Scans and models ▾",
             Visible = false,
             Flat = false,
             FocusMode = Control.FocusModeEnum.None,
             SizeFlagsVertical = Control.SizeFlags.ShrinkBegin,
-            TooltipText = Bones.Ui.Tips.Text("What the whole skeleton is coloured by: whether the collection has a scan of each bone, one colour, your colour codes, or your results"),
+            TooltipText = Bones.Ui.Tips.Text("What the whole skeleton is coloured by: what there is of each bone (a real scan, a generic model), one colour, your colour codes, or your results"),
         };
         Bones.Ui.Look.FontSize(_mapColourButton, 14);
         PopupMenu colours = _mapColourButton.GetPopup();
-        colours.AddRadioCheckItem("Has a scan", MapColourHasScan);
+        colours.AddRadioCheckItem("Scans and models", MapColourHasScan);
         colours.AddRadioCheckItem("One colour", MapColourOne);
         colours.AddRadioCheckItem("Your colour codes", MapColourCodes);
         colours.AddRadioCheckItem("Your results", MapColourResults);
-        Bones.Ui.Tips.Line(colours, MapColourHasScan, "A bone with a real scan lighter, one with none darker; the bones the map lacks ringed");
+        Bones.Ui.Tips.Line(colours, MapColourHasScan, "A bone with a real scan lightest, one with a generic model next, one with neither dark; the bones the map lacks ringed");
         Bones.Ui.Tips.Line(colours, MapColourOne, "Every bone in one colour");
-        Bones.Ui.Tips.Line(colours, MapColourCodes, "Each bone in the colour code of its first scan; bones with no code, or no scan, grey");
+        Bones.Ui.Tips.Line(colours, MapColourCodes, "Each bone in the colour code of its first scan; bones with no code grey");
         Bones.Ui.Tips.Line(colours, MapColourResults, "How well you know each bone, from your answers so far and the schedule: known well, shaky, weak, not studied yet (as in Your results)");
         colours.IdPressed += id => SetMapColouring(id switch { MapColourOne => MapColouring.OneColour, MapColourCodes => MapColouring.ColourCodes, MapColourResults => MapColouring.Results, _ => MapColouring.HasScan });
         topRow.AddChild(_mapColourButton);
@@ -117,7 +117,7 @@ public partial class Main
         AddChild(_mapMarks);
 
         _wholeLegend = new PanelContainer { Name = "MapLegend", TopLevel = true, Visible = false, MouseFilter = Control.MouseFilterEnum.Stop,
-            TooltipText = Bones.Ui.Tips.Text("What the colours of the whole skeleton say: the bones and teeth with a real scan in the collection, those with none yet, and those the map lacks") };
+            TooltipText = Bones.Ui.Tips.Text("What the colours of the whole skeleton say: the bones and teeth with a real scan in the collection, those with a generic model alone, those with neither yet, and those the map lacks") };
         _wholeLegend.AddThemeStyleboxOverride("panel", Backing(Bones.Ui.Look.OverViewStrong, 8));
         _wholeLegendText = new RichTextLabel { BbcodeEnabled = true, FitContent = true, AutowrapMode = TextServer.AutowrapMode.Off, ScrollActive = false,
             CustomMinimumSize = new Vector2(170f, 0f), MouseFilter = Control.MouseFilterEnum.Ignore };
@@ -169,8 +169,8 @@ public partial class Main
             ShowNothing($"The whole skeleton\nIt could not be read. {ready.Problem}");
             return false;
         }
-        (int has, int none, int missing) = SkeletonMap.Counts(_pack, s => _marks.IsIgnored(s.Id));
-        ShowSubject(ready.Root, $"The whole skeleton\nA reference model (BodyParts3D, CC BY 4.0), standing in anatomical position · {has + none} of the {has + none + missing} bones and teeth");
+        (int has, int generic, int none, int missing) = SkeletonMap.Counts(_pack, s => _marks.IsIgnored(s.Id));
+        ShowSubject(ready.Root, $"The whole skeleton\nA reference model (BodyParts3D, CC BY 4.0), standing in anatomical position · {has + generic + none} of the {has + generic + none + missing} bones and teeth");
         _subjectScan = ready;
         _mapOnShow = true;
         // Its file is in metres, a scan's in millimetres: the rulers, the grid, the scale bar and a saved picture go by this.
@@ -220,6 +220,27 @@ public partial class Main
         ShowMapBits(false);
         if (_mapFoldedRight) _rightDock.Collapsed = false;
         _mapFoldedRight = false;
+    }
+
+    /// <summary>
+    /// Whether the person has the right edge folded, asked by a session or a
+    /// paper as it folds it for itself. Folded by the map it counts as open,
+    /// and it is no longer opened when the map goes: a session started from
+    /// the whole skeleton would otherwise show the bone's landmarks, and so
+    /// its name, beside the first question (D-315).
+    /// </summary>
+    private bool TakeRightFold()
+    {
+        bool folded = _rightDock.Collapsed && !_mapFoldedRight;
+        _mapFoldedRight = false;
+        return folded;
+    }
+
+    /// <summary>Put the right edge back as the person had it; with the whole skeleton on show it stays folded, to open when the map goes.</summary>
+    private void PutRightBack(bool folded)
+    {
+        _mapFoldedRight = _mapOnShow && !folded;
+        _rightDock.Collapsed = folded || _mapFoldedRight;
     }
 
     private void ShowMapBits(bool on)
@@ -277,7 +298,7 @@ public partial class Main
             popup.SetItemChecked(popup.GetItemIndex(MapColourResults), colouring == MapColouring.Results);
             _mapColourButton.Text = "Colour: " + colouring switch
             {
-                MapColouring.OneColour => "One colour", MapColouring.ColourCodes => "Your colour codes", MapColouring.Results => "Your results", _ => "Has a scan",
+                MapColouring.OneColour => "One colour", MapColouring.ColourCodes => "Your colour codes", MapColouring.Results => "Your results", _ => "Scans and models",
             } + " ▾";
         }
         if (colouring == MapColouring.Results) ReadMapStandings();
@@ -297,14 +318,17 @@ public partial class Main
     private void FillWholeLegend()
     {
         if (_wholeLegendText == null || _pack == null) return;
-        (int has, int none, int missing) = SkeletonMap.Counts(_pack, s => _marks.IsIgnored(s.Id));
+        (int has, int generic, int none, int missing) = SkeletonMap.Counts(_pack, s => _marks.IsIgnored(s.Id));
         if (_mapColouring == MapColouring.Results)
         {
             Dictionary<string, Bones.Core.Study.BoneStanding> inMap = _mapStandings.Where(kv => SkeletonMap.LookOf(_pack, kv.Key) != MapBoneLook.NotInMap).ToDictionary(kv => kv.Key, kv => kv.Value);
             _wholeLegendText.Text = ResultsLegendText(inMap, withMissing: true, missing);
             return;
         }
-        _wholeLegendText.Text = $"[color=#{MapIvory.ToHtml(false)}]■[/color] Has a scan   {has}\n[color=#{MapGrey.ToHtml(false)}]■[/color] No scan yet   {none}\n[color=#{Bones.Ui.Look.Hint.ToHtml(false)}]◌[/color] Not in the map   {missing}";
+        _wholeLegendText.Text = $"[color=#{MapIvory.ToHtml(false)}]■[/color] Real scan   {has}"
+            + (generic > 0 ? $"\n[color=#{Bones.View.SkeletonLook.Bone.ToHtml(false)}]■[/color] Generic model   {generic}" : "")
+            + (none > 0 ? $"\n[color=#{MapGrey.ToHtml(false)}]■[/color] Neither yet   {none}" : "")
+            + $"\n[color=#{Bones.Ui.Look.Hint.ToHtml(false)}]◌[/color] Not in the map   {missing}";
     }
 
     /// <summary>A bone's colour on the map, as the colouring chosen says; chosen and pointed-at bones lit over it.</summary>
@@ -324,7 +348,7 @@ public partial class Main
                 string code = first != null ? _marks.CodesOn(first.Id).FirstOrDefault()?.Colour ?? "" : "";
                 return code.Length > 0 ? new Color(code) : MapGrey;
             default:
-                return SkeletonMap.LookOf(_pack, bone, s => _marks.IsIgnored(s.Id)) == MapBoneLook.HasScan ? MapIvory : MapGrey;
+                return Bones.View.SkeletonLook.Of(SkeletonMap.LookOf(_pack, bone, s => _marks.IsIgnored(s.Id)));
         }
     }
 
@@ -425,12 +449,12 @@ public partial class Main
         if (bone.Length == 0 || _pack == null || _mapMenu == null) return true;
         ChooseOnMap(bone);
         _mapMenu.Clear();
-        bool hasScan = MapScans(bone).Count > 0;
-        _mapMenu.AddItem("Open its scan", 1);
-        _mapMenu.SetItemDisabled(_mapMenu.GetItemIndex(1), !hasScan);
+        Specimen? opens = MapScanToOpen(bone);
+        _mapMenu.AddItem(OpenItsWords(opens), 1);
+        _mapMenu.SetItemDisabled(_mapMenu.GetItemIndex(1), opens == null);
         _mapMenu.AddItem("Show in the list", 2);
         _mapMenu.AddItem("Find more scans…", 3);
-        Bones.Ui.Tips.Line(_mapMenu, 1, hasScan ? "Show this bone's scan in the view, in place of the map" : "The collection has no scan of this bone yet");
+        Bones.Ui.Tips.Line(_mapMenu, 1, opens != null ? $"Show this bone's {ModelWords.One(opens)} in the view, in place of the map" : "The collection has no scan or model of this bone yet");
         Bones.Ui.Tips.Line(_mapMenu, 2, "Open the Skeleton list's groups down to this bone, and choose it there");
         Bones.Ui.Tips.Line(_mapMenu, 3, "Sources and licences: the sites where scans of real bone can be found");
         _mapMenu.Position = (Vector2I)(screenPosition + GetWindow().Position);
@@ -451,19 +475,21 @@ public partial class Main
     private List<Specimen> MapScans(string bone) =>
         _pack == null ? new List<Specimen>() : SkeletonMap.ScansOf(_pack, bone, s => _marks.IsIgnored(s.Id), ToVerify);
 
-    /// <summary>How many scans of real bone there are of a bone, in words: its generic model is not one of them.</summary>
-    private string ScanCountWords(string bone)
-    {
-        int scans = MapScans(bone).Count(s => !s.Generic);
-        return scans == 0 ? "no scan yet" : scans == 1 ? "1 scan" : $"{scans} scans";
-    }
+    /// <summary>What there is of a bone, in words: its scans of real bone and its generic model, each by its own name.</summary>
+    private string ScanCountWords(string bone) => MapScans(bone) is { Count: > 0 } there ? ModelWords.Of(there) : "no scan or model yet";
 
-    /// <summary>Open a bone's scan from the map: its last opened, else the first its card lists.</summary>
+    /// <summary>What a bone opens from the map: its last opened, else the first its card lists; null when it has neither a scan nor a model.</summary>
+    private Specimen? MapScanToOpen(string bone) =>
+        _pack == null || bone.Length == 0 ? null : SkeletonMap.ScanToOpen(_pack, bone, _lastScanOfBone.GetValueOrDefault(bone, ""), s => _marks.IsIgnored(s.Id), ToVerify);
+
+    /// <summary>The menu's line that opens it, by its own name: "Open its scan", "Open its generic model".</summary>
+    private static string OpenItsWords(Specimen? opens) => $"Open its {(opens == null ? "scan" : ModelWords.One(opens))}";
+
+    /// <summary>Open a bone's scan, or its generic model, from the map (<see cref="MapScanToOpen"/>).</summary>
     private void OpenFromMap(string bone)
     {
         if (_pack == null || bone.Length == 0) return;
-        Specimen? scan = SkeletonMap.ScanToOpen(_pack, bone, _lastScanOfBone.GetValueOrDefault(bone, ""), s => _marks.IsIgnored(s.Id), ToVerify);
-        if (scan != null) SelectInList(scan.Id);
+        if (MapScanToOpen(bone) is { } scan) SelectInList(scan.Id);
         else ShowBoneInList(bone);
     }
 
@@ -542,8 +568,7 @@ public partial class Main
         }
 
         List<Specimen> scans = MapScans(bone.Id);
-        int real = scans.Count(s => !s.Generic);
-        Words($"SCANS OF THIS BONE · {(real == 0 ? "none yet" : real.ToString(System.Globalization.CultureInfo.InvariantCulture))}{(real < scans.Count ? " · and a generic model" : "")}", 12, Bones.Ui.Look.Dim, strong: true);
+        Words($"OF THIS BONE · {(scans.Count == 0 ? "none yet" : ModelWords.Of(scans))}", 12, Bones.Ui.Look.Dim, strong: true);
         foreach (Specimen scan in scans)
         {
             HBoxContainer row = new();

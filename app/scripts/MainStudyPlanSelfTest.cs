@@ -78,9 +78,9 @@ public partial class Main
         // ---- 1 · What to study: the outline's ticks and counts.
         List<StudyScanSource> scans = StudyScanSources();
         BoneGroup root = pack.RootGroups().First(g => g.Id != PlanSetsRow);
-        int inRoot = scans.Count(s => pack.BonesInGroup(root.Id).Any(b => b.Id == s.Bone.Id));
+        int inRoot = pack.BonesInGroup(root.Id).Count(b => scans.Any(s => s.Bone.Id == b.Id));
         bool rootRow = Row(root.Id) is { } rootLine && rootLine.GetNode<CheckBox>("Tick").ButtonPressed && rootLine.GetNode<Button>("Name").Text == "▾ " + pack.GroupName(root.Id)
-            && rootLine.GetNode<Label>("Count").Text == (inRoot == 0 ? "no scans" : inRoot == 1 ? "1 scan" : $"{inRoot} scans");
+            && rootLine.GetNode<Label>("Count").Text == (inRoot == 0 ? "none" : inRoot == 1 ? "1 bone" : $"{inRoot} bones");
         bool listsRows = Row(PlanSetsRow) is { } setsLine && setsLine.GetNode<Button>("Name").Text.EndsWith("Study sets") && Row(PlanFoldersRow) != null
             && pack.RootGroups().Where(g => g.Id != PlanSetsRow).All(g => Row(g.Id) != null);
         // A region with a scan in it, two levels down: unticked, its scans are left out and the regions above stay ticked.
@@ -109,7 +109,7 @@ public partial class Main
         TickPlanOutline(region, isGroup: true, false);
         await Frames(2);
         await PlanCounted();
-        bool nothing = _planHeadline.Text == "0 questions" && _planDetail.Text == "No scans in what is chosen." && _planStartButton.TooltipText.Contains("No scans in what is chosen.");
+        bool nothing = _planHeadline.Text == "0 questions" && _planDetail.Text == StudyKinds.NothingChosen && _planStartButton.TooltipText.Contains(StudyKinds.NothingChosen);
         _planBack!.EmitSignal(BaseButton.SignalName.Pressed);
         await Frames(2);
         await PlanCounted();
@@ -127,7 +127,7 @@ public partial class Main
         _planFind.Text = boneName[..System.Math.Min(5, boneName.Length)];
         _planFind.EmitSignal(LineEdit.SignalName.TextChanged, _planFind.Text);
         await Frames(2);
-        bool found = Row("bone_" + stem) is { } boneLine && boneLine.GetNode<CheckBox>("Tick").ButtonPressed && boneLine.GetNode<Label>("Count").Text != "no scans" && Row(region) != null
+        bool found = Row("bone_" + stem) is { } boneLine && boneLine.GetNode<CheckBox>("Tick").ButtonPressed && boneLine.GetNode<Label>("Count").Text != "none" && Row(region) != null
             && _planOutline.GetChildCount() < rowsOpen;
         PressAt(Middle(Row("bone_" + stem)!.GetNode<CheckBox>("Tick")));
         await Frames(2);

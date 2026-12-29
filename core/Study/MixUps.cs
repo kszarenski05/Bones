@@ -73,12 +73,8 @@ public static class StudyMixUps
     public static int Times(StudyProgress progress, string chose, string asked) =>
         progress.MixUps?.FirstOrDefault(m => m.Chose == chose && m.For == asked)?.Times ?? 0;
 
-    /// <summary>A bone's name, said inside a sentence: "humerus", "hip bone", "Upper first molar" kept as the pack has it when it starts with two capitals.</summary>
-    public static string InWords(ContentPack pack, string stem)
-    {
-        string name = NameOf(pack, stem);
-        return name.Length > 1 && char.IsUpper(name[0]) && !char.IsUpper(name[1]) ? char.ToLower(name[0], CultureInfo.InvariantCulture) + name[1..] : name;
-    }
+    /// <summary>A bone's name, said inside a sentence: "humerus", "hip bone", "T3 vertebra" (<see cref="StudyNames.InSentence"/>).</summary>
+    public static string InWords(ContentPack pack, string stem) => StudyNames.InSentence(NameOf(pack, stem));
 
     /// <summary>A bone's name by its stem, as the pack has it (without its side); the stem itself when the pack has no such bone.</summary>
     public static string NameOf(ContentPack pack, string stem)

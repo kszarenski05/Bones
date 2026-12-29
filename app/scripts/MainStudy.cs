@@ -186,7 +186,7 @@ public partial class Main
     /// <summary>What the study mode needs of a scan, read from its files away from the main thread.</summary>
     private sealed record StudyScanSource(Specimen Specimen, Bone Bone, bool Own, int Rating, List<string> Codes, string ProductPath, string OwnPath);
 
-    /// <summary>The scans a session may ask about, as they are now: every scan of a known bone that is not ignored. The paths and marks are gathered here; the files are read by whoever counts.</summary>
+    /// <summary>What a session may ask about, as it is now: every scan and every generic model of a known bone that is not ignored (D-315: the generic models are never left out). The paths and marks are gathered here; the files are read by whoever counts.</summary>
     private List<StudyScanSource> StudyScanSources()
     {
         List<StudyScanSource> sources = new();
@@ -195,8 +195,6 @@ public partial class Main
         foreach (Specimen specimen in _pack.Specimens)
         {
             if (_pack.BoneById(specimen.Bone) is not { } bone || _marks.Ignored.Contains(specimen.Id)) continue;
-            // A generic model is for finding and looking at a bone, not for study (D-300).
-            if (specimen.Generic) continue;
             bool own = _pack.IsOwn(specimen);
             sources.Add(new StudyScanSource(specimen, bone, own, _marks.RatingOf(specimen.Id), _marks.CodesOn(specimen.Id).Select(c => c.Id).ToList(),
                 ModelSettingsStore.PathFor(_pack.DirectoryOf(specimen), specimen),

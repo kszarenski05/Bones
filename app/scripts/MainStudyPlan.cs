@@ -407,9 +407,9 @@ public partial class Main
         rows.AddChild(_planWhatHeading);
         PlanChoice(rows, "", "Source", new[]
         {
-            ("The collection", "Only the scans that come with Bones"),
+            ("The collection", "Only what comes with Bones: its real scans and its generic models"),
             ("My own scans", "Only your own scans, from your model folders"),
-            ("Both", "The collection's scans and your own (as Bones starts)"),
+            ("Both", "What comes with Bones, its real scans and its generic models, and your own scans (as Bones starts)"),
         }, o => (int)o.Source, (o, i) => o.Source = (ScanSource)i);
         _planFind = new LineEdit
         {
@@ -586,7 +586,7 @@ public partial class Main
         FillPlanOutline();
     }
 
-    /// <summary>Fill the outline: the skeleton's groups and bones with their ticks and how many scans each has, then the study sets and the bookmark folders.</summary>
+    /// <summary>Fill the outline: the skeleton's groups and bones with their ticks and what there is of each to ask about (in a group, the bones with a scan or a generic model; on a bone, how many of each), then the study sets and the bookmark folders.</summary>
     private void FillPlanOutline()
     {
         if (_planOutline == null) return;
@@ -608,8 +608,8 @@ public partial class Main
             Has(pack.GroupName(groupId)) || pack.ChildGroups(groupId).Any(c => GroupMatches(c.Id)) || BonesOf(groupId).Any(b => BoneMatches(b.Bone));
         string CountWords(int count, string groupId, bool root)
         {
-            if (count == 0) return "no scans";
-            if (root) return count == 1 ? "1 scan" : $"{count} scans";
+            if (count == 0) return "none";
+            if (root) return pack.BonesInGroup(groupId).All(b => b.Kind == BoneKind.Tooth) ? count == 1 ? "1 tooth" : $"{count} teeth" : count == 1 ? "1 bone" : $"{count} bones";
             if (count > 1) return count.ToString(System.Globalization.CultureInfo.InvariantCulture);
             HashSet<string> inGroup = pack.BonesInGroup(groupId).Select(b => b.Id).ToHashSet();
             Bone only = scans.First(s => inGroup.Contains(s.Bone.Id)).Bone;
@@ -625,7 +625,7 @@ public partial class Main
             List<BoneGroup> children = pack.ChildGroups(group.Id).ToList();
             List<(string Stem, Bone Bone)> bones = BonesOf(group.Id);
             HashSet<string> inGroup = pack.BonesInGroup(group.Id).Select(b => b.Id).ToHashSet();
-            int count = scans.Count(s => inGroup.Contains(s.Bone.Id));
+            int count = scans.Select(s => s.Bone.Id).Where(inGroup.Contains).Distinct().Count();
             bool on = PlanGroupTicked(group.Id);
             bool some = !on && pack.BonesInGroup(group.Id).Any(PlanBoneTicked);
             bool open = finding ? !own || _planUnfolded.Contains(group.Id) : _planUnfolded.Contains(group.Id);
@@ -639,10 +639,10 @@ public partial class Main
             {
                 if (finding && !all && !BoneMatches(bone)) continue;
                 string boneName = pack.BoneName(bone);
-                int boneScans = scans.Count(s => StudyKeys.BoneOf(s.Bone) == stem);
+                List<Specimen> ofBone = scans.Where(s => StudyKeys.BoneOf(s.Bone) == stem).Select(s => s.Specimen).ToList();
                 bool boneOn = PlanBoneTicked(bone);
-                AddPlanRow("bone_" + stem, depth + 1, boneName, boneScans == 0 ? "no scans" : boneScans.ToString(System.Globalization.CultureInfo.InvariantCulture), boneOn, false, null,
-                    boneOn ? $"Leave out the {boneName.ToLowerInvariant()}" : $"Study the {boneName.ToLowerInvariant()}",
+                AddPlanRow("bone_" + stem, depth + 1, boneName, ModelWords.Short(ofBone), boneOn, false, null,
+                    boneOn ? $"Leave out {StudyNames.WithThe(boneName)}" : $"Study {StudyNames.WithThe(boneName)}",
                     value => TickPlanOutline(stem, isGroup: false, value), null);
             }
         }
@@ -700,9 +700,10 @@ public partial class Main
                 foreach (BookmarkFolder folder in folders)
                 {
                     string id = folder.Id, name = folder.Name;
-                    int count = StudyPlanner.ScansInFolders(_bookmarks, new[] { id }).Count;
+                    HashSet<string> kept = StudyPlanner.ScansInFolders(_bookmarks, new[] { id });
+                    string held = ModelWords.Short(kept.Count(s => pack.Specimens.FirstOrDefault(p => p.Id == s) is not { Generic: true }), kept.Count(s => pack.Specimens.FirstOrDefault(p => p.Id == s) is { Generic: true }));
                     bool on = _planOptions.BookmarkFolders.Contains(id);
-                    AddPlanRow("folder_" + id, 1, name, count == 0 ? "no scans" : count == 1 ? "1 scan" : $"{count} scans", on, false, null,
+                    AddPlanRow("folder_" + id, 1, name, held, on, false, null,
                         on ? $"Leave out the scans bookmarked in \"{name}\"" : $"Study the scans bookmarked in \"{name}\" as well",
                         value =>
                         {
@@ -1165,7 +1166,7 @@ public partial class Main
     {
         rows.AddChild(PlanHeading("THIS SESSION", first: true));
         PanelContainer card = PlanCard("ThisSession", lit: true);
-        card.TooltipText = Bones.Ui.Tips.Text("What a session with these choices would ask, counted again as you choose: how many questions, from how many scans, about how long, and of which kinds");
+        card.TooltipText = Bones.Ui.Tips.Text("What a session with these choices would ask, counted again as you choose: how many questions, from how many scans and generic models, about how long, and of which kinds");
         rows.AddChild(card);
         VBoxContainer lines = new() { Name = "Lines", MouseFilter = Control.MouseFilterEnum.Ignore };
         lines.AddThemeConstantOverride("separation", 2);

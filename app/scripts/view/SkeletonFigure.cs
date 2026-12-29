@@ -8,11 +8,19 @@ using Godot;
 
 namespace Bones.View;
 
-/// <summary>The colours of the whole skeleton (page G4): a bone with a scan, one with none, one chosen, one pointed at; and Your results' (G4-uses).</summary>
+/// <summary>The colours of the whole skeleton (page G4): a bone with a real scan, one with a generic model (D-315), one with neither, one chosen, one pointed at; and Your results' (G4-uses).</summary>
 public static class SkeletonLook
 {
-    public static readonly Color Ivory = new("#EAE2CE"), Grey = new("#77746E"), Teal = new("#6FD3C7"), HoverTint = new("#B4CFCB");
+    public static readonly Color Ivory = new("#F2E8CF"), Bone = new("#B9B1A0"), Grey = new("#5F5D59"), Teal = new("#6FD3C7"), HoverTint = new("#B4CFCB");
     public static readonly Color KnownWell = new("#5B9BD5"), Shaky = new("#E0A84A"), Weak = new("#E0704A"), NotStudied = new("#5E5D5A");
+
+    /// <summary>What there is of a bone, as a colour: a real scan lightest, a generic model next, neither dark.</summary>
+    public static Color Of(Bones.Core.MapBoneLook look) => look switch
+    {
+        Bones.Core.MapBoneLook.HasScan => Ivory,
+        Bones.Core.MapBoneLook.GenericModel => Bone,
+        _ => Grey,
+    };
 
     /// <summary>How well a bone is known, as a colour (Your results on the map).</summary>
     public static Color Of(Bones.Core.Study.BoneStanding standing) => standing switch

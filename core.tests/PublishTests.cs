@@ -177,7 +177,8 @@ internal static class PublishTests
         static string[] Names(string zip) { using ZipArchive read = ZipFile.OpenRead(zip); return read.Entries.Select(e => e.FullName).OrderBy(n => n, StringComparer.Ordinal).ToArray(); }
         static byte[] Entry(string zip, string name) { using ZipArchive read = ZipFile.OpenRead(zip); using Stream from = read.GetEntry(name)!.Open(); using MemoryStream all = new(); from.CopyTo(all); return all.ToArray(); }
         asItCame = written && zips.Length == 2 && Entry(zips[0], inside).SequenceEqual(came) && File.ReadAllBytes(copy).SequenceEqual(came) && File.ReadAllBytes(from).SequenceEqual(project)
-            && new[] { "LICENSE.txt", "readme.txt" }.All(t => File.ReadAllBytes(Path.Combine(build, t)).SequenceEqual(File.ReadAllBytes(Path.Combine(repo, t))));
+            && File.ReadAllBytes(Path.Combine(build, "LICENSE.txt")).SequenceEqual(File.ReadAllBytes(Path.Combine(repo, "LICENSE.txt")))
+            && File.ReadAllBytes(Path.Combine(build, "readme.txt")).SequenceEqual(File.ReadAllBytes(WindowsZips.ReadmeOf(repo)));
         return zips.Length == 2
             && Path.GetFileName(zips[0]).EndsWith("-scans.zip", StringComparison.Ordinal) && Path.GetFileName(zips[1]).EndsWith("-windows.zip", StringComparison.Ordinal)
             && Names(zips[0]).SequenceEqual(new[] { "packs/human-adult/pack.json", "packs/human-adult/specimens/a/display.glb", inside, "readme.txt" }.OrderBy(n => n, StringComparer.Ordinal))

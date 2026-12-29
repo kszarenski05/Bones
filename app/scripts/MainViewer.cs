@@ -696,8 +696,8 @@ void fragment() {
     private void ApplyDirectionMarks()
     {
         if (_directionMarks == null) return;
-        // A bone being put in position (a study question): off until it is answered, whatever is chosen; then on until the question is left.
-        _directionMarks.Visible = !StudyHidesViews && (_directionMarksShown || _sessionMarksOn);
+        // A bone being put in position (a study question): off until it is answered, whatever is chosen; then on until the question is left. A bone that is asked, or its side: only the marks the session itself puts on it.
+        _directionMarks.Visible = !StudyHidesViews && (_sessionMarksOn || (_directionMarksShown && !StudyHidesDirections));
         _directionMarks.OnLight = _backdrop is Backdrop.White or Backdrop.Mid;
     }
 

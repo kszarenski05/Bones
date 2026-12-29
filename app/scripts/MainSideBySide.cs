@@ -761,7 +761,7 @@ public partial class Main
             return;
         }
         if (!CompareBones(question.BoneId, last.BoneNamed, last.SideGiven, fromMiss: true))
-            Notice($"The {MixUpWords(last.BoneNamed)} has no scan yet, and the whole skeleton is not in the collection, so there is nothing to compare with.");
+            Notice($"The {MixUpWords(last.BoneNamed)} has no scan or model yet, and the whole skeleton is not in the collection, so there is nothing to compare with.");
         ShowSessionWords();
     }
 
@@ -780,12 +780,12 @@ public partial class Main
             if (!OpenSideBySide(scan.Id, "Asked", "You chose", fromMiss)) return false;
             if (_side != null)
             {
-                _side.RightWords = $"{name}  ·  its scan: {PanelTitleOf(scan)}";
+                _side.RightWords = $"{name}  ·  its {ModelWords.One(scan)}: {PanelTitleOf(scan)}";
                 ShowSideBySideWords();
             }
             return true;
         }
-        return OpenSideBySideMap(askedBone, namedStem, "Asked", "You chose", $"{name}  ·  no scan yet: both on the whole skeleton (a map, not bone)", fromMiss);
+        return OpenSideBySideMap(askedBone, namedStem, "Asked", "You chose", $"{name}  ·  no scan or model yet: both on the whole skeleton (a map, not bone)", fromMiss);
     }
 
     /// <summary>

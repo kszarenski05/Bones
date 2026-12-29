@@ -121,10 +121,10 @@ public partial class Main
             await Frames(4);
             Check($"mix-ups: with no scan of the bone named (the {noScan}), Compare shows both on the whole skeleton on the right: the bone asked about teal, the one named amber; a map, not bone",
                 _side is { Figure: { } figure, FromMiss: true } && figure.HasShapes && figure.ColourNow(askedBone) == SkeletonLook.Teal && figure.ColourNow(namedBone) == SkeletonLook.Shaky
-                && _sideRightWords!.Text.Contains("no scan yet") && !_sideLink!.Visible && _specimenOnShow != null);
+                && _sideRightWords!.Text.Contains("no scan or model yet") && !_sideLink!.Visible && _specimenOnShow != null);
             await Snapshot("study-s6-compare-map");
         }
-        else Check("mix-ups: with no scan of the bone named and no whole skeleton, Compare says there is nothing to compare with", _side == null && _lastNotice.Contains("no scan yet"));
+        else Check("mix-ups: with no scan of the bone named and no whole skeleton, Compare says there is nothing to compare with", _side == null && _lastNotice.Contains("no scan or model yet"));
         EndStudySession();
         if (_sessionEndOn) SessionEndBack();
         await Frames(2);

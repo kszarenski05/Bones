@@ -27,7 +27,7 @@ public partial class Main
     private SkeletonFigure? _planFigure;
     private Control? _planMapColumn;
     private Label? _planMapLine, _planMapName;
-    private HashSet<string> _planMapTicked = new(), _planMapScanned = new();
+    private HashSet<string> _planMapTicked = new(), _planMapThere = new();
     /// <summary>How much of the last column's share column 1 takes while the map stands beside the outline (shares 1, 1.1, 1 and 1.25 as built; a paper's list 1.45).</summary>
     private const float PlanMapWidening = 0.15f;
 
@@ -93,11 +93,11 @@ public partial class Main
                 }
         }
         _planMapTicked = pack.Bones.Where(PlanBoneTicked).Select(b => b.Id).ToHashSet();
-        _planMapScanned = PlanScans().Select(s => s.Bone.Id).ToHashSet();
+        _planMapThere = PlanScans().Select(s => s.Bone.Id).ToHashSet();
         if (map) _planFigure.Recolour();
         if (_planMapLine == null) return;
-        int ticked = _planMapTicked.Count, scanned = _planMapTicked.Count(_planMapScanned.Contains);
-        _planMapLine.Text = $"{PlanMapWhat(pack)} · {ticked} {(ticked == 1 ? "bone" : "bones")} · {(scanned == 0 ? "none" : scanned.ToString(CultureInfo.InvariantCulture))} with a scan";
+        int ticked = _planMapTicked.Count, there = _planMapTicked.Count(_planMapThere.Contains);
+        _planMapLine.Text = $"{PlanMapWhat(pack)} · {ticked} {(ticked == 1 ? "bone" : "bones")} · {(there == 0 ? "none" : there.ToString(CultureInfo.InvariantCulture))} with a model";
     }
 
     /// <summary>What the outline's ticks cover, in words: "Everything", or the regions and bones ticked ("Upper limb"), saying when some are left out inside them.</summary>
@@ -111,13 +111,13 @@ public partial class Main
         return options.LeftOut.Count > 0 ? what + ", some left out" : what;
     }
 
-    /// <summary>A bone's colour on the planner's map: ticked lit; the one pointed at faintly; else lighter with a scan to ask about than without.</summary>
+    /// <summary>A bone's colour on the planner's map: ticked lit; the one pointed at faintly; else lighter with a scan or a model to ask about than without.</summary>
     private Color PlanMapColour(string bone)
     {
         bool ticked = _planMapTicked.Contains(bone);
         if (_planFigure != null && bone == _planFigure.Hover) return ticked ? SkeletonLook.Teal.Lightened(0.3f) : SkeletonLook.HoverTint;
         if (ticked) return SkeletonLook.Teal;
-        return _planMapScanned.Contains(bone) ? SkeletonLook.Ivory : SkeletonLook.Grey;
+        return _planMapThere.Contains(bone) ? SkeletonLook.Ivory : SkeletonLook.Grey;
     }
 
     /// <summary>A click on the planner's map: the bone ticked (both its sides) or unticked, as its row in the outline does.</summary>

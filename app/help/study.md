@@ -4,7 +4,7 @@ Found in: Study on the rail at the left edge; Display › Study; Alt+4; the ? in
 
 ## What it is
 
-Where studying starts. Bones asks you questions on real scans, keeps how you answered, and brings back what you miss sooner and what you know later.
+Where studying starts. Bones asks you questions on its bones, keeps how you answered, and brings back what you miss sooner and what you know later.
 
 ## What it can show you
 
@@ -38,7 +38,7 @@ A line that is greyed says why when you point at it: most often there is nothing
 
 ## Limits and cautions
 
-- Study asks about real scans only, never about a generic model.
+- Most bones are asked on their generic model, and the title says so: "A generic model, not bone". Where there is a real scan too, you are asked on that first, and on the others in turn after it.
 - A question about a landmark needs that landmark marked on a scan, by the collection or by you. The more you mark, the more there is to ask.
 - Your answers are kept on this computer and go nowhere else. Forget my results… clears them, after asking.
 

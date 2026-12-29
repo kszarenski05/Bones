@@ -26,7 +26,7 @@ It is the quickest way to a bone whose name you know, and to a menu line whose p
 
 ## Reading the result
 
-Choosing a bone opens its scan. A bone with no scan is shown on the whole skeleton, with its card. Choosing a scan opens it, choosing a bookmark goes to it, and choosing a menu option does what that line does.
+Choosing a bone opens its scan, or its generic model where there is no scan. A bone with neither is shown on the whole skeleton, with its card. Choosing a scan opens it, choosing a bookmark goes to it, and choosing a menu option does what that line does.
 
 ## Limits and cautions
 

@@ -680,8 +680,8 @@ public partial class ImportWizard : Control
                 && !bone.Latin.Contains(filter, StringComparison.OrdinalIgnoreCase)
                 && !bone.Id.Contains(filter, StringComparison.OrdinalIgnoreCase)) continue;
 
-            int scans = _pack.SpecimensOf(bone.Id).Count;
-            string have = scans == 0 ? "" : scans == 1 ? "   (1 scan already)" : $"   ({scans} scans already)";
+            IReadOnlyList<Specimen> there = _pack.SpecimensOf(bone.Id);
+            string have = there.Count == 0 ? "" : $"   ({ModelWords.Of(there)} already)";
             string latin = bone.Latin.Length > 0 ? $"   {bone.Latin}" : "";
             string fit = fits.Contains(bone.Id) ? "   ← fits the page's title" : "";
             int index = _boneList.AddItem(name + latin + have + fit);

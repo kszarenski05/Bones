@@ -41,7 +41,7 @@ public partial class Main
             _titleLabel.Text == "The whole skeleton" && _mapTag!.Visible && !_modelMenuButton!.Visible && _mapColourButton!.Visible && _statusLabel.Text.Contains("reference model"));
         Check("map: coloured by what the collection has: a bone with a scan light, one with none darker; the legend counts them",
             MaterialOf("humerus_l")?.AlbedoColor == MapIvory && MaterialOf("femur_r")?.AlbedoColor == MapGrey
-            && _wholeLegend!.Visible && _wholeLegendText!.Text.Contains("Has a scan   4") && _wholeLegendText.Text.Contains("Not in the map   10") && _rightDock.Collapsed);
+            && _wholeLegend!.Visible && _wholeLegendText!.Text.Contains("Real scan   4") && _wholeLegendText.Text.Contains("Not in the map   10") && _rightDock.Collapsed);
         Check("map: it faces the viewer in anatomical position: the camera looks from its front (+Z)", _rig.Camera.GlobalTransform.Basis.Z.Z > 0.95f);
         // Shown while a scan was chosen in the list, the list's own row for it is chosen, so that the scan's row can be pressed to go back.
         if (humerus != null)
@@ -194,7 +194,7 @@ public partial class Main
         SetNavigatorHover("femur_r");
         await Frames(2);
         Check("navigator: the bone pointed at is lit and named under the figure, with its scans",
-            _navHoverLabel!.Text == "Femur (right) · no scan yet" && (_navMeshes["femur_r"].MaterialOverride as StandardMaterial3D)?.AlbedoColor == MapHoverTint);
+            _navHoverLabel!.Text == "Femur (right) · no scan or model yet" && (_navMeshes["femur_r"].MaterialOverride as StandardMaterial3D)?.AlbedoColor == MapHoverTint);
         await Snapshot("map-00-navigator");
         NavigatorClick(Middle("femur_r"));
         await Frames(2);

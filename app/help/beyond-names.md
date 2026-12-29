@@ -4,7 +4,7 @@ Found in: Study › Plan a session… › What to ask › Beyond names; Study �
 
 ## What it is
 
-Questions beyond names ask what you know about a bone besides the names of it and its landmarks, from the facts: What attaches here?, Whose attachment is this?, What passes here?, What meets this surface?, What is at risk if this breaks? and What kind of bone is it?. Each is asked on a real scan, with the place it is about lit on the bone.
+Questions beyond names ask what you know about a bone besides the names of it and its landmarks, from the facts: What attaches here?, Whose attachment is this?, What passes here?, What meets this surface?, What is at risk if this breaks? and What kind of bone is it?. Each is asked on a scan or a generic model, with the place it is about lit on the bone.
 
 ## What it can show you
 
@@ -32,13 +32,13 @@ Once you know a bone's names: naming is the first step, and these questions are 
 - Your answer is listed under the question: ✓ before a right name, ~ before a right name misspelt, ✗ before one that is not among them.
 - Under the answer come the facts it was asked from, and where they came from: the collection's, with their source and whether an anatomist has checked them, or your own.
 - During the session, ASKED IN THIS SESSION lists each kind asked so far, with how it is answered ("What attaches here? · typed").
-- A question about a bone with no scan in what you chose (What kind of bone is the pisiform?) shows that bone on a small figure of the whole skeleton instead of a scan.
+- A question about a bone with no scan or model in what you chose (What kind of bone is the malleus?) shows that bone on a small figure of the whole skeleton instead.
 
 ## Limits and cautions
 
 - All the right answers must be named: a question with several is right only when none is missed and none that does not belong is added. When some are right it is counted wrong, and asked again later as a miss is.
 - They need facts. The collection has none until the team writes them, so until then only your own facts can be asked, and the ready-made Beyond names waits until one of yours is ticked Ask me about it.
-- A question about a landmark is asked only on a scan where that landmark is marked.
+- A question about a landmark is asked only on a scan or a model where that landmark is marked.
 - Names are judged as typed names always are: a slip in spelling is pointed out, and a question is close only when every name in it is right or close.
 
 ## Related topics

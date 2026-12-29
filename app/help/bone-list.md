@@ -4,7 +4,7 @@ Found in: the Skeleton panel at the left edge (Skeleton on the rail, Display ›
 
 ## What it is
 
-Every bone and tooth of the adult skeleton, by region, with the scans there are of each. Click one to see it.
+Every bone and tooth of the adult skeleton, by region, with the scans and the generic model there are of each. Click one to see it.
 
 ## What it can show you
 
@@ -21,9 +21,9 @@ When you know the bone's name or its region, and when you want to go through a r
 ## How to use it
 
 1. Open the Skeleton panel. Click a heading's name to open or close it. Alt+click opens everything in it.
-2. Click a bone to see its scan. A bone with several scans lists each under it.
+2. Click a bone to see its scan, or its generic model where there is no scan. A bone with several lists each under it.
 3. Type in Find a bone to keep only the bones that match. An everyday name works too: collar bone, kneecap. Escape empties the box.
-4. Press Scanned to list only bones with a real scan, My scans for your own, To verify for those whose bone is not settled, All for everything.
+4. Press With a model to list only bones with a real scan or a generic model, My scans for your own, To verify for those whose bone is not settled, All for everything.
 5. Right-click a scan for its menu: its rating, colour codes, units, sources, and setting it aside. The right-click does not open the scan, so many can be sorted quickly.
 6. With the list in use, the arrow keys move through it: Right opens a group, Left closes it. Keys 1 to 5 rate the scan chosen and 0 takes the rating away.
 7. Ctrl+click adds a scan to those chosen, and Shift+click chooses every scan between two. A right-click then acts on all of them.
@@ -31,7 +31,7 @@ When you know the bone's name or its region, and when you want to go through a r
 
 ## Reading the result
 
-A bone's real scan comes first. A generic model of it, where there is one, comes after and is called "generic model, not bone". A bone shown with no scan has none in the collection yet.
+A bone's real scan comes first. Its generic model comes after and is called "generic model, not bone". A dimmed bone has neither in the collection yet. The figures beside a region say how many of its bones have something to look at.
 
 ## Limits and cautions
 

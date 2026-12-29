@@ -103,7 +103,7 @@ public static class FactSheets
                 return new FactSheet
                 {
                     Title = mark.Name.Trim().Length > 0 ? mark.Name.Trim() : "The area chosen",
-                    About = $"{pack.StandardDisplayName(bone).ToLowerInvariant()} · the mark chosen: facts drawn on it",
+                    About = $"{Study.StudyNames.InSentence(pack.StandardDisplayName(bone))} · the mark chosen: facts drawn on it",
                     ForMark = true,
                     Collection = Grouped(pack, theirs),
                     CollectionFacts = theirs,
@@ -116,7 +116,7 @@ public static class FactSheets
             return new FactSheet
             {
                 Title = whole.Title, About = whole.About, Collection = whole.Collection, CollectionFacts = whole.CollectionFacts, Sources = whole.Sources, Yours = whole.Yours,
-                Aside = $"{name} is not one of the {pack.BoneName(bone).ToLowerInvariant()}’s landmarks in the names catalogue: the bone’s facts are shown.",
+                Aside = $"{name} is not one of {Study.StudyNames.WithThe(pack.BoneName(bone))}’s landmarks in the names catalogue: the bone’s facts are shown.",
             };
         }
         return ForBone(pack, own, bone);
@@ -142,7 +142,7 @@ public static class FactSheets
     {
         List<string> about = new();
         if (landmark.Latin.Length > 0) about.Add(landmark.Latin);
-        about.Add(pack.StandardDisplayName(bone).ToLowerInvariant());
+        about.Add(Study.StudyNames.InSentence(pack.StandardDisplayName(bone)));
         about.Add("the mark chosen");
         return new FactSheet
         {

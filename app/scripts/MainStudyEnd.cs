@@ -71,7 +71,7 @@ public partial class Main
         _sessionShowWanted = null;
         LeaveQuestionView();
         _annotationLayer.ShowAnyway = null;
-        _rightDock.Collapsed = _sessionRightWasFolded;
+        PutRightBack(_sessionRightWasFolded);
         UpdateStatus();
         DrawAnnotations();
         _studyStale = true;

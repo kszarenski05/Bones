@@ -29,14 +29,13 @@ CONTENTS
 ---------------------------------------------------------------------------
 
 Bones is a Windows desktop application for pre-medical and medical students
-learning the human skeleton. It comes with real 3D scans of real bone (a
-surface scan, CT or micro-CT), each credited to its source, and with a
-generic model of every bone and tooth from BodyParts3D, a reference model
-made from one adult's MRI, so that every bone has a model to look at. The
-app always says which is which: a bone's real scans come first, and a
-generic model is always called generic. The
-whole skeleton, used as a map to find any bone, comes from the same
-reference model and is labelled "a map, not bone".
+learning the human skeleton. Its core is BodyParts3D, a reference model made
+from one adult's MRI: a generic model of 227 of the 238 bones and teeth, each
+to look at, mark, measure and study. Beside them it has real 3D scans of real
+bone (a surface scan, CT or micro-CT), each credited to its source. The app
+always says which is which: a bone's real scans come first, and a generic
+model is always called generic. The whole skeleton, used as a map to find any
+bone, comes from the same reference model and is labelled "a map, not bone".
 
 ![The main window of Bones: the skeleton map and the bone list on the left, a real scan of a humerus in the middle, the display settings and the landmark checklist on the right](app/help/pictures/window-whole.png)
 
@@ -44,9 +43,9 @@ reference model and is labelled "a map, not bone".
 
 With Bones a student can:
 
-  - start from the whole skeleton and click any bone to open its real
-    scans, or browse every bone and tooth by region in the bone list;
-  - turn, zoom and light a scan freely, with a gyro ball, named anatomical
+  - start from the whole skeleton and click any bone to open its model or
+    its real scans, or browse every bone and tooth by region in the list;
+  - turn, zoom and light a bone freely, with a gyro ball, named anatomical
     views (anterior, posterior, superior and so on) and a movable light;
   - mark points, lines, areas and painted regions on a bone, name them, and
     measure distances, areas, angles, heights and fitted shapes, in

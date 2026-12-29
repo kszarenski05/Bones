@@ -76,6 +76,30 @@ public partial class Main
     /// <summary>The scan's set-up is hidden from the view's controls (a bone being put in position).</summary>
     private bool StudyHidesViews => _sessionViewsHidden;
 
+    /// <summary>
+    /// The bone on show, or its side, is asked and not answered yet, or its
+    /// side is asked next on the same bone. The names of its directions would
+    /// tell: palmar, plantar or mesial the region (a hint, which a session
+    /// gives only where it was planned), medial, lateral, left or right the
+    /// side. So the ball, the named views and the direction marks keep them
+    /// back. (Every generic model is set up, so nearly every bone has them: D-315.)
+    /// </summary>
+    private bool StudyHidesDirections => (StudyHidesScan && _session?.Current is { } question && (question.SideAsked
+            || question.Kind is QuestionKind.NameBone or QuestionKind.PartOfBone or QuestionKind.SectionOfBone or QuestionKind.PieceOfBone or QuestionKind.MysteryBone or QuestionKind.SideOfBone))
+        || SessionThen() is { Kind: QuestionKind.SideOfBone };
+
+    /// <summary>Whether the names are kept back on the view as it is drawn now.</summary>
+    private bool _directionsKeptBack;
+
+    /// <summary>A question is put, answered or left: the names that would tell the bone or its side go from the view, or come back to it.</summary>
+    private void KeepDirectionsBack()
+    {
+        if (_directionsKeptBack == StudyHidesDirections) return;
+        _directionsKeptBack = !_directionsKeptBack;
+        RefreshViews(goHome: false);
+        ApplyDirectionMarks();
+    }
+
     /// <summary>The marks of the scan on show, as a session asks about them.</summary>
     private IEnumerable<Annotation> SessionFeatures() =>
         _sessionMarksOverride?.Invoke(_specimenOnShow?.Id ?? "") ?? _modelPanel.AllAnnotations();
@@ -92,8 +116,7 @@ public partial class Main
     private string SessionBoneInWords(Question question)
     {
         if (_pack is not { } pack || SessionBone(question) is not { } bone) return "bone";
-        string name = StudyNames.Shown(pack, bone, NameForms.English);
-        return name.Length > 1 && char.IsUpper(name[0]) && !char.IsUpper(name[1]) ? char.ToLowerInvariant(name[0]) + name[1..] : name;
+        return StudyNames.InSentence(StudyNames.Shown(pack, bone, NameForms.English));
     }
 
     // ---- Starting and leaving a question on the bone ---------------------------------------
@@ -137,14 +160,14 @@ public partial class Main
         _rig.SetHome(V(from), V(up), goThere: true);
     }
 
-    /// <summary>The direction marks of a bone put in position: from the set-up it was marked by. With its side asked next, a mark named for the side itself is left out.</summary>
+    /// <summary>The direction marks of a bone put in position: from the set-up it was marked by. With its side asked next, the mark away from the midline is left out: with the front and the top marked too, it would tell the side.</summary>
     private void ShowSessionDirections(Question question, bool sideAsked)
     {
         if (_directionMarks == null || SessionOrientation() is not { } orientation || _pack is not { } pack || SessionBone(question) is not { } bone) return;
         ModelSettings? views = _modelPanel.Model?.Views;
         DirectionLabels labels = views is { Orientation: not null } ? views.Labels : AnatomicalFrame.LabelsFor(AnatomicalFrame.DefaultTermSet(pack, bone), bone.Side);
         List<BodyDirection> marked = new() { BodyDirection.Anterior, BodyDirection.Superior, bone.Side == Side.Left ? BodyDirection.Left : BodyDirection.Right };
-        if (sideAsked && labels.Of(marked[2]).Trim().ToLowerInvariant() is "left" or "right") marked.RemoveAt(2);
+        if (sideAsked) marked.RemoveAt(2);
         _directionMarks.SetMarks(
             marked.Select(d => V(AnatomicalFrame.DirectionOf(orientation, d))).ToArray(),
             marked.Select(labels.Of).ToArray(),
@@ -749,12 +772,22 @@ public partial class Main
     };
 
     /// <summary>What the bar above the view says while the question is open.</summary>
-    private static string SessionOnBoneTitle(Question question) => question.Kind switch
+    private string SessionOnBoneTitle(Question question) => question.Kind switch
     {
         QuestionKind.TraceFeature => "Trace it: draw along the bone",
-        QuestionKind.PaintFeature => "Paint it: the scan’s name, source and details are hidden until you answer",
+        QuestionKind.PaintFeature => "Paint it: " + char.ToLowerInvariant(SessionHiddenWords(question)[0]) + SessionHiddenWords(question)[1..],
+        _ when OnGenericModel(question) => $"A generic model, not bone: {(SessionBone(question) is { Side: Side.Midline } ? "how it sits" : "its side")} is hidden until you answer",
         _ => "The scan’s source and side are hidden until you answer",
     };
+
+    /// <summary>Whether a question is asked on a generic model: it is studied as a scan is, and always said to be generic (D-315).</summary>
+    private bool OnGenericModel(Question? question) =>
+        question is { SpecimenId.Length: > 0 } && _pack?.Specimens.FirstOrDefault(s => s.Id == question.SpecimenId) is { Generic: true };
+
+    /// <summary>What is kept back while a question is open, in the title's place; a generic model is said to be one all the same.</summary>
+    private string SessionHiddenWords(Question? question) => OnGenericModel(question)
+        ? $"A generic model, not bone: its {(question!.Kind == QuestionKind.SideOfBone ? "side" : "name")} and details are hidden until you answer"
+        : "The scan’s name, source and details are hidden until you answer";
 
     /// <summary>
     /// A bone put in position and answered, its side asked next in the same
@@ -764,7 +797,8 @@ public partial class Main
     private string SessionSideHiddenTitle()
     {
         if (SessionThen() is not { Kind: QuestionKind.SideOfBone } next || _pack is not { } pack || SessionBone(next) is not { } bone) return "";
-        string source = _specimenOnShow?.Provenance.Source.Split(',')[0].Trim() ?? "";
+        // The source's name alone: a generic model's record, and a file of the person's own, are named for the bone with its side.
+        string source = _specimenOnShow is not { } shown ? "" : shown.Generic ? "generic model, not bone, " + SourceOf(shown) : pack.IsOwn(shown) ? "your own scan" : shown.Provenance.Source.Split(',')[0].Trim();
         return StudyNames.Shown(pack, bone, NameForms.English) + (source.Length > 0 ? " · " + source : "") + ": its side stays hidden until you answer";
     }
 

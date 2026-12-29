@@ -33,6 +33,7 @@ public static class StudyPlanTests
         Saved(pack);
         Extras(pack);
         Results(pack);
+        GenericModels(pack);
     }
 
     private static StudyScan Scan(ContentPack pack, string bone, string id, string basis = "", bool own = false, int rating = 0, string[]? codes = null, bool setUp = false, params Annotation[] features) => new()
@@ -208,6 +209,12 @@ public static class StudyPlanTests
         Check("plan questions: which bone, as a new session asks it: from every bone, its entry the bone without its side, four choices kept as well",
             bone.Mode == AnswerMode.EveryName && bone.RightId == "hip_bone" && bone.Choices.Count == 4 && bone.Choices[bone.Correct] == "Hip bone"
             && !bone.SideAsked && bone.SideWanted == null && bone.Region == "lower_limb" && bone.Hint == "");
+        string[] everyName = pack.Bones.Select(b => pack.BoneName(b)).Distinct().ToArray();
+        Check($"names: inside a sentence a bone's name is lower-cased, but for one that begins with its number (T3 vertebra); with its article, but for one that ends in its number (rib 2); every one of the pack's {everyName.Length}",
+            StudyNames.InSentence("Hip bone") == "hip bone" && StudyNames.InSentence("Atlas (C1)") == "atlas (C1)" && StudyNames.InSentence("T3 vertebra") == "T3 vertebra" && StudyNames.InSentence("Rib 2") == "rib 2"
+            && StudyNames.WithThe("Hip bone") == "the hip bone" && StudyNames.WithThe("Atlas (C1)") == "the atlas (C1)" && StudyNames.WithThe("T3 vertebra") == "the T3 vertebra" && StudyNames.WithThe("Rib 2") == "rib 2" && StudyNames.WithThe("") == ""
+            && everyName.All(n => char.IsLower(StudyNames.InSentence(n)[0]) != char.IsDigit(n[1]) && StudyNames.InSentence(n)[1..] == n[1..])
+            && everyName.Count(n => !StudyNames.WithThe(n).StartsWith("the ")) == 12);
         Check("plan questions: the bone's entry is among every bone's names", StudyNames.Bones(pack, NameForms.English).Any(e => e.Id == bone.RightId && e.Shown == "Hip bone"));
 
         StudyOptions latin = Only("bone");
@@ -367,7 +374,7 @@ public static class StudyPlanTests
         Check($"plan count: a timed session asks as many as fit in its time ({timed.Headline}, {timed.Detail})",
             timed.Timed && timed.Minutes == 2 && timed.Questions == 6 && timed.Headline == "up to 6 questions" && timed.Detail.EndsWith("2 minutes"));
         StudyCount none = StudyPlanner.Count(pack, four, new StudyOptions { Regions = { "foot" } });
-        Check("plan count: a choice that would ask nothing says so", none.Questions == 0 && none.Why == "No scans in what is chosen." && none.Detail == none.Why);
+        Check("plan count: a choice that would ask nothing says so", none.Questions == 0 && none.Why == StudyKinds.NothingChosen && none.Detail == none.Why);
         StudyOptions nothing = new();
         foreach (StudyKind k in StudyKinds.All) nothing.Choice(k.Id).On = false;
         Check("plan count: no kind chosen says so", StudyPlanner.Count(pack, four, nothing).Why == "No kind of question is chosen.");
@@ -411,7 +418,7 @@ public static class StudyPlanTests
 
         session = new StudySession(new[] { q }, null, options: options);
         session.AnswerName("femur", bones, Side.Right);
-        Check("plan answer: another bone chosen: wrong, naming what was chosen", !session.LastRight && session.LastAnswer!.Mark == AnswerMark.Wrong && session.LastAnswer.Advice == "That is the Femur.");
+        Check("plan answer: another bone chosen: wrong, naming what was chosen", !session.LastRight && session.LastAnswer!.Mark == AnswerMark.Wrong && session.LastAnswer.Advice == "That is the femur.");
         NameEntry twin = new("other_entry", "Innominate bone");
         session = new StudySession(new[] { q }, null, options: options);
         Check("plan answer: an entry that shares a form of the right name's counts", session.AnswerName("other_entry", bones.Append(twin).ToList(), Side.Right));
@@ -792,5 +799,65 @@ public static class StudyPlanTests
         Check("plan results: the scans a session draws on: known bones, not ignored, with their rating, codes, side basis, set-up and features",
             scans.Count == 1 && scans[0].Specimen.Id == "h1" && scans[0].Rating == 4 && scans[0].Codes.SequenceEqual(new[] { code.Id }) && scans[0].SideBasis == SideBasis.StatedBySource
             && scans[0].SetUp && scans[0].Features.Count == 1 && !scans[0].Own);
+    }
+
+    // ---- The collection's generic models (D-315): never left out, never passed off as scans.
+    private static void GenericModels(ContentPack pack)
+    {
+        // The real collection, as the app reads it: every scan and every generic model, with its own model.json.
+        List<StudyScan> scans = new();
+        foreach (Specimen specimen in pack.Specimens)
+        {
+            if (pack.BoneById(specimen.Bone) is not { } bone) continue;
+            ModelSettings settings = ModelSettingsStore.Load(ModelSettingsStore.PathFor(pack.Directory, specimen), out _);
+            scans.Add(new StudyScan { Specimen = specimen, Bone = bone, SideBasis = settings.SideBasis, Features = settings.Annotations, SetUp = settings.IsOriented });
+        }
+        int modelled = pack.BonesWithModel(), generic = scans.Count(s => s.Specimen.Generic);
+        List<Question> bones = StudyBuilder.Build(pack, scans, Only(StudyKinds.Bone), new Random(3));
+        HashSet<string> asked = bones.Select(q => q.SpecimenId).ToHashSet();
+        Check($"generic models in study: every bone and tooth there is anything of is asked about ({bones.Count} of the {modelled} with a scan or a generic model, from {scans.Count} of them)",
+            generic > 220 && bones.Count > 100 && bones.Count == pack.Bones.Where(b => pack.SpecimensOf(b.Id).Count > 0).Select(StudyKeys.BoneKey).Distinct().Count());
+        List<string> realFirst = pack.Bones.Where(b => pack.HasRealScan(b.Id)).Select(StudyKeys.BoneKey).Distinct().ToList();
+        HashSet<string> genericIds = pack.Specimens.Where(s => s.Generic).Select(s => s.Id).ToHashSet();
+        Check($"generic models in study: a bone never asked before is asked on its real scan where it has one ({realFirst.Count} bones), whatever the dice say",
+            realFirst.Count == 4 && Enumerable.Range(1, 12).All(seed => StudyBuilder.Build(pack, scans, Only(StudyKinds.Bone), new Random(seed)).Where(q => realFirst.Contains(q.Key)).All(q => !genericIds.Contains(q.SpecimenId))));
+
+        StudyProgress progress = new();
+        StudyScan humerus = scans.Single(s => s.Specimen.Id == "humerus_l_kontny");
+        string key = StudyKeys.BoneKey(humerus.Bone);
+        progress.Record(key, true, "2026-12-01", humerus.Specimen.Id);
+        List<string> turns = new();
+        for (int turn = 0; turn < 40; turn++)
+        {
+            Question next = StudyBuilder.Build(pack, scans, Only(StudyKinds.Bone), new Random(turn), progress).Single(q => q.Key == key);
+            turns.Add(next.SpecimenId);
+            progress.Record(key, true, "2026-12-02", next.SpecimenId);
+        }
+        Check($"generic models in study: from the second time on they take their turn with the real scan, never the same one twice running ({string.Join(", ", turns.Distinct())})",
+            genericIds.Contains(turns[0]) && turns.Distinct().Count() == pack.Specimens.Count(s => pack.BoneById(s.Bone) is { } b && StudyKeys.BoneKey(b) == key) && turns.Contains(humerus.Specimen.Id)
+            && turns.Zip(turns.Skip(1)).All(two => two.First != two.Second));
+
+        StudyOptions side = Only(StudyKinds.Side);
+        List<Question> sides = StudyBuilder.Build(pack, scans, side, new Random(3));
+        Check($"generic models in study: which side is asked on them, as the source states each one's side ({sides.Count} bones)", sides.Count > 80 && sides.Count(q => genericIds.Contains(q.SpecimenId)) > 80);
+
+        StudyOptions arm = Only(StudyKinds.Bone);
+        arm.Regions.Add("humerus");
+        arm.Regions.Add("femur");
+        StudyCount count = StudyPlanner.Count(pack, scans, arm);
+        Check($"generic models in study: the count says what a session is drawn from, each by its own name (\"{count.Detail}\")",
+            count.Questions == 2 && count.Scans == 1 && count.Generic == 4 && count.Detail.StartsWith("from 1 scan and 4 generic models · "));
+        System.Diagnostics.Stopwatch watch = System.Diagnostics.Stopwatch.StartNew();
+        StudyCount quick = StudyPlanner.Count(pack, scans, new StudyOptions());
+        long took = watch.ElapsedMilliseconds;
+        int Of(string id) => quick.Kinds.Single(k => k.Kind.Id == id).Count;
+        double bonesShare = 10.0 * Of(StudyKinds.Bone) / (Of(StudyKinds.Bone) + Of(StudyKinds.Side));
+        Check($"generic models in study: a session shorter than all there is says everything it takes its pick of, and its likely mix, each kind by its share (\"{quick.Headline}\", \"{quick.Detail}\", \"{quick.ByKind}\")",
+            quick.Questions == 10 && quick.Scans == 4 && quick.Generic == generic
+            && quick.ByKind == $"{Math.Round(bonesShare)} which bone · {10 - Math.Round(bonesShare)} which side");
+        Check($"generic models in study: counting them all is quick ({took} ms)", took < 2000);
+        StudyCount teeth = StudyPlanner.Count(pack, scans, new StudyOptions { Length = 0, Regions = { "dentition" } });
+        Check($"generic models in study: the teeth, of which there is no real scan, can be studied (\"{teeth.Headline}\", \"{teeth.Detail}\")",
+            teeth.Questions > 0 && teeth.Scans == 0 && teeth.Generic > 10 && teeth.Detail.Contains("generic models"));
     }
 }

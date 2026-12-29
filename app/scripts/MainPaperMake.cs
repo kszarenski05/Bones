@@ -743,7 +743,7 @@ public partial class Main
         _makeTwoSeconds.GetParent<Control>().Visible = isFixed;
         _makeSide.GetParent<Control>().Modulate = _makePaper.NameBones ? Colors.White : Look.SetAside;
         string why = isFixed && stations.Count == 0 ? (_makeCounting != null ? "Its stations are being drawn: a moment." : "It has no stations: ↻ Draw them all again, or change what column 1 chooses.")
-            : !isFixed && reach is { All: 0 } ? "Nothing to draw: column 1 chooses no scan with a bone or a mark to ask." : "";
+            : !isFixed && reach is { All: 0 } ? "Nothing to draw: column 1 chooses no scan or model with a bone or a mark to ask." : "";
         _makeSaveWhy.Text = why;
         _makeSaveWhy.Visible = why.Length > 0;
         bool can = why.Length == 0 && (isFixed || reach != null);

@@ -229,7 +229,7 @@ public partial class Main
                 kind is { Kind: QuestionKind.KindOfBone, SpecimenId.Length: 0 } && _sessionPrompt.Text == lonelyPrompt && lonelyPrompt.StartsWith("What kind of bone is the ") && hidden
                 && _sessionFigure.Visible == (_pack.Skeleton != null) && SessionFigureColour(lonelyBone.Id) == Bones.View.SkeletonLook.Teal
                 && SessionFigureColour(model.Bone.Id) == Bones.View.SkeletonLook.Grey && _sessionFigure.FramedOn.Contains(lonelyBone.Id)
-                && _sessionWords.Text == "No scan of it in what is chosen: the question names the bone." && _titleLabel.Text.EndsWith("No scan: the question names the bone")
+                && _sessionWords.Text == "No scan or model of it in what is chosen: the question names the bone." && _titleLabel.Text.EndsWith("No scan: the question names the bone")
                 && _sessionChoices.Count == 5 && _sessionChoices.All(c => c is not CheckBox));
             // The fifth kind answers by its number too.
             bool fifth = _sessionKeys.Text == "1–5 answer · Esc end" && AskedLines().SequenceEqual(new[] { "What kind of bone is it? · 5 choices" });

@@ -15,6 +15,20 @@ namespace Bones.Core.Study;
 /// </summary>
 public static class StudyNames
 {
+    /// <summary>A bone's name as it is said inside a sentence: "humerus", "rib 2", "atlas (C1)". One that begins with two capitals, or with a letter and a number, is kept: "T3 vertebra".</summary>
+    public static string InSentence(string name)
+    {
+        string text = name.Trim();
+        return text.Length > 1 && char.IsUpper(text[0]) && !char.IsUpper(text[1]) && !char.IsDigit(text[1]) ? char.ToLowerInvariant(text[0]) + text[1..] : text;
+    }
+
+    /// <summary>The same with its article: "the humerus", "the T3 vertebra", "the atlas (C1)"; one that ends in its number has none: "rib 2".</summary>
+    public static string WithThe(string name)
+    {
+        string text = InSentence(name);
+        return text.Length == 0 || char.IsDigit(text[^1]) ? text : "the " + text;
+    }
+
     /// <summary>Every bone and tooth of the pack, once each (a paired bone's two sides as one entry, by <see cref="StudyKeys.BoneOf"/>), in the pack's order.</summary>
     public static List<NameEntry> Bones(ContentPack pack) => Bones(pack, NameForms.Either);
 

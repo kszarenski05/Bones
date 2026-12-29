@@ -3,7 +3,7 @@
 Takes: 5 minutes
 Opens on: skeleton
 Starts with: skeleton-panel
-You will: find a bone on the skeleton and by name, open a real scan of it, and know where the help is.
+You will: find a bone on the skeleton and by name, open its scan or its model, and know where the help is.
 
 ## The whole skeleton
 
@@ -19,13 +19,13 @@ More: skeleton
 
 ## Open its scan
 
-The card lists the scans there are of the bone you chose. Click the first, the real one: it has been scanned from a real humerus.
+The card lists what there is of the bone you chose. Click the first, the real scan: it was made from a real humerus.
 Done when: showing humerus_l_kontny
 Point at: #MapCard
 
 ## A real bone
 
-This is what Bones is for. Its name is at the top of the view, with where the scan came from under it. Everything about the bone on show is behind ⋯ Model there, or a right-click on the view.
+This is a scan of real bone. Its name is at the top of the view, with where the scan came from under it. Everything about the bone on show is behind ⋯ Model there, or a right-click on the view.
 Done when: read
 Point at: Model
 More: window, about-scan
@@ -37,9 +37,9 @@ Done when: found by typing
 Point at: #FindBox
 More: find
 
-## A model, not bone
+## A generic model
 
-The collection has no real scan of a patella yet, so you see a generic model, and it says "generic model, not bone". Bones never passes one off as the other, and never asks you about a generic model.
+Nearly every bone and tooth has a generic model, to look at and to study. This is the kneecap's. It says "generic model, not bone", so you always know which you are looking at.
 Done when: read
 More: sources
 
@@ -52,9 +52,9 @@ More: skeleton
 
 ## Choose from the list
 
-The Skeleton panel at the left lists every bone by region. Press Scanned to keep only those with a real scan, then click the second rib.
+The Skeleton panel at the left lists every bone by region. Type rib 2 in its Find a bone box, then click Rib 2 (left): its real scan opens. The cross in the box brings every bone back.
 Done when: showing rib_2_l_uncg_imaging_lab
-Point at: #SkeletonFilters
+Point at: #FindABone
 More: bone-list
 
 ## Help on anything

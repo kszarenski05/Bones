@@ -255,13 +255,13 @@ public partial class Main
         Check($"left edge: the rail at the left with Skeleton, Bookmarks and Study, the Skeleton panel beside it ({rail.Size.X:0} px rail, panel from {panel.Position.X:0})",
             _leftRail.Count == 3 && _leftRail.ButtonAt(LeftSkeleton).Word == "Skeleton" && _leftRail.ButtonAt(LeftBookmarks).Word == "Bookmarks" && _leftRail.ButtonAt(LeftStudy).Word == "Study"
             && rail.Size.X is > 50f and < 90f && rail.End.X <= panel.Position.X + 1f && rail.Position.X < 40f && _leftRail.ButtonAt(LeftSkeleton).On && !_leftRail.ButtonAt(LeftBookmarks).On);
-        Check($"left edge: the panel's heading reads Skeleton, then how many bones are scanned ({_leftDock.Subtitle.Text}), then ⋯ and « at its right end; no strip at the edge",
-            _leftDock.Title == "Skeleton" && _leftDock.Subtitle.Text.StartsWith($"{pack.BonesScannedInPack()} of {pack.Bones.Count} scanned")
+        Check($"left edge: the panel's heading reads Skeleton, then how many bones there is something to look at of ({_leftDock.Subtitle.Text}), then ⋯ and « at its right end; no strip at the edge",
+            _leftDock.Title == "Skeleton" && _leftDock.Subtitle.Text.StartsWith($"{pack.BonesWithModel()} of {pack.Bones.Count} bones")
             && _leftDock.Subtitle.TooltipText.Contains(pack.Info.Title) && subtitleAt.End.X <= moreAt.Position.X + 1f && moreAt.End.X <= foldAt.Position.X + 1f
             && foldAt.End.X > panel.End.X - 40f && !_leftDock.EdgeStrip.Visible && more.Text == "⋯" && _leftDock.FoldButton.Text == "«");
         Check("left edge: the Skeleton panel has the find box and the row of filters over the bone list",
             _boneFind.IsVisibleInTree() && _boneFind.PlaceholderText == "Find a bone" && _boneFilters.IsVisibleInTree() && _boneFilters.Count == 4
-            && Enumerable.Range(0, 4).Select(i => _boneFilters.ButtonAt(i).Text.Split("  ")[0]).SequenceEqual(new[] { "All", "Scanned", "My scans", "To verify" })
+            && Enumerable.Range(0, 4).Select(i => _boneFilters.ButtonAt(i).Text.Split("  ")[0]).SequenceEqual(new[] { "All", "With a model", "My scans", "To verify" })
             && _boneFilters.On == BoneFilterAll && _boneFind.GetGlobalRect().End.Y <= _boneFilters.GetGlobalRect().Position.Y + 1f && _boneFilters.GetGlobalRect().End.Y <= _tree.GetGlobalRect().Position.Y + 1f);
 
         // ---- One panel at a time, with real clicks on the rail.

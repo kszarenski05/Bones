@@ -15,9 +15,10 @@ namespace Bones;
 
 /// <summary>
 /// The bone browser: a list of every bone and tooth in the content pack on the
-/// left, and the chosen bone's scan in a free-rotating 3D view.
+/// left, and the chosen bone's scan, or its generic model where there is no
+/// scan, in a free-rotating 3D view.
 ///
-/// A bone with no scan yet shows nothing in the view; the app never invents a
+/// A bone with neither yet shows nothing in the view; the app never invents a
 /// shape for it. Bones opens on the whole skeleton, a map of every bone (a
 /// reference model, not bone), listed first in the bone list.
 /// </summary>
@@ -166,7 +167,7 @@ public partial class Main : Node3D
         if (ShowLastScan()) return;
         if (_pack?.Skeleton == null)
         {
-            ShowNothing("Choose a bone in the list to see its scan.");
+            ShowNothing("Choose a bone in the list to see its scan or its generic model.");
             return;
         }
         ShowWholeSkeleton();
@@ -354,8 +355,10 @@ public partial class Main : Node3D
 
         int errors = result.Issues.Count(i => i.Severity == IssueSeverity.Error);
         int ownCount = _pack.OwnScans.Count();
-        SetSkeletonWords($"{_pack.BonesScannedInPack()} of {_pack.Bones.Count} scanned" + (ownCount > 0 ? $"  ·  {ownCount} of your own" : "") + (errors > 0 ? $"  ·  {errors} problem(s)" : ""),
-            _pack.Info.Title + (errors > 0 ? $"\n{errors} problem(s) in the pack; see the Output panel" : ""));
+        int scannedBones = _pack.BonesScannedInPack(), modelled = _pack.Bones.Count(b => _pack.SpecimensOf(b.Id).Any(s => s.Generic));
+        string there = (scannedBones == 0 ? "" : $"Real scans of {scannedBones}") + (modelled == 0 ? "" : (scannedBones == 0 ? "" : ", and ") + $"BodyParts3D's generic models of {modelled}");
+        SetSkeletonWords($"{_pack.BonesWithModel()} of {_pack.Bones.Count} bones" + (ownCount > 0 ? $"  ·  {ownCount} of your own" : "") + (errors > 0 ? $"  ·  {errors} problem(s)" : ""),
+            _pack.Info.Title + (there.Length > 0 ? $"\n{there}, of the {_pack.Bones.Count} bones and teeth" : "") + (errors > 0 ? $"\n{errors} problem(s) in the pack; see the Output panel" : ""));
 
         // Every source of scans has a colour of its own from the moment its first scan arrives.
         if (_marks.EnsureSources(_pack.Specimens.Select(SourceOf))) SaveMarks();
@@ -390,9 +393,9 @@ public partial class Main : Node3D
         if (specimen == null)
         {
             string latin = bone.Latin.Length > 0 ? $"  ({bone.Latin})" : "";
-            int ignored = _pack.SpecimensOf(boneId).Count;
-            ShowNothing($"{_pack.BoneDisplayName(bone)}{latin}\n" + (ignored == 0 ? "No scan yet."
-                : (ignored == 1 ? "Its scan is ignored." : $"Its {ignored} scans are ignored.") + " To list ignored scans, choose View, then Ignored scans."));
+            IReadOnlyList<Specimen> ignored = _pack.SpecimensOf(boneId);
+            ShowNothing($"{_pack.BoneDisplayName(bone)}{latin}\n" + (ignored.Count == 0 ? "No scan or model yet."
+                : $"Ignored: its {ModelWords.Of(ignored)}. Scans › Show ignored scans lists what is ignored."));
             return;
         }
         ShowSpecimen(specimen.Id);
@@ -962,8 +965,8 @@ public partial class Main : Node3D
         _boneFilters = new Bones.Ui.ChoiceRow { Name = "SkeletonFilters" };
         _boneFilters.Make(new[]
         {
-            ("All", "Every bone and tooth, scanned or not"),
-            ("Scanned", "Only the bones with a scan"),
+            ("All", "Every bone and tooth"),
+            ("With a model", "Only the bones with something to look at: a real scan or a generic model"),
             ("My scans", "Only the bones with a scan of your own, and your own scans whose bone is still to be settled"),
             ("To verify", "Only your own scans whose bone is still to be settled: those the app could not match to a bone, and those known to be one of a few bones but not which"),
         }, BoneFilterAll);
@@ -980,7 +983,7 @@ public partial class Main : Node3D
             SelectMode = Tree.SelectModeEnum.Row,
             SizeFlagsVertical = Control.SizeFlags.ExpandFill,
             ScrollHorizontalEnabled = false,
-            TooltipText = Bones.Ui.Tips.Text("Every bone and tooth, by region. Choose one to see its scan; a bone with no scan yet shows nothing. "
+            TooltipText = Bones.Ui.Tips.Text("Every bone and tooth, by region. Choose one to see its scan, or its generic model where there is no scan; a bone with neither yet is dimmed. "
                         + "The bars of colour say where a scan is from and which of your colour codes it carries. Right-click a scan to manage it; with a scan chosen, keys 1 to 5 rate it and 0 takes the rating away. "
                         + "Ctrl+click scans to choose several, Shift+click to choose every scan between; a right-click on one of them rates, colours, ignores or removes them all (Escape lets them go). "
                         + "Click a region's name to open or close it (Alt+click: everything in it); right-click any row to open or close its group, everything in it, the other groups or every group. "
@@ -1179,7 +1182,7 @@ public partial class Main : Node3D
         if (StudyHidesScan && PaperOn && _session?.Current is { } station)
         {
             // An exam paper's station: the scan's name, source and side are hidden until the answer sheet.
-            _titleLabel.Text = $"Station {System.Math.Max(1, station.Station)} of {_paperStationCount} · The scan’s name, source and side are hidden until the answer sheet";
+            _titleLabel.Text = $"Station {System.Math.Max(1, station.Station)} of {_paperStationCount} · {(OnGenericModel(station) ? "A generic model, not bone: its name" : "The scan’s name, source")} and side are hidden until the answer sheet";
             if (_modelMenuButton != null) _modelMenuButton.Visible = _subject != null;
             _statusLabel.Text = "";
             SetDetailsShown(_detailsShown);
@@ -1190,8 +1193,8 @@ public partial class Main : Node3D
             // A study question: the scan's name, source and details are hidden until it is answered.
             _titleLabel.Text = $"Question {System.Math.Min(asking.Index + 1, asking.Count)} of {asking.Count} · "
                 + (asking.Current is { SpecimenId.Length: 0 } ? "No scan: the question names the bone"
-                    : asking.Current is { Kind: Bones.Core.Study.QuestionKind.FindFeature } ? "Find it: click on the bone"
-                    : OnTheBone(asking.Current) ? SessionOnBoneTitle(asking.Current!) : "The scan’s name, source and details are hidden until you answer");
+                    : asking.Current is { Kind: Bones.Core.Study.QuestionKind.FindFeature } ? "Find it: click on the bone" + (OnGenericModel(asking.Current) ? " (a generic model)" : "")
+                    : OnTheBone(asking.Current) ? SessionOnBoneTitle(asking.Current!) : SessionHiddenWords(asking.Current));
             if (_modelMenuButton != null) _modelMenuButton.Visible = _subject != null;
             _statusLabel.Text = "";
             SetDetailsShown(_detailsShown);
@@ -1435,7 +1438,7 @@ public partial class Main : Node3D
         if (unscanned.Length > 0)
         {
             ShowBone(unscanned);
-            Check("a bone with no scan shows nothing and says so", _subject == null && _statusLabel.Text.Contains("No scan yet"));
+            Check("a bone with no scan or model shows nothing and says so", _subject == null && _statusLabel.Text.Contains("No scan or model yet"));
         }
 
         // ---- Loading a scan file from disk while running (a one-triangle test file).

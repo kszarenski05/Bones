@@ -93,7 +93,7 @@ public sealed class AnswerResult
         AnswerVerdict.SpeltWrong => $"The right structure, spelt wrong: it is spelt “{SpeltAs}”.",
         AnswerVerdict.SideMissing => "The right structure; the side was asked for too." + (Slips > 0 ? $" It is spelt “{SpeltAs}”." : ""),
         AnswerVerdict.WrongSide => "The right structure, the wrong side." + (Slips > 0 ? $" It is spelt “{SpeltAs}”." : ""),
-        AnswerVerdict.OtherName when Other != null => $"That is the {Other.Shown}.",
+        AnswerVerdict.OtherName when Other != null => $"That is {StudyNames.WithThe(Other.Shown)}.",
         _ => "",
     };
 }

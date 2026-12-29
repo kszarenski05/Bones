@@ -9,8 +9,8 @@ using Godot;
 
 namespace Bones.Ui;
 
-/// <summary>A scan as listed in one of the groups the app makes by itself.</summary>
-public sealed record AutoRow(string ScanId, string Name, string Tip, IReadOnlyList<string> Colours, int Stars, bool Dim);
+/// <summary>A scan, or a generic model, as listed in one of the groups the app makes by itself.</summary>
+public sealed record AutoRow(string ScanId, string Name, string Tip, IReadOnlyList<string> Colours, int Stars, bool Dim, bool Generic = false);
 
 /// <summary>One of the groups the app makes by itself: scans from one source, with one rating, and so on.</summary>
 public sealed record AutoGroup(string Id, string Name, string Colour, string Tip, IReadOnlyList<AutoRow> Rows, Texture2D? Icon = null);
@@ -503,7 +503,7 @@ public partial class BookmarksPanel : VBoxContainer
             Color tint = group.Colour.Length > 0 ? Swatches.ColourOf(group.Colour) with { A = 0.22f } : Look.RowTint;
             item.SetCustomBgColor(0, tint);
             item.SetCustomBgColor(1, tint);
-            string tip = $"{group.Name} ({(group.Rows.Count == 1 ? "1 scan" : group.Rows.Count + " scans")}). {group.Tip}. Kept by the app: it changes as your scans do.";
+            string tip = $"{group.Name} ({ModelWords.Of(group.Rows.Count(r => !r.Generic), group.Rows.Count(r => r.Generic))}). {group.Tip}. Kept by the app: it changes as your scans do.";
             item.SetTooltipText(0, Bones.Ui.Tips.Text(tip));
             item.SetTooltipText(1, Bones.Ui.Tips.Text(tip));
             List<string> listed = new();

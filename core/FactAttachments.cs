@@ -182,7 +182,7 @@ public static class FactAttachments
         return new AttachmentPlan
         {
             All = all, Drawn = drawn, Shown = shown, Areas = areas, Show = wanted, Alone = alone,
-            BoneName = FactLookup.BoneNameOfStem(pack, stem).ToLowerInvariant(),
+            BoneName = Study.StudyNames.InSentence(FactLookup.BoneNameOfStem(pack, stem)),
         };
     }
 

@@ -249,11 +249,11 @@ public partial class Main
     {
         ContentPack pack = _pack!;
         IReadOnlyList<Bone> all = pack.BonesInGroup(group.Id);
-        // Counted: bones with a real scan; a generic model alone does not count (D-300).
-        int scanned = all.Count(b => pack.SpecimensOf(b.Id).Any(s => s.Kind == SpecimenKind.Reference && !s.Generic));
+        // Counted: bones with something to look at, a real scan or a generic model (D-315).
+        int there = all.Count(b => pack.SpecimensOf(b.Id).Any(s => s.Kind == SpecimenKind.Reference));
 
         TreeItem row = _tree.CreateItem(parent);
-        row.SetText(0, $"{pack.GroupName(group.Id)}  ({scanned}/{all.Count})");
+        row.SetText(0, $"{pack.GroupName(group.Id)}  ({there}/{all.Count})");
         row.SetMetadata(0, GroupPrefix + group.Id);
         Heading(row);
         row.Collapsed = !narrowed && !OpenAtStart(GroupPrefix + group.Id, expanded);
@@ -287,9 +287,9 @@ public partial class Main
             List<Specimen> scans = every.Where(Listed).ToList();
             if (scans.Count == 0)
             {
-                // Bones still waiting for a scan are shown dimmed.
+                // Bones with neither a scan nor a model yet are shown dimmed.
                 leaf.SetCustomColor(0, Bones.Ui.Look.SetAside);
-                if (every.Count > 0) tip += (tip.Length > 0 ? "\n" : "") + (every.Count == 1 ? "Its scan is ignored." : $"Its {every.Count} scans are ignored.") + " Show ignored scans, on a right-click in the list, lists them again";
+                if (every.Count > 0) tip += (tip.Length > 0 ? "\n" : "") + $"Ignored: its {ModelWords.Of(every)}. Show ignored scans, on a right-click in the list, lists what is ignored again";
             }
             else
             {
@@ -302,7 +302,7 @@ public partial class Main
                     if (_marks.IsIgnored(scans[0].Id)) leaf.SetCustomColor(0, Bones.Ui.Look.SetAside);
                     tip += (tip.Length > 0 ? "\n" : "") + MarksTip(scans[0]);
                 }
-                else tip += (tip.Length > 0 ? "\n" : "") + $"{scans.Count} scans";
+                else tip += (tip.Length > 0 ? "\n" : "") + ModelWords.Of(scans);
                 tip += "\nRight-click to manage its scan";
             }
             leaf.SetTooltipText(0, Bones.Ui.Tips.Text(tip));
@@ -492,7 +492,7 @@ public partial class Main
     private bool MayRemove(Specimen scan) => _pack != null && (_pack.IsOwn(scan) || IsAuthoring());
 
     private const string SkeletonRowName = "The whole skeleton";
-    private const string SkeletonRowTip = "A map of every bone and tooth: a reference model, not bone. Click it to show the whole skeleton; click a bone on it to see that bone's real scans. Bones opens on it";
+    private const string SkeletonRowTip = "A map of every bone and tooth: a reference model, not bone. Click it to show the whole skeleton; click a bone on it to see what there is of that bone, its real scans and its generic model. Bones opens on it";
 
     /// <summary>What the menu for a scan offers: each line's number, its words, and whether it can be picked. Empty when there is no such scan.</summary>
     private List<(int Id, string Text, bool Available)> ScanMenuNow(string scanId)
@@ -760,16 +760,8 @@ public partial class Main
     private void OpenColourCodes()
     {
         if (_pack == null) return;
-        List<(string, string)> sources = _pack.Specimens.GroupBy(SourceOf).OrderBy(g => g.Key, System.StringComparer.OrdinalIgnoreCase).Select(g => (g.Key, SourceCountWords(g.ToList()))).ToList();
+        List<(string, string)> sources = _pack.Specimens.GroupBy(SourceOf).OrderBy(g => g.Key, System.StringComparer.OrdinalIgnoreCase).Select(g => (g.Key, ModelWords.Of(g.ToList()))).ToList();
         _coloursWindow.Open(_marks, sources, _specimenOnShow?.Id ?? "", _specimenOnShow != null ? ScanListName(_specimenOnShow) : "");
-    }
-
-    /// <summary>What a source gave, counted: its scans, and its generic models by their own name, never among the scans.</summary>
-    private static string SourceCountWords(IReadOnlyCollection<Specimen> from)
-    {
-        int generic = from.Count(s => s.Generic), scans = from.Count - generic;
-        string scanWords = scans == 1 ? "1 scan" : $"{scans} scans", genericWords = generic == 1 ? "1 generic model" : $"{generic} generic models";
-        return generic == 0 ? scanWords : scans == 0 ? genericWords : $"{scanWords}, {genericWords}";
     }
 
     // ---- Removing a scan, and deleting its original file for good ---------------------
@@ -968,7 +960,7 @@ public partial class Main
         {
             Specimen scan = pack.Specimens.First(s => s.Id == scanId);
             string tip = ScanListName(scan) + "\n" + scan.Provenance.Source + (MarksTip(scan) is { Length: > 0 } marks ? "\n" + marks : "");
-            return new AutoRow(scanId, ScanListName(scan), tip, MarksOf(scan).Select(m => m.Colour).ToList(), _marks.RatingOf(scanId), _marks.IsIgnored(scanId));
+            return new AutoRow(scanId, ScanListName(scan), tip, MarksOf(scan).Select(m => m.Colour).ToList(), _marks.RatingOf(scanId), _marks.IsIgnored(scanId), scan.Generic);
         }
         return ScanGroups.Of(pack, _marks, SourceOf, ToVerify, _showIgnored)
             .Select(g => new AutoGroup(g.Id, g.Name, g.Colour, g.Tip, g.Scans.Select(Row).ToList(),

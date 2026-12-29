@@ -77,7 +77,7 @@ public partial class Main
         _assignWindow.Assigned += OnAssigned;
         // Assign to a bone… on the map (G4-uses): the whole skeleton beside the list, sharing the navigator's meshes.
         AddFigure(_assignWindow.Figure);
-        _assignWindow.HasScan = bone => _pack != null && SkeletonMap.LookOf(_pack, bone, s => _marks.IsIgnored(s.Id)) == MapBoneLook.HasScan;
+        _assignWindow.LookOf = bone => _pack == null ? MapBoneLook.NoScan : SkeletonMap.LookOf(_pack, bone, s => _marks.IsIgnored(s.Id));
         _sourcesWindow = new SourcesWindow { Name = "Sources" };
         AddChild(_sourcesWindow);
     }

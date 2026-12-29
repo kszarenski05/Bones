@@ -308,16 +308,19 @@ public static class StudyBuilder
     /// One question for each thing known (each key): where several scans
     /// could ask it, one the person was not asked it on last time is
     /// chosen, at random among them, so that the bone is learnt rather than
-    /// one specimen's marks (L-03).
+    /// one specimen's marks (L-03). A thing never asked before is asked on a
+    /// real scan where there is one; from then on a generic model takes its
+    /// turn with the rest (D-315).
     /// </summary>
-    public static List<Question> OnePerKey(IEnumerable<Question> questions, StudyProgress? progress, Random random)
+    /// <param name="generic">Whether a question is asked on a generic model; null when there are none.</param>
+    public static List<Question> OnePerKey(IEnumerable<Question> questions, StudyProgress? progress, Random random, Func<Question, bool>? generic = null)
     {
         List<Question> chosen = new();
         foreach (IGrouping<string, Question> same in questions.GroupBy(q => q.Key))
         {
             List<Question> ways = same.ToList();
             string last = progress?.LastScan(same.Key) ?? "";
-            List<Question> fresh = ways.Where(q => q.SpecimenId != last).ToList();
+            List<Question> fresh = (last.Length > 0 || generic == null ? ways.Where(q => q.SpecimenId != last) : ways.Where(q => !generic(q))).ToList();
             List<Question> from = fresh.Count > 0 ? fresh : ways;
             chosen.Add(from[random.Next(from.Count)]);
         }
@@ -367,10 +370,15 @@ public static class StudyBuilder
     }
 
     /// <summary>Every question a session with these choices could ask, one per thing known, less what is always right when that is left out.</summary>
-    public static List<Question> Pool(ContentPack pack, IReadOnlyList<StudyScan> scans, StudyOptions options, Random random, StudyProgress? progress, IReadOnlySet<string>? leaveOut, StudyContext context)
+    public static List<Question> Pool(ContentPack pack, IReadOnlyList<StudyScan> scans, StudyOptions options, Random random, StudyProgress? progress, IReadOnlySet<string>? leaveOut, StudyContext context) =>
+        Pool(pack, scans, options, random, progress, leaveOut, context, out _);
+
+    /// <summary>The same, with every way there is to ask those things: a thing known has one for each scan or model it can be asked on.</summary>
+    public static List<Question> Pool(ContentPack pack, IReadOnlyList<StudyScan> scans, StudyOptions options, Random random, StudyProgress? progress, IReadOnlySet<string>? leaveOut, StudyContext context, out List<Question> every)
     {
-        List<Question> every = Available(pack, scans, options, random, leaveOut, context.BookmarkScans, context.OwnFacts);
-        List<Question> all = OnePerKey(every, progress, random);
+        every = Available(pack, scans, options, random, leaveOut, context.BookmarkScans, context.OwnFacts);
+        HashSet<string> generic = scans.Where(s => s.Specimen.Generic).Select(s => s.Specimen.Id).ToHashSet(StringComparer.Ordinal);
+        List<Question> all = OnePerKey(every, progress, random, q => generic.Contains(q.SpecimenId));
         if (options.LeaveOutAlwaysRight && progress != null) all.RemoveAll(q => progress.AlwaysRight(q.Key));
         SideOnTheSameScan(all, every);
         // On Climb, each thing is asked the way of the rung it stands on (its lowest when it has never climbed).
@@ -531,11 +539,7 @@ public static class StudyBuilder
     }
 
     /// <summary>The bone's name as it is said inside a sentence: "humerus", "hip bone".</summary>
-    private static string InWords(ContentPack pack, Bone bone)
-    {
-        string name = StudyNames.Shown(pack, bone, NameForms.English);
-        return name.Length > 1 && char.IsUpper(name[0]) && !char.IsUpper(name[1]) ? char.ToLowerInvariant(name[0]) + name[1..] : name;
-    }
+    private static string InWords(ContentPack pack, Bone bone) => StudyNames.InSentence(StudyNames.Shown(pack, bone, NameForms.English));
 
     /// <summary>
     /// "Put it in position" (L-10): the bone is named and its side is not. One

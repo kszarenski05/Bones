@@ -3,7 +3,6 @@
 // Free for noncommercial use; not to be sold, in whole or in part. See LICENSE.txt.
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 
 namespace Bones.Core.Study;
@@ -25,8 +24,10 @@ public sealed class StudyCount
     /// <summary>How many of the questions asked are due for review, and new (a Review session).</summary>
     public int Due { get; init; }
     public int New { get; init; }
-    /// <summary>The scans the questions are drawn from.</summary>
+    /// <summary>The scans the questions are drawn from: the collection's real ones and the person's own. A session shorter than all there is takes its pick of them.</summary>
     public int Scans { get; init; }
+    /// <summary>The generic models the questions are drawn from (D-315).</summary>
+    public int Generic { get; init; }
     /// <summary>About how many minutes it takes (or the time chosen for it).</summary>
     public int Minutes { get; init; }
     /// <summary>The session runs for a time rather than a number of questions.</summary>
@@ -39,9 +40,9 @@ public sealed class StudyCount
     /// <summary>"12 questions", or "up to 30 questions" for a timed session.</summary>
     public string Headline => (Timed ? "up to " : "") + (Questions == 1 ? "1 question" : $"{Questions} questions");
 
-    /// <summary>"from 4 scans · about 8 minutes".</summary>
+    /// <summary>"from 2 scans and 8 generic models · about 4 minutes".</summary>
     public string Detail => Questions == 0 ? Why
-        : $"from {Scans} scan{(Scans == 1 ? "" : "s")} · " + (Timed ? $"{Minutes} minutes" : $"about {Minutes} minute{(Minutes == 1 ? "" : "s")}");
+        : $"from {ModelWords.Of(Scans, Generic)} · " + (Timed ? $"{Minutes} minutes" : $"about {Minutes} minute{(Minutes == 1 ? "" : "s")}");
 
     /// <summary>"4 which bone · 4 name the feature · 4 find it", from the questions asked.</summary>
     public string ByKind { get; init; } = "";
@@ -185,14 +186,14 @@ public static class StudyPlanner
         context ??= new StudyContext();
         StudyOptions every = options.Copy();
         foreach (StudyKind kind in StudyKinds.All) every.Choice(kind.Id).On = true;
-        List<Question> all = StudyBuilder.Pool(pack, scans, every, new Random(1), progress, leaveOut, context);
+        List<Question> all = StudyBuilder.Pool(pack, scans, every, new Random(1), progress, leaveOut, context, out List<Question> ways);
         List<StudyScan> inScope = ScansFor(pack, scans, options, context.BookmarkScans);
 
         List<KindCount> kinds = new();
         foreach (StudyKind kind in StudyKinds.All)
         {
             int count = all.Count(q => q.Kind == kind.Kind);
-            string none = count > 0 ? "" : kind.BeyondNames ? StudyFacts.WhyNone(pack, kind, options, context.OwnFacts, inScope) : inScope.Count == 0 ? "No scans in what is chosen." : kind.NeedsText;
+            string none = count > 0 ? "" : kind.BeyondNames ? StudyFacts.WhyNone(pack, kind, options, context.OwnFacts, inScope) : inScope.Count == 0 ? StudyKinds.NothingChosen : kind.NeedsText;
             if (count == 0 && kind.Kind == QuestionKind.NameFeature && options.AnswerChoice(kind.Id).Answer == AnswerMode.Choices
                 && inScope.Any(s => s.Features.Any(StudyBuilder.CanAsk)))
                 none = "Only one feature name to choose from: answer typed or from every name, or name more features.";
@@ -211,7 +212,7 @@ public static class StudyPlanner
             due = session.Count(q => progress?.IsDue(q.Key, context.Day, exam) == true);
             fresh = session.Count - due;
         }
-        else session = asked.Take(length).ToList();
+        else session = Likely(asked, progress, length);
 
         int seconds = session.Sum(q => SecondsFor(q, options));
         int minutes = timed ? options.Minutes : session.Count == 0 ? 0 : Math.Max(1, (int)Math.Ceiling(seconds / 60.0));
@@ -219,29 +220,65 @@ public static class StudyPlanner
         {
             // A timed session asks as many as fit, at the rate these questions take.
             int fit = (int)Math.Floor(session.Count * options.Minutes * 60.0 / seconds);
-            if (fit < session.Count) session = session.Take(Math.Max(1, fit)).ToList();
+            if (fit < session.Count) session = Likely(session, progress, Math.Max(1, fit));
         }
 
         string why = session.Count > 0 ? ""
-            : inScope.Count == 0 && !StudyKinds.All.Any(k => k.Kind == QuestionKind.KindOfBone && options.IsOn(k.Id)) ? "No scans in what is chosen."
+            : inScope.Count == 0 && !StudyKinds.All.Any(k => k.Kind == QuestionKind.KindOfBone && options.IsOn(k.Id)) ? StudyKinds.NothingChosen
             : !StudyKinds.All.Any(k => options.IsOn(k.Id)) ? "No kind of question is chosen."
             : options.Review && asked.Count > 0 ? "Nothing is due, and no new things are left for today."
             : options.LeaveOutAlwaysRight && all.Count == 0 ? "Everything here is always answered right."
             : "Nothing to ask with these choices: " + string.Join(" ", kinds.Where(k => k.On && k.Count == 0).Select(k => k.Why).Distinct());
 
+        HashSet<string> generic = scans.Where(s => s.Specimen.Generic).Select(s => s.Specimen.Id).ToHashSet(StringComparer.Ordinal);
+        // A Review session is what is due, so its own questions say what it is drawn from; any other takes its pick as it starts, from everything that could ask one of the things it may ask.
+        HashSet<(QuestionKind, string)> mayAsk = asked.Select(q => (q.Kind, q.Key)).ToHashSet();
+        IEnumerable<Question> from = options.Review ? session : session.Count == 0 ? session : ways.Where(q => mayAsk.Contains((q.Kind, q.Key)));
+        List<string> drawnFrom = from.Select(q => q.SpecimenId).Where(id => id.Length > 0).Distinct().ToList();
         return new StudyCount
         {
             Questions = session.Count,
             Available = asked.Count,
             Due = due,
             New = fresh,
-            Scans = session.Select(q => q.SpecimenId).Where(id => id.Length > 0).Distinct().Count(),
+            Scans = drawnFrom.Count(id => !generic.Contains(id)),
+            Generic = drawnFrom.Count(generic.Contains),
             Minutes = minutes,
             Timed = timed,
             Kinds = kinds,
             Why = why,
             ByKind = string.Join(" · ", session.GroupBy(q => q.Kind).OrderBy(g => (int)g.Key).Select(g => $"{g.Count()} {ShortName(g.Key)}")),
         };
+    }
+
+    /// <summary>
+    /// What a mixed session shorter than all there is to ask will most likely
+    /// be made of, before its questions are picked: what is asked first (never
+    /// asked, then most often missed) as it stands, and where more stand level
+    /// than there is room for, each kind by its share of them.
+    /// </summary>
+    private static List<Question> Likely(List<Question> asked, StudyProgress? progress, int length)
+    {
+        if (asked.Count <= length) return asked;
+        List<Question> likely = new();
+        foreach (IGrouping<double, Question> level in asked.GroupBy(q => progress?.Priority(q.Key) ?? 0.0).OrderBy(g => g.Key))
+        {
+            int room = length - likely.Count;
+            if (room <= 0) break;
+            List<Question> here = level.ToList();
+            if (here.Count <= room)
+            {
+                likely.AddRange(here);
+                continue;
+            }
+            List<List<Question>> kinds = here.GroupBy(q => q.Kind).Select(g => g.ToList()).ToList();
+            List<double> shares = kinds.Select(k => (double)room * k.Count / here.Count).ToList();
+            // Whole questions: what is left over goes to the kinds with the largest part of one still owed.
+            HashSet<int> oneMore = shares.Select((share, i) => (Owed: share - Math.Floor(share), i)).OrderByDescending(x => x.Owed).ThenBy(x => x.i)
+                .Take(room - shares.Sum(share => (int)share)).Select(x => x.i).ToHashSet();
+            for (int i = 0; i < kinds.Count; i++) likely.AddRange(kinds[i].Take((int)shares[i] + (oneMore.Contains(i) ? 1 : 0)));
+        }
+        return likely;
     }
 
     /// <summary>About how long an answer takes: the kind's own time, more when typed, never more than a limit per question.</summary>
@@ -333,6 +370,5 @@ public static class StudyPlanner
         return string.Join(" · ", parts);
     }
 
-    private static string Lower(string text) =>
-        text.Length > 1 && char.IsUpper(text[0]) && !char.IsUpper(text[1]) ? char.ToLower(text[0], CultureInfo.InvariantCulture) + text[1..] : text;
+    private static string Lower(string text) => StudyNames.InSentence(text);
 }

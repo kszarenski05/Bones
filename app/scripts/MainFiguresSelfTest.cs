@@ -114,7 +114,7 @@ public partial class Main
             Check($"plan on the map: beside the outline, the whole skeleton lights what is ticked; the line under it counts it ({_planMapLine?.Text})",
                 plan.HasShapes && plan.IsVisibleInTree() && plan.ColourNow("humerus_l") == SkeletonLook.Teal && plan.ColourNow("humerus_r") == SkeletonLook.Teal
                 && plan.ColourNow("femur_r") == SkeletonLook.Grey && plan.ColourNow("hip_bone_r") == SkeletonLook.Ivory
-                && _planMapLine!.Text.StartsWith("Upper limb · 64 bones · 1 with a scan"));
+                && _planMapLine!.Text.StartsWith("Upper limb · 64 bones · 1 with a model"));
             Vector2? femurOnPlan = plan.FrontOf("femur_r");
             string ticked = femurOnPlan is { } f ? plan.ClickAt(f) : "";
             await Frames(3);
@@ -177,7 +177,7 @@ public partial class Main
                 && _mapColourButton!.Text == "Colour: Your results ▾" && _wholeLegendText!.Text.Contains("Known well") && _wholeLegendText.Text.Contains("Not in the map   10"));
             await Snapshot("map-15-colour-results");
             SetMapColouring(MapColouring.HasScan);
-            Check("results on the map: Has a scan puts the map's colours and legend back", MapMaterial("humerus_l") == SkeletonLook.Ivory && _wholeLegendText!.Text.Contains("Has a scan"));
+            Check("results on the map: Scans and models puts the map's colours and legend back", MapMaterial("humerus_l") == SkeletonLook.Ivory && _wholeLegendText!.Text.Contains("Real scan"));
         }
         finally
         {

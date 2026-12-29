@@ -466,7 +466,7 @@ public sealed class StudySession
             Mark = nameRight && sideRight ? AnswerMark.Right : nameRight ? AnswerMark.Close : AnswerMark.Wrong,
             NameRight = nameRight, SideRight = sideRight,
             Advice = nameRight && !sideRight ? (side == null ? "The right bone; the side was asked for too." : "The right bone, the wrong side.")
-                : !nameRight && chosen != null ? $"That is the {chosen.Shown}." : "",
+                : !nameRight && chosen != null ? $"That is {StudyNames.WithThe(chosen.Shown)}." : "",
         });
         return LastRight;
     }

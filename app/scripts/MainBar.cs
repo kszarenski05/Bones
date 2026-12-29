@@ -126,7 +126,7 @@ public partial class Main
         Specimen? scan = ScanOnShow;
         bool any = scan != null, own = scan != null && _pack != null && _pack.IsOwn(scan);
         lines.Add(BarLine.Item(BarAbout, "About this scan…", "The scan's whole figures: its size along each direction, its surface area and volume, its pieces and how fine it is", disabled: !any));
-        lines.Add(BarLine.Item(BarShowOnMap, "Show it on the whole skeleton", any ? "Show the whole skeleton in the view with this scan's bone chosen, its scans listed beside it" : "Show the whole skeleton with the bone of the scan on show chosen", disabled: !any || _pack?.Skeleton == null));
+        lines.Add(BarLine.Item(BarShowOnMap, "Show it on the whole skeleton", any ? "Show the whole skeleton in the view with this scan's bone chosen, its scans and models listed beside it" : "Show the whole skeleton with the bone of the scan on show chosen", disabled: !any || _pack?.Skeleton == null));
         lines.Add(BarLine.Item(BarUnits, "Units and scale…", "Which units the scan's file was taken to be in, who settled them, and whether its size has been confirmed", disabled: !any));
         int stars = any ? _marks.RatingOf(scan!.Id) : 0;
         lines.Add(BarLine.Row("Rating", "Rate the scan from 1 to 5 stars, for your own use: the bookmarks' groups gather scans by rating", Enumerable.Range(1, ScanMarks.MostStars).Select(star => new BarChoice
@@ -183,7 +183,7 @@ public partial class Main
         List<BarLine> lines = new()
         {
             BarLine.Item(BarWholeSkeleton, "The whole skeleton", _pack?.Skeleton != null
-                ? "Show the whole skeleton in the view: a map of every bone, a reference model and not bone, to find a bone and its real scans" : "The collection has no whole skeleton", key: "Ctrl+0", disabled: _pack?.Skeleton == null),
+                ? "Show the whole skeleton in the view: a map of every bone, a reference model and not bone, to find a bone and open what there is of it" : "The collection has no whole skeleton", key: "Ctrl+0", disabled: _pack?.Skeleton == null),
             BarLine.Gap(),
             BarLine.Item(BarNextScan, "Next scan in the list", "Show the next scan in the bone list, in its order", disabled: !scans),
             BarLine.Item(BarPreviousScan, "Previous scan in the list", "Show the scan before this one in the bone list", disabled: !scans),
@@ -238,7 +238,7 @@ public partial class Main
         List<BarLine> lines = new()
         {
             BarLine.Heading("Panels"),
-            BarLine.Tick(BarSkeleton, "Skeleton", SkeletonShown, "The Skeleton panel on the left edge: every bone and tooth by region; choose one to see its scan. One panel at a time; the rail at the left edge does the same", key: "Alt+1"),
+            BarLine.Tick(BarSkeleton, "Skeleton", SkeletonShown, "The Skeleton panel on the left edge: every bone and tooth by region; choose one to see its scan or its generic model. One panel at a time; the rail at the left edge does the same", key: "Alt+1"),
             BarLine.Tick(BarBookmarks, "Bookmarks", BookmarksShown, "The Bookmarks panel on the left edge, in place of the Skeleton: views of scans kept to come back to, and the groups made for you", key: "Alt+2"),
             BarLine.Tick(BarStudy, "Study", StudyShown, "The Study panel on the left edge, in place of the Skeleton: questions on the scans, your saved sessions and your results. The rail at the left edge does the same", key: "Alt+4"),
             BarLine.Tick(BarRight, "View and measurements", !_rightDock.Collapsed, "The panel on the right edge: what is on now, how the scan is drawn, turning, its measurements, points and notes, about the scan and, for scans you set up, its set-up", key: "Alt+3"),
@@ -936,8 +936,8 @@ public partial class Main
             FoundKind.Menu when _menuOptions.TryGetValue(found.Id, out MenuOption? option) =>
                 (option.Disabled ? "Not available now. " : "Choose this menu option. ") + option.Tip,
             FoundKind.Bone => _pack?.SpecimensOf(found.Id).Any(Listed) == true ? "Show this bone's scan, and choose it in the bone list"
-                : _pack?.Skeleton != null ? "Show the whole skeleton with this bone chosen, its card beside it (it has no scan yet)"
-                : "Choose this bone in the bone list (it has no scan yet)",
+                : _pack?.Skeleton != null ? "Show the whole skeleton with this bone chosen, its card beside it (it has no scan or model yet)"
+                : "Choose this bone in the bone list (it has no scan or model yet)",
             FoundKind.Scan => "Show this scan, and choose it in the bone list",
             _ => "Go to this bookmark",
         };
@@ -1026,7 +1026,7 @@ public partial class Main
         string version = ProjectSettings.GetSetting("application/config/version", "").AsString();
         System.Text.StringBuilder text = new();
         text.Append($"{ProjectSettings.GetSetting("application/config/name", "Bones").AsString()}{(version.Length > 0 ? ", version " + version : "")}\n\n");
-        text.Append("For learning the human skeleton in 3D: real scans of real bone, and a generic model of every bone and tooth beside them. Inspect every bone, mark and measure it.\n\n");
+        text.Append("For learning the human skeleton in 3D: BodyParts3D's generic models of the bones and teeth, and real scans of real bone beside them. Inspect every bone, mark and measure it, and study it.\n\n");
         text.Append("Original authors\n").Append(Authorship.OriginalAuthors).Append("\n\n");
         IReadOnlyList<string> contributors = Authorship.ContributingAuthors(ContributorsText());
         if (contributors.Count > 0) text.Append("Contributing authors\n").Append(string.Join("\n", contributors)).Append("\n\n");

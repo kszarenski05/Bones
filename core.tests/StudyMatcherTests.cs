@@ -124,7 +124,7 @@ public static class StudyMatcherTests
         AnswerResult trapezium = AnswerMatcher.Judge("trapezium", "trapezoid", Names, Spelling.Loose);
         Check("answer matcher: trapezium for trapezoid is never accepted, whatever the setting, and says what was named",
             new[] { Spelling.Exact, Spelling.Close, Spelling.Loose }.All(s => !AnswerMatcher.Judge("trapezium", "trapezoid", Names, s).Accepted)
-            && trapezium.Other?.Id == "trapezium" && trapezium.Advice == "That is the Trapezium.");
+            && trapezium.Other?.Id == "trapezium" && trapezium.Advice == "That is the trapezium.");
         AnswerResult slip = AnswerMatcher.Judge("clavical", "clavicle", Names, Spelling.Close), refused = AnswerMatcher.Judge("clavical", "clavicle", Names, Spelling.Exact);
         Check("answer matcher: a slip accepted counts as hard and says how it is spelt; refused under Exact, it says it was the right structure, spelt wrong",
             slip.Accepted && slip.Hard && slip.Slips == 2 && slip.Advice == "Right; it is spelt “Clavicle”."

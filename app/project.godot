@@ -11,8 +11,8 @@ config_version=5
 [application]
 
 config/name="Bones"
-config/description="Learn the human skeleton from real 3D scans."
-config/version="0.1.0"
+config/description="Learn the human skeleton in 3D, from generic models and real scans of bone."
+config/version="1.2.0"
 run/main_scene="res://scenes/Main.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Bones"

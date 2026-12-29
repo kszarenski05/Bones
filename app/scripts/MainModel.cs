@@ -1290,8 +1290,8 @@ public partial class Main
     private void RefreshViews(bool goHome)
     {
         ModelSettings? settings = _modelPanel.Model?.Views;
-        // A bone being put in position (a study question): until it is answered, the way it sits is kept from the ball, the named views and the direction marks.
-        bool hidden = StudyHidesViews;
+        // A bone being put in position (a study question): until it is answered, the way it sits is kept from the ball, the named views and the direction marks. A bone that is asked, or its side: so are their names, which would tell it.
+        bool hidden = StudyHidesViews || StudyHidesDirections;
         UseDirectionsOf(hidden ? null : settings, _modelPanel.Model?.Bone.Side ?? Side.Midline);
         if (!hidden && settings?.Orientation is { } orientation)
         {
@@ -1304,28 +1304,36 @@ public partial class Main
                 _viewButtons[i].Disabled = false;
                 _viewButtons[i].TooltipText = Bones.Ui.Tips.Text($"Look at the {names[i].ToLowerInvariant()} side");
             }
-            (double[] from, double[] up) = AnatomicalFrame.ViewOf(orientation, BodyDirection.Anterior);
-            _rig.SetHome(V(from), V(up), goThere: goHome);
         }
         else
         {
             _gizmo.SetEnds(PlainEnds, PlainNames, named: false);
-            string[] waiting = settings == null
+            string[] waiting = settings == null || hidden
                 ? new[] { "", "", "", "", "", "" }
                 : AnatomicalFrame.Directions.Select(settings.Labels.Of).ToArray();
             for (int i = 0; i < 6; i++)
             {
                 _viewButtons[i].Text = waiting[i].Length > 0 ? waiting[i] : "-";
                 _viewButtons[i].Disabled = true;
-                _viewButtons[i].TooltipText = Bones.Ui.Tips.Text(settings == null ? "One of the scan's six named views: there is no scan on show" : "One of the scan's six named views. This scan's views have not been set up yet: the Set up page names them");
+                _viewButtons[i].TooltipText = Bones.Ui.Tips.Text(settings == null ? "One of the scan's six named views: there is no scan on show"
+                    : hidden ? "One of the scan's six named views: its name comes back once the question is answered" : "One of the scan's six named views. This scan's views have not been set up yet: the Set up page names them");
             }
+        }
+        // The view it starts from is its own from the front, whether or not the names are kept back; a bone being put in position starts turned away instead.
+        if (!StudyHidesViews && settings?.Orientation is { } sits)
+        {
+            (double[] from, double[] up) = AnatomicalFrame.ViewOf(sits, BodyDirection.Anterior);
+            _rig.SetHome(V(from), V(up), goThere: goHome);
         }
     }
 
     /// <summary>Look straight at one of the six ends of the gyro ball.</summary>
-    private void LookAtEnd(int end)
+    private void LookAtEnd(int end) => LookAtEnd(end, plain: StudyHidesViews || StudyHidesDirections);
+
+    /// <summary>The same; plain, one of the ball's plain axes, whatever the scan's set-up says.</summary>
+    private void LookAtEnd(int end, bool plain)
     {
-        if (!StudyHidesViews && OrientationOnShow() is { } orientation)
+        if (!plain && OrientationOnShow() is { } orientation)
         {
             (double[] from, double[] up) = AnatomicalFrame.ViewOf(orientation, AnatomicalFrame.Directions[end]);
             _rig.LookFrom(V(from), V(up));

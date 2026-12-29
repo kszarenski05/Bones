@@ -202,7 +202,8 @@ public static class StudyLearnTests
             LearnWalk.CountWords(2, 12) == "landmark 3 of 12" && LearnWalk.CountWords(12, 12) == "all 12 seen" && LearnWalk.CountWords(1, 1) == "its 1 seen"
             && LearnWalk.KindWords(AnnotationKind.Area) == "An area: shown ringed on the bone." && LearnWalk.KindWords(AnnotationKind.Point).StartsWith("A point") && LearnWalk.KindWords(AnnotationKind.Line).StartsWith("A line")
             && LearnWalk.ButtonLine("Humerus", 12) == "Humerus \u00b7 12 marked" && LearnWalk.ButtonLine("Humerus", 0) == "Humerus \u00b7 no marked landmark" && LearnWalk.ButtonLine("", 0) == "no scan on show"
-            && LearnWalk.EndTitle("Humerus") == "That is the humerus, once round." && LearnWalk.EndTitle("Atlas (C1)") == "That is the atlas (C1), once round." && LearnWalk.EndTitle("T1") == "That is the T1, once round."
+            && LearnWalk.EndTitle("Humerus") == "That is the humerus, once round." && LearnWalk.EndTitle("Atlas (C1)") == "That is the atlas (C1), once round." && LearnWalk.EndTitle("T1") == "That is T1, once round."
+            && LearnWalk.EndTitle("T3 vertebra") == "That is the T3 vertebra, once round." && LearnWalk.EndTitle("Rib 2") == "That is rib 2, once round."
             && LearnWalk.EndLine(12) == "Its 12 marked landmarks are all on the bone now, named." && LearnWalk.EndLine(1) == "Its 1 marked landmark is on the bone now, named."
             && LearnWalk.TestWords(12).StartsWith("A session on these 12, on this scan, by Climb") && LearnWalk.TestWords(1).StartsWith("A session on this 1,"));
         StudyOptions test = LearnWalk.TestOptions();

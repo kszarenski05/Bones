@@ -122,7 +122,7 @@ public partial class Main
         Label note = new()
         {
             Name = "Note", AutowrapMode = TextServer.AutowrapMode.WordSmart,
-            Text = "Compare on a pair with no scan of one of its bones shows both on the whole skeleton. Forget my results… forgets the mix-ups too.",
+            Text = "Compare on a pair with no scan or model of one of its bones shows both on the whole skeleton. Forget my results… forgets the mix-ups too.",
         };
         Look.FontSize(note, 12);
         note.AddThemeColorOverride("font_color", Look.Dim);
@@ -167,7 +167,7 @@ public partial class Main
             item.SetText(4, "Compare");
             item.SetCustomColor(4, Look.Accent);
             item.SetCustomColor(3, Look.Quiet);
-            item.SetTooltipText(4, Bones.Ui.Tips.Text($"Show the {row.ForName.ToLowerInvariant()} and the {row.ChoseName.ToLowerInvariant()} side by side; with no scan of one of them, both on the whole skeleton"));
+            item.SetTooltipText(4, Bones.Ui.Tips.Text($"Show {StudyNames.WithThe(row.ForName)} and {StudyNames.WithThe(row.ChoseName)} side by side; with no scan or model of one of them, both on the whole skeleton"));
             item.SetMetadata(0, row.Chose + "|" + row.For);
             if (_mixUpChosen is { } c && c.Chose == row.Chose && c.For == row.For) select = item;
         }
@@ -230,7 +230,7 @@ public partial class Main
         if (left == null)
         {
             string forBone = _pack.Bones.FirstOrDefault(b => StudyKeys.BoneOf(b) == wasFor)?.Id ?? "";
-            if (!ShowWholeSkeleton(forBone)) Notice("Neither bone of this pair has a scan yet, so there is nothing to compare.");
+            if (!ShowWholeSkeleton(forBone)) Notice("Neither bone of this pair has a scan or a model yet, so there is nothing to compare.");
             return;
         }
         string askedBone = forScan != null ? forScan.Bone : _pack.Bones.FirstOrDefault(b => StudyKeys.BoneOf(b) == wasFor)?.Id ?? "";
@@ -240,7 +240,7 @@ public partial class Main
             {
                 if (OpenSideBySide(choseScan.Id, "It was", "You chose") && _side != null)
                 {
-                    _side.RightWords = $"{StudyMixUps.NameOf(_pack, chose)}  ·  its scan: {PanelTitleOf(choseScan)}";
+                    _side.RightWords = $"{StudyMixUps.NameOf(_pack, chose)}  ·  its {ModelWords.One(choseScan)}: {PanelTitleOf(choseScan)}";
                     ShowSideBySideWords();
                 }
             }
@@ -248,7 +248,7 @@ public partial class Main
             {
                 string missing = forScan == null ? wasFor : chose;
                 OpenSideBySideMap(askedBone, chose, forScan != null ? "It was" : "You chose", "Both",
-                    $"{StudyMixUps.NameOf(_pack, missing)} has no scan yet: both on the whole skeleton (a map, not bone)", fromMiss: false);
+                    $"{StudyMixUps.NameOf(_pack, missing)} has no scan or model yet: both on the whole skeleton (a map, not bone)", fromMiss: false);
             }
         };
         if (_specimenOnShow?.Id == left.Id) open();

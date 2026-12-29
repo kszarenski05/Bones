@@ -257,7 +257,7 @@ public partial class Main
             List<Annotation> marks = _modelPanel.AllAnnotations().ToList();
             Bone bone = model.Bone;
             _checklistLines = LandmarkChecklist.Lines(_pack, bone, marks, _modelPanel.NotOnScan);
-            _checklistEmpty.Text = $"The names catalogue has no landmarks to mark on the {_pack.BoneName(bone).ToLowerInvariant()}: the marks made on it are named by whoever makes them.";
+            _checklistEmpty.Text = $"The names catalogue has no landmarks to mark on {Bones.Core.Study.StudyNames.WithThe(_pack.BoneName(bone))}: the marks made on it are named by whoever makes them.";
             string stem = ContentPack.StemOf(bone);
             (int everyMarked, int everyListed) = LandmarkChecklist.EveryScan(_pack, bone,
                 new[] { (IEnumerable<Annotation>)marks }.Concat(_checklistOthers.Where(o => ContentPack.StemOf(o.Bone) == stem).Select(o => (IEnumerable<Annotation>)o.Marks)));
@@ -272,7 +272,7 @@ public partial class Main
             _checklistFooter.Text = _checklistLines.Count > 0 ? counts : "";
             int marked = _checklistLines.Count(l => l.State == LandmarkState.Marked);
             ShowChecklistCountInList(_checklistLines.Count > 0 ? $"{marked} of {_checklistLines.Count}" : "",
-                $"{marked} of the {_checklistLines.Count} landmarks of the {_pack.BoneName(bone).ToLowerInvariant()} are marked on this scan (the landmark checklist, on the right edge)");
+                $"{marked} of the {_checklistLines.Count} landmarks of {Bones.Core.Study.StudyNames.WithThe(_pack.BoneName(bone))} are marked on this scan (the landmark checklist, on the right edge)");
         }
         int done = _checklistLines.Count(l => l.State == LandmarkState.Marked);
         _checklistPart.Quiet = _checklistLines.Count > 0 ? LandmarkChecklist.Summary(_checklistLines) : "";
