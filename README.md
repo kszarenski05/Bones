@@ -21,7 +21,7 @@ CONTENTS
    9. How to: common jobs for developers
   10. Contributing
   11. Credits and the licences of others' work
-  12. No warranty; not a medical device
+  12. No warranty
 
 
 ---------------------------------------------------------------------------
@@ -447,12 +447,11 @@ These parts were made by others and keep their own licences:
 
 
 ---------------------------------------------------------------------------
-12. NO WARRANTY; NOT A MEDICAL DEVICE
+12. NO WARRANTY
 ---------------------------------------------------------------------------
 
 Bones is a study aid, offered as it is, without warranty of any kind (see
-the licence's section 5). It is not a medical device, and nothing it shows
-is for diagnosing or treating anyone.
+the licence's section 5). 
 
 
 Copyright (c) 2026 David Szarenski and Kaitlyn Szarenski.
