@@ -303,7 +303,7 @@ public partial class Main
         {
             Measure.ModelScale = model.Product.Scale?.Factor ?? 1.0;
             Measure.ScaleUnconfirmed = HeldScaleUnconfirmed(held);
-            held.Layer.Show(HeldFeatures(model), held.Surface, held.Radius, _modelPanel.ShowNames, "");
+            held.Layer.Show(HeldFeatures(model), held.Surface?.ForMarks, held.Radius, _modelPanel.ShowNames, "");
         }
         finally
         {

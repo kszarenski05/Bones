@@ -95,12 +95,12 @@ public static class MeasurementTable
             {
                 // The surface it covers first, when the surface is there to work it out; then how far it reaches.
                 int centre = surface?.NearestPoint(a.Start[0], a.Start[1], a.Start[2]) ?? -1;
-                if (surface != null && centre >= 0) Add("surface covered", surface.AreaOf(surface.Patch(centre, a.Radius)), Area);
+                if (surface != null && centre >= 0) Add("surface covered", surface.AreaCovered(surface.Reach(centre, a.Radius)), Area);
                 Add("reach along the surface", a.Radius, Length);
                 break;
             }
-            case AnnotationKind.Brush when surface != null && a.PaintedOf == surface.PointCount && a.Painted.Count > 0:
-                Add("surface painted", surface.AreaOf(surface.TrianglesAmong(Measure.FromRuns(a.Painted, surface.PointCount))), Area);
+            case AnnotationKind.Brush when a.Painted.Count > 0 && surface != null && surface.IsPaintedOn(a):
+                Add("surface painted", surface.AreaPainted(a), Area);
                 break;
             case AnnotationKind.Section:
             {

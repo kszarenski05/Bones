@@ -535,10 +535,10 @@ public static class GlbAnnotations
                 break;
             case AnnotationKind.Area:
                 data["reach_along_surface"] = L(annotation.Radius);
-                if (surface != null) data["surface_area"] = A(surface.AreaOf(PatchOf(annotation, surface)));
+                if (surface != null) data["surface_area"] = A(surface.AreaCovered(CoveredBy(annotation, surface)));
                 break;
             case AnnotationKind.Brush:
-                if (surface != null && annotation.PaintedOf == surface.PointCount) data["surface_area"] = A(surface.AreaOf(PatchOf(annotation, surface)));
+                if (surface != null && surface.IsPaintedOn(annotation)) data["surface_area"] = A(surface.AreaPainted(annotation));
                 break;
             case AnnotationKind.Section when SectionPlane.FromWord(annotation.Section) is { } plane:
                 // The plane: every point p of it has direction . p = distance.
@@ -631,14 +631,15 @@ public static class GlbAnnotations
         return l > 0 ? new[] { a[0] / l, a[1] / l, a[2] / l } : new double[] { 0, 0, 1 };
     }
 
-    private static List<int> PatchOf(Annotation annotation, SurfaceGraph surface)
+    /// <summary>The surface points an area or paint covers.</summary>
+    private static IReadOnlyCollection<int> CoveredBy(Annotation annotation, SurfaceGraph surface)
     {
         if (annotation.Kind == AnnotationKind.Area)
         {
             int centre = surface.NearestPoint(annotation.Start[0], annotation.Start[1], annotation.Start[2]);
-            return centre < 0 ? new List<int>() : surface.Patch(centre, annotation.Radius);
+            return centre < 0 || annotation.Radius <= 0 ? Array.Empty<int>() : surface.Reach(centre, annotation.Radius);
         }
-        return annotation.PaintedOf == surface.PointCount ? surface.TrianglesAmong(Measure.FromRuns(annotation.Painted, surface.PointCount)) : new List<int>();
+        return surface.PaintOf(annotation) ?? new HashSet<int>();
     }
 
     private static List<Shape> ShapesOf(Annotation annotation, SurfaceGraph? surface, double radius)
@@ -693,7 +694,7 @@ public static class GlbAnnotations
                 break;
             case AnnotationKind.Area:
             case AnnotationKind.Brush:
-                if (surface != null && Patch(PatchOf(annotation, surface), surface, radius * 0.002) is { } patch) shapes.Add(patch);
+                if (surface != null && Patch(CoveredBy(annotation, surface), surface, radius * 0.002) is { } patch) shapes.Add(patch);
                 else if (annotation.Kind == AnnotationKind.Area) shapes.Add(Marker(annotation.Start, marker));
                 break;
             case AnnotationKind.Section:
@@ -732,26 +733,13 @@ public static class GlbAnnotations
         return shape;
     }
 
-    /// <summary>The scan's own triangles under an area, lifted a hair off the surface so that they show over it.</summary>
-    private static Shape? Patch(List<int> triangles, SurfaceGraph surface, double lift)
+    /// <summary>The stretch of surface an area covers, lifted a hair off the surface so that it shows over it.</summary>
+    private static Shape? Patch(IReadOnlyCollection<int> points, SurfaceGraph surface, double lift)
     {
-        if (triangles.Count == 0) return null;
-        Shape shape = new() { Corners = new List<int>(triangles.Count * 3), SeeThrough = true };
-        Dictionary<int, int> placed = new();
-        int Place(int point)
-        {
-            if (placed.TryGetValue(point, out int at)) return at;
-            double[] p = surface.PositionOf(point), n = surface.NormalOf(point);
-            shape.Points.AddRange(new[] { (float)(p[0] + n[0] * lift), (float)(p[1] + n[1] * lift), (float)(p[2] + n[2] * lift) });
-            return placed[point] = placed.Count;
-        }
-        foreach (int triangle in triangles)
-        {
-            (int a, int b, int c) = surface.CornersOf(triangle);
-            shape.Corners.Add(Place(a));
-            shape.Corners.Add(Place(b));
-            shape.Corners.Add(Place(c));
-        }
+        (List<float> places, List<float> ways, List<int> corners) = surface.ShapeOf(points);
+        if (corners.Count == 0) return null;
+        Shape shape = new() { Corners = corners, SeeThrough = true };
+        for (int i = 0; i < places.Count; i++) shape.Points.Add((float)(places[i] + ways[i] * lift));
         return shape;
     }
 }

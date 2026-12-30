@@ -432,8 +432,7 @@ public partial class ModelPanel : PanelContainer
             {
                 // The brush stays in hand, on the paint as it now is.
                 SurfaceGraph? graph = Surface?.Invoke();
-                if (graph != null && row.Annotation.PaintedOf == graph.PointCount)
-                    _paint.UnionWith(Measure.FromRuns(row.Annotation.Painted, graph.PointCount));
+                if (graph?.PaintOf(row.Annotation) is { } now) _paint.UnionWith(now);
                 _paintLoaded = graph != null;
             }
             else
@@ -650,7 +649,7 @@ public partial class ModelPanel : PanelContainer
             Refresh();
             return false;   // Still being prepared; SurfaceReady() comes back here.
         }
-        if (brush.PaintedOf != graph.PointCount) return TellFitProblem("This paint was made on a different version of the scan: paint the area again.");
+        if (!graph.IsPaintedOn(brush)) return TellFitProblem("This paint was made on a different version of the scan: paint the area again.");
         Annotation fitted = new()
         {
             Kind = AnnotationKind.Fit,
@@ -1593,7 +1592,7 @@ public partial class ModelPanel : PanelContainer
 
         int from = graph.NearestPoint(waiting.Start.X, waiting.Start.Y, waiting.Start.Z);
         int to = graph.NearestPoint(waiting.Stop.X, waiting.Stop.Y, waiting.Stop.Z);
-        List<int> path = graph.ShortestPath(from, to);
+        List<double[]> path = graph.Way(from, to);
         _waitingForSurface = null;
         if (path.Count < 2)
         {
@@ -1609,10 +1608,10 @@ public partial class ModelPanel : PanelContainer
             Add(new Annotation
             {
                 Kind = AnnotationKind.Line,
-                Start = graph.PositionOf(path[0]),
-                Stop = graph.PositionOf(path[^1]),
-                Normal = graph.NormalOf(path[path.Count / 2]),
-                Path = path.Select(graph.PositionOf).ToList(),
+                Start = path[0].ToArray(),
+                Stop = path[^1].ToArray(),
+                Normal = graph.NormalOf(graph.NearestPoint(path[path.Count / 2][0], path[path.Count / 2][1], path[path.Count / 2][2])),
+                Path = path,
             });
         }
         else
@@ -1623,7 +1622,7 @@ public partial class ModelPanel : PanelContainer
                 Start = graph.PositionOf(from),
                 Stop = graph.PositionOf(to),
                 Normal = graph.NormalOf(from),
-                Radius = graph.LengthOf(path),
+                Radius = Measure.Length(path),
             });
         }
     }
@@ -1757,9 +1756,9 @@ public partial class ModelPanel : PanelContainer
         // Start with a brush about a twentieth of the model across, never less than half a unit.
         if (isNew || BrushRadius <= 0) BrushRadius = Math.Max(0.5, Math.Round(SubjectRadius * 0.05, 1));
         // Picking the brush up again starts from the paint already there: read it now when the surface is ready, so that nothing is taken off the view.
-        if (!isNew && Surface?.Invoke() is { } ready && Row(id) is { } kept && kept.Annotation.PaintedOf == ready.PointCount)
+        if (!isNew && Row(id) is { } kept && Surface?.Invoke()?.PaintOf(kept.Annotation) is { } there)
         {
-            _paint.UnionWith(Measure.FromRuns(kept.Annotation.Painted, ready.PointCount));
+            _paint.UnionWith(there);
             _paintLoaded = true;
         }
         SurfaceNeeded?.Invoke();
@@ -1782,9 +1781,16 @@ public partial class ModelPanel : PanelContainer
     /// Returns false when nothing could be done (the surface is still being prepared).
     /// </summary>
     /// <param name="erase">True to unpaint, false to paint, null to do whichever the brush is set to.</param>
-    public bool PaintAt(Vector3 point, Vector3 normal, bool? erase = null)
+    public bool PaintAt(Vector3 point, Vector3 normal, bool? erase = null) => PaintAlong(new[] { (point, normal) }, erase);
+
+    /// <summary>
+    /// The brush passes over these spots of the model: paint there, or
+    /// unpaint, and draw it once. Returns false when nothing could be done
+    /// (the surface is still being prepared, or there is no spot).
+    /// </summary>
+    public bool PaintAlong(IReadOnlyList<(Vector3 Point, Vector3 Normal)> spots, bool? erase = null)
     {
-        if (_model == null || !IsPainting || Row(_paintingId) is not { Editable: true } row) return false;
+        if (_model == null || spots.Count == 0 || !IsPainting || Row(_paintingId) is not { Editable: true } row) return false;
         SurfaceGraph? graph = Surface?.Invoke();
         if (graph == null)
         {
@@ -1795,22 +1801,25 @@ public partial class ModelPanel : PanelContainer
         if (!_paintLoaded)
         {
             // Carry on from the paint already there, unless the scan has changed underneath it.
-            if (painted.PaintedOf == graph.PointCount) _paint.UnionWith(Measure.FromRuns(painted.Painted, graph.PointCount));
+            if (graph.PaintOf(painted) is { } there) _paint.UnionWith(there);
             _paintLoaded = true;
         }
-        int centre = graph.NearestPoint(point.X, point.Y, point.Z);
-        if (centre < 0) return false;
-        List<int> reach = graph.Reach(centre, BrushRadius);
+        List<int> centres = spots.Select(s => graph.NearestPoint(s.Point.X, s.Point.Y, s.Point.Z)).Where(c => c >= 0).ToList();
+        if (centres.Count == 0) return false;
         bool removing = erase ?? BrushErases;
         if (!_paintDirty) _strokeBefore = Snapshot();
         if (!removing && _paint.Count == 0)
         {
             // The first dab is where the name points.
-            painted.Start = D(point);
-            painted.Normal = D(normal);
+            painted.Start = D(spots[0].Point);
+            painted.Normal = D(spots[0].Normal);
         }
-        if (removing) _paint.ExceptWith(reach);
-        else _paint.UnionWith(reach);
+        foreach (int centre in centres)
+        {
+            List<int> reach = graph.Reach(centre, BrushRadius);
+            if (removing) _paint.ExceptWith(reach);
+            else _paint.UnionWith(reach);
+        }
         painted.PaintedOf = graph.PointCount;
         _paintDirty = true;
         PaintChanged?.Invoke(painted);
@@ -1901,15 +1910,15 @@ public partial class ModelPanel : PanelContainer
                 string reach = $"Reaches {Measure.Show(annotation.Radius)} from its centre, along the surface";
                 if (graph == null) return reach;
                 int centre = graph.NearestPoint(annotation.Start[0], annotation.Start[1], annotation.Start[2]);
-                return reach + $"\nSurface covered: {Measure.ShowArea(graph.AreaOf(graph.Patch(centre, annotation.Radius)))}";
+                return reach + $"\nSurface covered: {Measure.ShowArea(graph.AreaCovered(graph.Reach(centre, annotation.Radius)))}";
             }
             case AnnotationKind.Brush:
             {
                 if (graph == null) return "";
-                if (annotation.Id == _paintingId && _paintLoaded) return $"Surface painted: {Measure.ShowArea(graph.AreaOf(graph.TrianglesAmong(_paint)))}";
+                if (annotation.Id == _paintingId && _paintLoaded) return $"Surface painted: {Measure.ShowArea(graph.AreaCovered(_paint))}";
                 if (annotation.Painted.Count == 0) return "Nothing painted yet.";
-                if (annotation.PaintedOf != graph.PointCount) return "This paint was made on a different version of the scan, so it cannot be shown. Delete it and paint again.";
-                return $"Surface painted: {Measure.ShowArea(graph.AreaOf(graph.TrianglesAmong(Measure.FromRuns(annotation.Painted, graph.PointCount))))}";
+                if (!graph.IsPaintedOn(annotation)) return "This paint was made on a different version of the scan, so it cannot be shown. Delete it and paint again.";
+                return $"Surface painted: {Measure.ShowArea(graph.AreaPainted(annotation))}";
             }
             case AnnotationKind.Distance:
             {
@@ -1940,7 +1949,7 @@ public partial class ModelPanel : PanelContainer
             }
             case AnnotationKind.Fit when FitMeasure.FromPaint(annotation) && AnnotationLayer.FitOf(annotation, graph) == null:
                 return graph == null ? "Fitted to painted surface: its figures come once the scan's surface is prepared."
-                    : annotation.PaintedOf != graph.PointCount ? "Fitted to paint made on a different version of the scan, so it cannot be fitted again. Delete it, and fit a shape to fresh paint."
+                    : !graph.IsPaintedOn(annotation) ? "Fitted to paint made on a different version of the scan, so it cannot be fitted again. Delete it, and fit a shape to fresh paint."
                     : "This paint does not settle the shape.";
             case AnnotationKind.Fit when AnnotationLayer.FitOf(annotation, graph) is { } fit:
             {
@@ -1948,7 +1957,8 @@ public partial class ModelPanel : PanelContainer
                 if (fit.Shape != FitMeasure.Plane) lines.Add($"Diameter: {Measure.Show(fit.Diameter)} (radius {Measure.Show(fit.Radius)})");
                 if (fit.Shape == FitMeasure.Cylinder) lines.Add($"Length of the fit along its axis: {Measure.Show(fit.Length)}, as far as its spots reach");
                 bool painted = FitMeasure.FromPaint(annotation);
-                int paintedPoints = painted && graph != null ? Measure.FromRuns(annotation.Painted, graph.PointCount).Count : 0;
+                int paintedPoints = 0;
+                if (painted && graph != null) FitMeasure.SpotsOf(annotation, graph, out paintedPoints);
                 string spots = !painted ? $"The {fit.Spots} spots"
                     : fit.Spots < paintedPoints ? $"The painted surface ({fit.Spots:N0} of its {paintedPoints:N0} points, taken evenly)"
                     : $"The painted surface ({fit.Spots:N0} points)";

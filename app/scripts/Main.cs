@@ -110,7 +110,7 @@ public partial class Main : Node3D
         _input.CentreWanted += () => _rig.CentreTheScan();
         WatchHandsOn();
         _input.Paint += OnBrush;
-        _input.PaintEnd += () => { StudyStrokeEnded(); _modelPanel.StrokeEnded(); };
+        _input.PaintEnd += EndStroke;
         _input.RightTap += OnRightTap;
         _input.BrushSize += OnBrushSize;
         _input.Hover += PointerOverView;

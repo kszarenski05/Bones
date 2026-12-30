@@ -86,32 +86,11 @@ void fragment() {
         return made;
     }
 
-    /// <summary>Draw one area: the surface's triangles given, lifted off the bone a little more than the marks are, so that it lies over them.</summary>
-    public void AddArea(AttachmentArea area, SurfaceGraph graph, IReadOnlyCollection<int> triangles, float lift)
+    /// <summary>Draw one area: the stretch of surface the points cover, lifted off the bone a little more than the marks are, so that it lies over them.</summary>
+    public void AddArea(AttachmentArea area, SurfaceGraph graph, IReadOnlyCollection<int> points, float lift)
     {
-        if (triangles.Count == 0) return;
-        Dictionary<int, int> used = new();
-        List<Vector3> vertices = new();
-        List<Vector3> normals = new();
-        List<int> indices = new(triangles.Count * 3);
-        int Corner(int point)
-        {
-            if (!used.TryGetValue(point, out int index))
-            {
-                index = vertices.Count;
-                used[point] = index;
-                double[] p = graph.PositionOf(point), n = graph.NormalOf(point);
-                Vector3 normal = new((float)n[0], (float)n[1], (float)n[2]);
-                normals.Add(normal);
-                vertices.Add(new Vector3((float)p[0], (float)p[1], (float)p[2]) + normal * lift);
-            }
-            return index;
-        }
-        foreach (int triangle in triangles)
-        {
-            (int a, int b, int c) = graph.CornersOf(triangle);
-            indices.Add(Corner(a)); indices.Add(Corner(b)); indices.Add(Corner(c));
-        }
+        (List<Vector3> vertices, List<Vector3> normals, List<int> indices) = ShapeOf(graph, points, lift);
+        if (indices.Count == 0) return;
         Godot.Collections.Array arrays = new();
         arrays.Resize((int)Mesh.ArrayType.Max);
         arrays[(int)Mesh.ArrayType.Vertex] = vertices.ToArray();
@@ -127,7 +106,7 @@ void fragment() {
         (Vector3 anchor, Vector3 normal) = SpotOf(vertices, normals);
         _areas.Add(new Drawn
         {
-            MarkId = area.MarkId, Role = area.Role, Attachments = area.Attachments.ToList(), Anchor = anchor, Normal = normal, Triangles = triangles.Count,
+            MarkId = area.MarkId, Role = area.Role, Attachments = area.Attachments.ToList(), Anchor = anchor, Normal = normal, Triangles = indices.Count / 3,
         });
     }
 
@@ -136,24 +115,24 @@ void fragment() {
     /// an area not drawn now (Facts' list asks whether each faces the view,
     /// one muscle alone or not); null for an empty area.
     /// </summary>
-    public static (Vector3 Anchor, Vector3 Normal)? SpotOf(SurfaceGraph graph, IReadOnlyCollection<int> triangles, float lift)
+    public static (Vector3 Anchor, Vector3 Normal)? SpotOf(SurfaceGraph graph, IReadOnlyCollection<int> points, float lift)
     {
-        if (triangles.Count == 0) return null;
-        HashSet<int> seen = new();
-        List<Vector3> vertices = new(), normals = new();
-        foreach (int triangle in triangles)
+        (List<Vector3> vertices, List<Vector3> normals, List<int> indices) = ShapeOf(graph, points, lift);
+        return indices.Count == 0 ? null : SpotOf(vertices, normals);
+    }
+
+    /// <summary>The stretch of surface some points cover, lifted off it: its corners, the way the surface faces at each, and three corners for each triangle.</summary>
+    private static (List<Vector3> Vertices, List<Vector3> Normals, List<int> Indices) ShapeOf(SurfaceGraph graph, IReadOnlyCollection<int> points, float lift)
+    {
+        (List<float> places, List<float> ways, List<int> corners) = graph.ShapeOf(points);
+        List<Vector3> vertices = new(places.Count / 3), normals = new(places.Count / 3);
+        for (int i = 0; i < places.Count; i += 3)
         {
-            (int a, int b, int c) = graph.CornersOf(triangle);
-            foreach (int point in new[] { a, b, c })
-            {
-                if (!seen.Add(point)) continue;
-                double[] p = graph.PositionOf(point), n = graph.NormalOf(point);
-                Vector3 normal = new((float)n[0], (float)n[1], (float)n[2]);
-                normals.Add(normal);
-                vertices.Add(new Vector3((float)p[0], (float)p[1], (float)p[2]) + normal * lift);
-            }
+            Vector3 way = new(ways[i], ways[i + 1], ways[i + 2]);
+            vertices.Add(new Vector3(places[i], places[i + 1], places[i + 2]) + way * lift);
+            normals.Add(way.Normalized());
         }
-        return SpotOf(vertices, normals);
+        return (vertices, normals, corners);
     }
 
     /// <summary>The name's line starts at the corner nearest the area's middle, so that it lies on the area even when the area is curved; the area faces the way of its corners' normals together.</summary>

@@ -104,6 +104,10 @@ public partial class Main
             await Frames(2);
             Check("generic models: With a model, over the bone list, keeps every bone that has a real scan or a generic model", kept && RowWith("coccyx") != null);
 
+            // Marks on them: a long bone of few and large triangles, and a flat one.
+            await MarkSurfaceSelfTest(Check, "metatarsal_1_r_bp3d");
+            await MarkSurfaceSelfTest(Check, "scapula_r_bp3d");
+
             await GenericStudySelfTest(Check, pack, modelled);
 
             // The windows that count a source's models, and the credits.
@@ -282,6 +286,11 @@ public partial class Main
             await Frames(2);
             Check($"generic models: a miss names both bones (\"{told}\"), and Compare calls the generic model beside it by that name (\"{beside}\")",
                 told == "Not quite: it is the femur. That is the tibia." && beside.StartsWith("Tibia") && beside.Contains("its generic model: Tibia"));
+
+            // Put in position, traced, painted and labelled on one whose triangles are large: the answers a scan of real bone takes.
+            _sessionSeedOverride = null;
+            await SessionAnswersOnBoneSelfTest((what, ok) => Check("on a generic model: " + what, ok), "metatarsal_1_r_bp3d");
+            _sessionSeedOverride = 7;
 
             // An exam paper drawn from everything: its first page counts what its stations are on by name, and a station on a generic model says so.
             OpenPaperFirst(new StudyPaper { Name = "Everything", Draw = StationDraw.Afresh, Count = 12 });

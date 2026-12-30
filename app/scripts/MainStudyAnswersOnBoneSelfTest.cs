@@ -22,7 +22,8 @@ namespace Bones;
 /// </summary>
 public partial class Main
 {
-    private async Task SessionAnswersOnBoneSelfTest(System.Action<string, bool> Check)
+    /// <param name="scan">The scan to ask about; "" for the first one of a paired bone.</param>
+    private async Task SessionAnswersOnBoneSelfTest(System.Action<string, bool> Check, string scan = "")
     {
         ContentPack pack = _pack!;
         if (StudySessionOn) EndStudySession();
@@ -31,7 +32,7 @@ public partial class Main
 
         // ---- A scan of a paired bone where there is one, shown so that its surface can be read.
         List<Specimen> known = pack.Specimens.Where(s => pack.BoneById(s.Bone) is { Kind: BoneKind.Bone } && !_marks.Ignored.Contains(s.Id)).ToList();
-        Specimen? target = known.FirstOrDefault(s => pack.BoneById(s.Bone)!.Side != Side.Midline) ?? known.FirstOrDefault();
+        Specimen? target = scan.Length > 0 ? known.FirstOrDefault(s => s.Id == scan) : known.FirstOrDefault(s => pack.BoneById(s.Bone)!.Side != Side.Midline) ?? known.FirstOrDefault();
         if (target == null)
         {
             Check("answers on the bone: the collection has a scan of a bone to ask about", false);
@@ -44,7 +45,8 @@ public partial class Main
         await Frames(3);
         EnsureSurface();
         for (int i = 0; i < 60 * 120 && _surface == null; i++) await Frames(1);
-        if (_surface is not { } surface || _specimenOnShow?.Id != target.Id)
+        // The surface marks are laid on: that is what the answers are painted and drawn on.
+        if (MarkSurface is not { } surface || _specimenOnShow?.Id != target.Id)
         {
             Check("answers on the bone: the scan's surface is ready", false);
             return;
@@ -91,7 +93,8 @@ public partial class Main
         {
             _sessionMarksOverride = id => id == target.Id ? marks : null;
             _sessionOrientationOverride = id => id == target.Id ? sits : null;
-            _sessionScansOverride = scans => scans.Select(s => s.Specimen.Id != target.Id ? s : new StudyScan
+            // Of this bone only the one marked here: a question on another (its other side's generic model has its views set up too) could not be answered below.
+            _sessionScansOverride = scans => scans.Where(s => s.Specimen.Id == target.Id || StudyKeys.BoneOf(s.Bone) != StudyKeys.BoneOf(bone)).Select(s => s.Specimen.Id != target.Id ? s : new StudyScan
             {
                 Specimen = s.Specimen, Bone = s.Bone, SideBasis = Bones.Core.SideBasis.Confirmed, Features = marks, Own = s.Own, Rating = s.Rating, Codes = s.Codes, SetUp = true,
             }).ToList();
@@ -111,7 +114,7 @@ public partial class Main
                 && _sessionPrompt.Text.StartsWith("Put this ") && _sessionPrompt.Text.EndsWith(" in anatomical position") && _sessionWords.Text.StartsWith("As it sits in a person standing and facing you.")
                 && done is { Disabled: false, Text: "Done" } && _sessionKeys.Text == "Enter done · Esc end" && !_sessionNamed.Visible
                 && (_sessionAnswers.FindChild("NearEnough", true, false) as Label)?.Text == "Near enough: Normal. Right within 20° of its place, close within 40°."
-                && _titleLabel.Text.EndsWith("The scan’s source and side are hidden until you answer");
+                && (target.Generic ? _titleLabel.Text.Contains("A generic model, not bone") && _titleLabel.Text.EndsWith("hidden until you answer") : _titleLabel.Text.EndsWith("The scan’s source and side are hidden until you answer"));
             // The scan's set-up is the answer: the ball is plain, the direction marks are off whatever Display says, a named view is a plain one, and Reset comes back to the start.
             SetDirectionMarks(true);
             await Frames(2);

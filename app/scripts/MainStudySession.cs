@@ -707,7 +707,7 @@ public partial class Main
         HashSet<string> ids = question.FeatureIds.ToHashSet();
         double[] spot = { point.X, point.Y, point.Z };
         List<Annotation> features = SessionFeatures().Where(a => ids.Contains(a.Id)).ToList();
-        double distance = features.Count == 0 ? double.MaxValue : features.Min(f => StudyHit.Distance(f, spot, _surface));
+        double distance = features.Count == 0 ? double.MaxValue : features.Min(f => StudyHit.Distance(f, spot, MarkSurface));
         AnswerSessionSpot(distance);
         return true;
     }

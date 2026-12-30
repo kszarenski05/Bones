@@ -221,6 +221,15 @@ public static class PieceStudyTests
             unset.All(f => !f.EndsKnown && f.Ends.Count == 0 && f.EndWords == "") && endless.All(f => !f.EndsKnown)
             && one.Single() is { EndsKnown: true, EndWords: "both ends", MarksKnown: false } && one.Single().Ends.SequenceEqual(new[] { "proximal", "distal" }));
 
+        // The tube's triangles are large, so paint on it is kept on a finer surface beside it (D-317).
+        SurfaceGraph marked = new SurfaceGraph(points, triangles).PrepareForMarks();
+        PieceCutter markedCutter = new(marked.OfScan);
+        Annotation Finely(string id, double z) => new() { Id = id, Kind = AnnotationKind.Brush, Name = z < 50 ? "Capitulum" : "Trochlea", Painted = Measure.ToRuns(marked.Reach(marked.NearestPoint(5, 0, z), 4)), PaintedOf = marked.PointCount };
+        List<PieceFacts> finely = PieceFacts.Of(pack, humerus, markedCutter, markedCutter.Cut(PieceRecipe.Of("tube", new PiecePlane(new double[] { 0, 0, 1 }, 33.3), new PiecePlane(new double[] { 0, 0, 1 }, 66.7))),
+            new[] { Finely("m10", 8), Finely("m11", 66.7) }, upright);
+        Check($"piece facts: paint kept on a finer surface than the scan's own lies on the pieces it covers ({string.Join("; ", finely.Select(f => string.Join(" ", f.Landmarks.Select(l => l.Mark + (l.Whole ? "" : "~")))))})",
+            marked.PointCount > points.Length / 3 * 10 && finely[0].Landmarks.Single() is { Mark: "m10", Whole: true } && finely[1].Landmarks.Single() is { Mark: "m11", Whole: false } && finely[2].Landmarks.Single() is { Mark: "m11", Whole: false });
+
         List<PieceFacts> order = PieceFacts.MostTellingFirst(facts);
         Check($"piece facts: how telling a piece is, from its size, its landmarks and an end: the top piece (three landmarks and an end) first, the middle (no end) last ({string.Join(", ", facts.Select(f => f.Telling.ToString("0.###")))})",
             order.Select(f => f.Piece).SequenceEqual(new[] { 2, 0, 1 }) && facts.All(f => f.Telling is > 0 and <= 1) && facts[1].Telling < facts[0].Telling);

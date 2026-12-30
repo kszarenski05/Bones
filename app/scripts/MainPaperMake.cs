@@ -1083,7 +1083,7 @@ public partial class Main
         if (parts.Count == 0) return null;
 
         Annotation? mark = null;
-        SurfaceGraph? surface = held != null ? held.Surface : _surface;
+        SurfaceGraph? surface = held != null ? held.Surface?.ForMarks : MarkSurface;
         if (station.Asks != StationAsks.NameTheBone)
         {
             IEnumerable<Annotation> features = held == null ? _modelPanel.AllAnnotations() : held.Model is { } model ? HeldFeatures(model) : Enumerable.Empty<Annotation>();

@@ -344,7 +344,8 @@ public partial class Main
                 await HelpLandmarks(3);
                 StudyPaper paper = NewMakePaper();
                 paper.Name = "Week 3: the arm";
-                paper.Note = "Humerus and hip bone. Spelling counts.";
+                paper.Note = "The shoulder, the arm and the hand. Spelling counts.";
+                paper.From.Regions.Add("upper_limb");
                 paper.Count = 10;
                 paper.Draw = StationDraw.Afresh;
                 OpenPaperFirst(paper);

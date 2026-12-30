@@ -228,11 +228,11 @@ public partial class Main
             await WaitForSurface();
             Annotation? area = _modelPanel.AllAnnotations().FirstOrDefault(a => a.Kind == AnnotationKind.Area);
             float reach = 30f * Mathf.DegToRad(12f);
-            List<int> patch = area != null && _surface != null
-                ? _surface.Patch(_surface.NearestPoint(area.Start[0], area.Start[1], area.Start[2]), area.Radius) : new List<int>();
+            List<int> patch = area != null && MarkSurface is { } on
+                ? on.Patch(on.NearestPoint(area.Start[0], area.Start[1], area.Start[2]), area.Radius) : new List<int>();
             Check($"annotations: an area reaches from its centre to the picked edge along the surface (reach {area?.Radius ?? 0:0.0} mm for an arc of {reach:0.0} mm, {patch.Count} triangles)",
                 area != null && area.Radius >= reach * 0.98 && area.Radius < reach * 1.3 && patch.Count > 20
-                && patch.All(t => { (int a, int b, int c) = _surface!.CornersOf(t); return new[] { a, b, c }.All(p => V(_surface.PositionOf(p)).DistanceTo(V(area.Start)) <= area.Radius + 0.01f); }));
+                && patch.All(t => { (int a, int b, int c) = MarkSurface!.CornersOf(t); return new[] { a, b, c }.All(p => V(MarkSurface.PositionOf(p)).DistanceTo(V(area.Start)) <= area.Radius + 0.01f); }));
             _modelPanel.Rename("Test fossa");
             _modelPanel.Recolour("#2ec4f1");
 
@@ -331,16 +331,16 @@ public partial class Main
             Check("brush: while the brush is in hand, a drag on the model paints instead of turning it", _modelPanel.IsPainting && _input.PaintMode && !_modelPanel.IsPicking);
             _modelPanel.SetBrushRadius(4.0);
             for (float degrees = -24f; degrees <= 24f; degrees += 4f) OnBrush(Screen(degrees, -16f), false);
-            _modelPanel.StrokeEnded();
+            EndStroke();
             Annotation brushed = _modelPanel.AllAnnotations().First(a => a.Kind == AnnotationKind.Brush);
-            double PaintedArea() => _surface!.AreaOf(_surface.TrianglesAmong(Measure.FromRuns(Saved().Annotations.First(a => a.Kind == AnnotationKind.Brush).Painted, _surface.PointCount)));
+            double PaintedArea() => MarkSurface!.AreaCovered(Measure.FromRuns(Saved().Annotations.First(a => a.Kind == AnnotationKind.Brush).Painted, MarkSurface.PointCount));
             double strokeArea = PaintedArea();
             Check($"brush: a stroke 24 mm long with a 4 mm brush paints one joined band, saved with the model ({strokeArea:0} mm²)",
-                strokeArea > 150 && strokeArea < 380 && brushed.PaintedOf == _surface!.PointCount && brushed.Painted.Count % 2 == 0);
+                strokeArea > 150 && strokeArea < 380 && brushed.PaintedOf == MarkSurface!.PointCount && brushed.Painted.Count % 2 == 0);
             await Frames(2);
             await Snapshot("brush-1-painted");
             OnBrush(Screen(0f, -16f), true);
-            _modelPanel.StrokeEnded();
+            EndStroke();
             double trimmed = PaintedArea();
             Check($"brush: unpainting takes paint away where the brush passes ({trimmed:0} mm² left)", trimmed < strokeArea - 20 && trimmed > 40);
             _modelPanel.SetBrushErases(true);
@@ -629,8 +629,8 @@ public partial class Main
             int beforePaintFits = _modelPanel.AllAnnotations().Count();
             bool fittedToPaint = _modelPanel.FitToPaint(brushed.Id, FitMeasure.Sphere);
             Annotation? paintSphere = _modelPanel.AllAnnotations().LastOrDefault(a => a.Kind == AnnotationKind.Fit);
-            FitMeasure.Fitted? paintShape = paintSphere == null ? null : AnnotationLayer.FitOf(paintSphere, _surface);
-            int paintedPoints = Measure.FromRuns(brushed.Painted, _surface!.PointCount).Count;
+            FitMeasure.Fitted? paintShape = paintSphere == null ? null : AnnotationLayer.FitOf(paintSphere, MarkSurface);
+            int paintedPoints = Measure.FromRuns(brushed.Painted, MarkSurface!.PointCount).Count;
             Check($"fit to paint: a sphere fitted to every point of the paint ({paintedPoints}) is the ball's (\u00d8 {paintShape?.Diameter:0.000} mm); it keeps a copy of the paint and no spots",
                 fittedToPaint && paintSphere is { Name: "Sphere 1", Study: false } && FitMeasure.FromPaint(paintSphere) && paintSphere.Painted.SequenceEqual(brushed.Painted)
                 && !ReferenceEquals(paintSphere.Painted, brushed.Painted) && paintShape != null && paintShape.Spots == paintedPoints
@@ -639,12 +639,12 @@ public partial class Main
             Check("fit to paint: its details say it was fitted to the painted surface, and that changing the paint does not change it; it has no place to pick again",
                 paintSphere != null && _modelPanel.DetailsOf(paintSphere).StartsWith("Diameter: ") && _modelPanel.DetailsOf(paintSphere).Contains($"The painted surface ({paintedPoints:N0} points) lies ")
                 && _modelPanel.DetailsOf(paintSphere).Contains("does not change it") && _modelPanel.MenuFor(paintSphere.Id).All(m => m.Id != ModelPanel.MenuPlaceAgain)
-                && _modelPanel.MenuFor(paintSphere.Id).Any(m => m.Id == ModelPanel.MenuFigures) && AnnotationLayer.ValueOf(paintSphere, _surface).StartsWith("\u00d8 "));
+                && _modelPanel.MenuFor(paintSphere.Id).Any(m => m.Id == ModelPanel.MenuFigures) && AnnotationLayer.ValueOf(paintSphere, MarkSurface).StartsWith("\u00d8 "));
             _modelPanel.FitToPaint(brushed.Id, FitMeasure.Plane);
             Annotation? paintPlane = _modelPanel.AllAnnotations().LastOrDefault(a => a.Kind == AnnotationKind.Fit && a.Fit == FitMeasure.Plane);
             await Frames(2);
             Check("fit to paint: a plane fitted to the curved band says how far from flat it is; each fit to paint draws its shape and carries its figure",
-                paintPlane is { Name: "Plane 1" } && AnnotationLayer.FitOf(paintPlane, _surface) is { Rms: > 0.05 } && _modelPanel.DetailsOf(paintPlane).Contains("fitted to the painted surface")
+                paintPlane is { Name: "Plane 1" } && AnnotationLayer.FitOf(paintPlane, MarkSurface) is { Rms: > 0.05 } && _modelPanel.DetailsOf(paintPlane).Contains("fitted to the painted surface")
                 && _labels.Entries.Any(e => e.Id == paintPlane.Id && !e.Minor && e.Text.StartsWith("Plane 1: fits to "))
                 && _annotationLayer.GetNodeOrNull<Node3D>("f_" + paintSphere!.Id)?.GetNodeOrNull("fill") != null);
             await Snapshot("measure-7-fit-to-paint");
@@ -927,14 +927,14 @@ public partial class Main
             _modelPanel.ResumePainting(brushed.Id);
             double beforeStroke = PaintedArea();
             for (float degrees = -24f; degrees <= 24f; degrees += 4f) OnBrush(Screen(degrees, 8f), false);
-            _modelPanel.StrokeEnded();
+            EndStroke();
             double withStroke = PaintedArea();
             _modelPanel.Undo();
             Check($"undo: with the brush in hand, the last stroke is taken back and the brush stays in hand ({beforeStroke:0} mm², {withStroke:0} with the stroke)",
                 withStroke > beforeStroke + 50 && System.Math.Abs(PaintedArea() - beforeStroke) < 0.01 && _modelPanel.IsPainting
-                && _modelPanel.LivePaint!.Count == Measure.FromRuns(Now(brushed.Id).Painted, _surface!.PointCount).Count);
+                && _modelPanel.LivePaint!.Count == Measure.FromRuns(Now(brushed.Id).Painted, MarkSurface!.PointCount).Count);
             _modelPanel.Redo();
-            Check("redo: the stroke is put back", System.Math.Abs(PaintedArea() - withStroke) < 0.01 && _modelPanel.LivePaint!.Count == Measure.FromRuns(Now(brushed.Id).Painted, _surface.PointCount).Count);
+            Check("redo: the stroke is put back", System.Math.Abs(PaintedArea() - withStroke) < 0.01 && _modelPanel.LivePaint!.Count == Measure.FromRuns(Now(brushed.Id).Painted, MarkSurface.PointCount).Count);
             _modelPanel.StopPainting();
 
             // ---- Placing a feature again: it moves, and keeps its name, note, colour and the place of its name.
@@ -1047,7 +1047,7 @@ public partial class Main
             Vector2 inBoth = Screen(-39f, 5f);
             // Asked of the regions themselves, since a spot this near a small area's centre mark can also be "beside the mark" in a small window.
             TryPickSurface(inBoth, out Vector3 bothSpot, out _);
-            int bothPoint = _surface!.NearestPoint(bothSpot.X, bothSpot.Y, bothSpot.Z);
+            int bothPoint = MarkSurface!.NearestPoint(bothSpot.X, bothSpot.Y, bothSpot.Z);
             string nearBoth = _annotationLayer.FeatureNear(inBoth, _rig.Camera);
             Check($"region: where a small area lies inside a large one, the small one is found (beside a mark there: '{nearBoth}')",
                 small.Id != wide.Id && _annotationLayer.FeatureUnder(inBoth, _rig.Camera, bothPoint) == small.Id && (nearBoth == "" || nearBoth == small.Id) && FeatureAt(inBoth) == small.Id);

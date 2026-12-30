@@ -178,8 +178,14 @@ public sealed class PieceFacts
         HashSet<int> pieces = new();
         if (mark.Kind == AnnotationKind.Brush)
         {
-            // Paint is kept against the surface's points (the cutter's own), and only for the surface it was painted on.
-            if (mark.PaintedOf != cutter.PointCount) return pieces;
+            // Paint is kept against the points of the surface it was painted on: the cutter's own, or finer ones (SurfaceGraph.ForMarks), each on the piece of the scan's point nearest it.
+            if (mark.PaintedOf != cutter.PointCount)
+            {
+                if (cutter.Marks?.PaintOf(mark) is not { } fine) return pieces;
+                foreach (double[] at in fine.Select(cutter.Marks.PositionOf))
+                    if (cutter.Marks.OfScan.NearestPoint(at[0], at[1], at[2]) is >= 0 and int near && pieceOf[near] >= 0) pieces.Add(pieceOf[near]);
+                return pieces;
+            }
             for (int r = 0; r + 1 < mark.Painted.Count; r += 2)
                 for (int p = mark.Painted[r]; p < mark.Painted[r] + mark.Painted[r + 1] && p < pieceOf.Length; p++)
                     if (p >= 0 && pieceOf[p] >= 0) pieces.Add(pieceOf[p]);

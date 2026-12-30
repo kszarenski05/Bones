@@ -251,17 +251,17 @@ public partial class Main
     private void SessionLineClick(Vector3 point, Vector3 facing)
     {
         List<(Vector3 At, Vector3 Way)> piece = new();
-        if (_sessionLinePieces.Count > 0 && _surface is { } surface)
+        if (_sessionLinePieces.Count > 0 && MarkSurface is { } surface)
         {
             Vector3 last = _sessionLinePieces[^1][^1].At;
             float apart = last.DistanceTo(point);
             int from = surface.NearestPoint(last.X, last.Y, last.Z), to = surface.NearestPoint(point.X, point.Y, point.Z);
             if (from >= 0 && to >= 0 && from != to && apart < _subjectRadius * 0.6f)
             {
-                List<int> path = surface.ShortestPath(from, to);
+                List<double[]> path = surface.Way(from, to);
                 // A way round that is much longer than the straight one is not what was meant: the two are joined straight.
-                if (path.Count >= 2 && surface.LengthOf(path) <= apart * 2.5)
-                    foreach (int step in path.Skip(1).Take(path.Count - 2)) piece.Add((V(surface.PositionOf(step)), V(surface.NormalOf(step))));
+                if (path.Count >= 2 && Measure.Length(path) <= apart * 2.5)
+                    foreach (double[] step in path.Skip(1).Take(path.Count - 2)) piece.Add((V(step), V(surface.NormalOf(surface.NearestPoint(step[0], step[1], step[2])))));
             }
         }
         piece.Add((point, facing));
@@ -323,15 +323,19 @@ public partial class Main
     // ---- Paint it ---------------------------------------------------------------------------
 
     /// <summary>The brush is over this spot of the bone: paint there, or rub out (Shift rubs out too, as with the app's brush).</summary>
-    private void SessionPaintAt(Vector3 point, Vector3 facing, bool shift)
+    private void SessionPaintAt(Vector3 point, Vector3 facing, bool shift) => SessionPaintAlong(new[] { (point, facing) }, shift);
+
+    /// <summary>The brush passes over these spots of the bone: paint there, or rub out, and draw it once.</summary>
+    private void SessionPaintAlong(IReadOnlyList<(Vector3 Point, Vector3 Normal)> spots, bool shift)
     {
-        if (_surface is not { } surface)
+        if (spots.Count == 0) return;
+        if (MarkSurface is not { } surface)
         {
             EnsureSurface();
             return;
         }
-        int centre = surface.NearestPoint(point.X, point.Y, point.Z);
-        if (centre < 0) return;
+        List<int> centres = spots.Select(s => surface.NearestPoint(s.Point.X, s.Point.Y, s.Point.Z)).Where(c => c >= 0).ToList();
+        if (centres.Count == 0) return;
         if (!_sessionStroke)
         {
             _sessionPaintBefore.Add(new HashSet<int>(_sessionPaint));
@@ -339,10 +343,13 @@ public partial class Main
             _sessionStroke = true;
         }
         bool first = _sessionPaint.Count == 0;
-        List<int> reach = surface.Reach(centre, _sessionBrush);
-        if (shift || _sessionRubs) _sessionPaint.ExceptWith(reach);
-        else _sessionPaint.UnionWith(reach);
-        if (first) _sessionPaintAt = (point, facing);
+        foreach (int centre in centres)
+        {
+            List<int> reach = surface.Reach(centre, _sessionBrush);
+            if (shift || _sessionRubs) _sessionPaint.ExceptWith(reach);
+            else _sessionPaint.UnionWith(reach);
+        }
+        if (first) _sessionPaintAt = spots[0];
         ShowSessionPaint(first);
     }
 
@@ -356,7 +363,7 @@ public partial class Main
         }
         _annotationLayer.LivePaintId = SessionPaintId;
         _annotationLayer.LivePaint = _sessionPaint;
-        _annotationLayer.UpdatePaint(SessionPaintAid(live: true), _surface, false);
+        _annotationLayer.UpdatePaint(SessionPaintAid(live: true), MarkSurface, false);
     }
 
     /// <summary>The person's paint as the view draws it. It carries no name on the bone (it would cover the feature's): the panel says what the colours mean.</summary>
@@ -364,7 +371,7 @@ public partial class Main
     {
         Id = SessionPaintId, Kind = AnnotationKind.Brush, Name = "", Colour = SessionYoursColour, Study = false, Figures = false,
         Start = SessionXyz(_sessionPaintAt.At), Normal = SessionXyz(_sessionPaintAt.Way),
-        PaintedOf = _surface?.PointCount ?? 0, Painted = live ? new List<int>() : Measure.ToRuns(_sessionPaint),
+        PaintedOf = MarkSurface?.PointCount ?? 0, Painted = live ? new List<int>() : Measure.ToRuns(_sessionPaint),
     };
 
     /// <summary>A stroke of the study brush, or of a line drawn in one drag, has ended.</summary>
@@ -407,7 +414,7 @@ public partial class Main
     private void SessionPaintDone()
     {
         if (!StudyPainting || _session?.Current is not { } question) return;
-        if (_sessionPaint.Count == 0 || _surface is not { } surface)
+        if (_sessionPaint.Count == 0 || MarkSurface is not { } surface)
         {
             _sessionWords.Text = _surface == null ? "The scan’s surface is still being prepared: a moment." : "Paint it first. Or choose “I don’t know: show me”.";
             return;
@@ -439,7 +446,7 @@ public partial class Main
         if (SessionFeatures().FirstOrDefault(a => pin.FeatureIds.Contains(a.Id)) is not { } feature) return null;
         Vector3 at = feature.Kind == AnnotationKind.Line && feature.Path.Count >= 2 ? V(feature.Path[feature.Path.Count / 2]) : SessionVector(feature.Start);
         Vector3 way = feature.Normal is { Length: 3 } ? SessionVector(feature.Normal) : Vector3.Up;
-        if (feature.Kind == AnnotationKind.Line && _surface is { } surface && surface.NearestPoint(at.X, at.Y, at.Z) is >= 0 and int near) way = V(surface.NormalOf(near));
+        if (feature.Kind == AnnotationKind.Line && MarkSurface is { } surface && surface.NearestPoint(at.X, at.Y, at.Z) is >= 0 and int near) way = V(surface.NormalOf(near));
         return (at, way.LengthSquared() > 1e-12f ? way.Normalized() : Vector3.Up);
     }
 
@@ -543,7 +550,7 @@ public partial class Main
                 if (!_sessionPinSpots.TryGetValue(pin.Number, out (Vector3 At, Vector3 Way) spot)) continue;
                 double[] at = SessionXyz(spot.At);
                 List<Annotation> features = marks.Where(a => pin.FeatureIds.Contains(a.Id)).ToList();
-                double distance = features.Count == 0 ? double.MaxValue : features.Min(f => StudyHit.Distance(f, at, _surface));
+                double distance = features.Count == 0 ? double.MaxValue : features.Min(f => StudyHit.Distance(f, at, MarkSurface));
                 pins.Add(StudyLabel.Placed(pin, distance, _subjectRadius, question.Tolerance));
             }
             else if (_sessionPinNames.TryGetValue(pin.Number, out string? given))
@@ -577,12 +584,10 @@ public partial class Main
     private bool StudyBrush(Vector2 screenPosition, bool shift)
     {
         if (_session == null) return false;
-        bool painting = StudyPainting, drawing = StudyDrawing;
-        if ((painting || drawing) && TryPickSurface(screenPosition, out Vector3 point, out Vector3 facing))
-        {
-            if (painting) SessionPaintAt(point, facing, shift);
-            else SessionLineDrag(point, facing);
-        }
+        if (StudyPainting) SessionPaintAlong(BrushSpots(screenPosition, _sessionBrush), shift);
+        // A line drawn in one drag keeps to the bone between two places the pointer is told of, as a brush's stroke does.
+        else if (StudyDrawing)
+            foreach ((Vector3 point, Vector3 facing) in BrushSpots(screenPosition, _subjectRadius * 0.04f)) SessionLineDrag(point, facing);
         return true;
     }
 

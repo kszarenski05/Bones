@@ -697,7 +697,7 @@ public partial class Main
         _paperAidFor = 0;
         if (question is not { Station: > 0, Kind: QuestionKind.NameFeature } || SessionFeature(question) is not { } mark) return;
         if (mark.Kind == AnnotationKind.Brush && mark.Painted.Count > 0 || mark.Normal is not { Length: 3 }) EnsureSurface();
-        (_paperAidSpot, _paperAidWay, _paperAidRadius) = PaperAidPlace(mark, _surface, _subjectRadius);
+        (_paperAidSpot, _paperAidWay, _paperAidRadius) = PaperAidPlace(mark, MarkSurface, _subjectRadius);
         _paperAidLook = question.Pin;
         _paperAidFor = question.Station;
     }
@@ -714,9 +714,9 @@ public partial class Main
         Vector3 spot = SessionVector(mark.Start), way = mark.Normal is { Length: 3 } ? SessionVector(mark.Normal) : Vector3.Zero;
         float radius = (float)mark.Radius;
         if (mark.Kind == AnnotationKind.Line && mark.Path.Count >= 2) spot = SessionVector(mark.Path[mark.Path.Count / 2]);
-        if (mark.Kind == AnnotationKind.Brush && mark.Painted.Count > 0 && graph != null)
+        if (mark.Kind == AnnotationKind.Brush && mark.Painted.Count > 0 && graph?.PaintOf(mark) is { } painted)
         {
-            List<Vector3> points = mark.Painted.Where(p => p >= 0 && p < graph.PointCount).Select(p => SessionVector(graph.PositionOf(p))).ToList();
+            List<Vector3> points = painted.OrderBy(p => p).Select(p => SessionVector(graph.PositionOf(p))).ToList();
             if (points.Count > 0)
             {
                 Vector3 middle = points.Aggregate(Vector3.Zero, (sum, p) => sum + p) / points.Count;
@@ -724,7 +724,7 @@ public partial class Main
                 // Round most of the paint: a stray dab far out does not widen the thread.
                 List<float> reach = points.Select(p => p.DistanceTo(middle)).OrderBy(d => d).ToList();
                 radius = reach[System.Math.Min(reach.Count - 1, (int)(reach.Count * 0.85f))];
-                Vector3 normals = mark.Painted.Where(p => p >= 0 && p < graph.PointCount).Aggregate(Vector3.Zero, (sum, p) => sum + SessionVector(graph.NormalOf(p)));
+                Vector3 normals = painted.OrderBy(p => p).Aggregate(Vector3.Zero, (sum, p) => sum + SessionVector(graph.NormalOf(p)));
                 if (normals.LengthSquared() > 1e-12f) way = normals.Normalized();
             }
         }

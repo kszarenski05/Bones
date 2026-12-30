@@ -34,6 +34,7 @@ The figure beside its name is the surface painted, in square millimetres or squa
 ## Limits and cautions
 
 - The brush reaches along the surface, so round a sharp edge it takes a second stroke.
+- It paints as finely on a generic model as on a real scan. The model's own triangles are large, so the paint does not follow them.
 - A painted area with nothing on it is dropped when you put the brush down.
 - Paint belongs to this scan's own surface. If the scan is ever replaced by a finer one, the paint has to be done again.
 

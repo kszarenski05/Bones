@@ -48,6 +48,8 @@ public partial class Main
     private bool _layoutLoading;
     private Specimen? _specimenOnShow;
     private SurfaceGraph? _surface;
+    /// <summary>The surface the scan's marks are laid on (paint, round areas, lines): the scan's own, or a finer one where its triangles are too large for them.</summary>
+    private SurfaceGraph? MarkSurface => _surface?.ForMarks;
     private Task<SurfaceGraph>? _surfaceTask;
     private CancellationTokenSource? _surfaceCancel;
     private Node3D? _surfaceFor;
@@ -1166,10 +1168,10 @@ public partial class Main
         {
             _annotationLayer.LivePaintId = _modelPanel.PaintingId;
             _annotationLayer.LivePaint = _modelPanel.LivePaint;
-            _annotationLayer.UpdatePaint(painted, _surface, painted.Id == _modelPanel.SelectedId);
+            _annotationLayer.UpdatePaint(painted, MarkSurface, painted.Id == _modelPanel.SelectedId);
         };
         _modelPanel.CameraAxes = () => (_rig.ViewBasis.Z, _rig.ViewBasis.Y);
-        _modelPanel.Surface = () => _surface;
+        _modelPanel.Surface = () => MarkSurface;
         _modelPanel.Changed += OnModelChanged;
         WireColours();
         WireKeys();
@@ -1422,7 +1424,7 @@ public partial class Main
                 _embedAt = Now + 0.5;
                 return false;
             }
-            GlbAnnotations.Write(file, features, _surface, _subjectRadius, model: record);
+            GlbAnnotations.Write(file, features, MarkSurface, _subjectRadius, model: record);
             _embedProblem = "";
             // The scan itself is as it was: only the features part of its file changed. It stays ready.
             if (_subjectScan != null && _subjectScan.Path == file) _subjectScan.Stamp = Bones.Data.ScanStamp.Of(file);
@@ -1497,7 +1499,7 @@ public partial class Main
         {
             if (Path.GetFullPath(outputPath) == Path.GetFullPath(file)) throw new IOException("Choose another name: that is the app's own file for this model.");
             ModelRecord? record = RecordOnShow(personal: true);
-            GlbAnnotations.Write(file, features, _surface, _subjectRadius, outputPath, record, model.Authoring ? null : model.Own.Annotations);
+            GlbAnnotations.Write(file, features, MarkSurface, _subjectRadius, outputPath, record, model.Authoring ? null : model.Own.Annotations);
             int hidden = features.Count(a => !a.Shown);
             string count = $"{features.Count} feature{(features.Count == 1 ? "" : "s")}" + (hidden > 0 ? $" ({hidden} of them hidden)" : "");
             string yours = record?.Personal is not { } mine ? "" : mine.Facts.Count > 0 ? ", and your own rating, colour codes, notes and facts about the bone" : ", and your own rating, colour codes and notes on it";
@@ -1533,6 +1535,8 @@ public partial class Main
         // So does a study question painted on the bone, or traced in one drag.
         if (_input != null) _input.PaintMode = _modelPanel.IsPainting || StudyPainting || StudyDrawing;
         if (_input != null) _input.HasBrush = _modelPanel.IsPainting || StudyPainting;
+        // The brush put down in the middle of a stroke ends it.
+        if (_input is { PaintMode: false }) _brushDown = false;
         _annotationLayer.LivePaintId = _modelPanel.PaintingId;
         _annotationLayer.LivePaint = _modelPanel.IsPainting ? _modelPanel.LivePaint : null;
         if (StudyPainting)
@@ -1560,7 +1564,7 @@ public partial class Main
         }
         // Names on the bone during a session, at its end and during a walk are shown only: a click on one goes to the bone under it.
         _labels.Fixed = _session != null || _sessionEndOn || learning;
-        _annotationLayer.Show(all, _surface, _subjectRadius, names, chosen);
+        _annotationLayer.Show(all, MarkSurface, _subjectRadius, names, chosen);
         // With a section on, features are cut with the bone they lie on.
         ClipFeatures();
         // The view panels draw them again, and place the names for their own eyes (VP-2).
@@ -1574,8 +1578,89 @@ public partial class Main
         // During a study session the brush is the question's (paint it; a line traced in one drag).
         if (StudyBrush(screenPosition, shift)) return;
         if (!_modelPanel.IsPainting) return;
-        if (TryPickSurface(screenPosition, out Vector3 point, out Vector3 normal))
-            _modelPanel.PaintAt(point, normal, shift ? true : null);
+        _modelPanel.PaintAlong(BrushSpots(screenPosition, _modelPanel.BrushRadius), shift ? true : null);
+    }
+
+    /// <summary>The button was let go, or the finger lifted: the stroke in hand is over, the app's brush or a study question's.</summary>
+    private void EndStroke()
+    {
+        _brushDown = false;
+        StudyStrokeEnded();
+        _modelPanel.StrokeEnded();
+    }
+
+    /// <summary>A stroke is in hand: where the brush was last told of in the view, and the last spot of the bone it touched (in the scan's own coordinates), if it was on the bone then.</summary>
+    private bool _brushDown;
+    private Vector2 _brushWas;
+    private Vector3? _brushOnBone;
+
+    /// <summary>
+    /// The spots of the bone the brush passes over on its way here, the last
+    /// where it is now: half its size apart, in the view and on the bone, so
+    /// that a stroke is one band. The pointer is only told of once a frame, and
+    /// a slower computer (or a quick hand) leaves the places it is told of far
+    /// apart; and a side of the bone seen nearly edge-on is crossed in a pixel.
+    /// Where the way leaves the bone or comes onto it, as far as the bone reaches.
+    /// </summary>
+    private List<(Vector3 Point, Vector3 Normal)> BrushSpots(Vector2 screenPosition, double radius)
+    {
+        List<(Vector3, Vector3)> spots = new();
+        bool onBone = TryPickSurface(screenPosition, out Vector3 point, out Vector3 normal);
+        if (_brushDown && _subject != null)
+        {
+            // How large the brush is in the view, at the bone's own distance.
+            Vector3 at = onBone ? _subject.GlobalTransform * point : _brushOnBone is { } last ? _subject.GlobalTransform * last : _rig.Pivot;
+            float across = Eye.UnprojectPosition(at).DistanceTo(Eye.UnprojectPosition(at + Eye.GlobalBasis.X.Normalized() * (float)radius * _subject.GlobalBasis.Scale.X));
+            int steps = Mathf.Clamp(Mathf.CeilToInt(_brushWas.DistanceTo(screenPosition) / Mathf.Max(across * 0.5f, 1f)), 1, 200);
+            Vector2 before = _brushWas;
+            Vector3? beforeOnBone = _brushOnBone;
+            for (int i = 1; i <= steps; i++)
+            {
+                Vector2 there = _brushWas.Lerp(screenPosition, (float)i / steps);
+                (Vector3 Point, Vector3 Normal)? spot = i == steps ? (onBone ? (point, normal) : null) : TryPickSurface(there, out Vector3 between, out Vector3 way) ? (between, way) : null;
+                if (beforeOnBone is { } from && spot is { } to) Fill(spots, before, from, there, to.Point, 6);
+                else if (spot is { } comes) spots.AddRange(Enumerable.Reverse(ToTheEdge(there, comes.Point, before)));
+                else if (beforeOnBone is { } leaves) spots.AddRange(ToTheEdge(before, leaves, there));
+                if (spot is { } on && i < steps) spots.Add(on);
+                before = there;
+                beforeOnBone = spot?.Point;
+            }
+        }
+
+        if (onBone) spots.Add((point, normal));
+        _brushDown = true;
+        _brushOnBone = onBone ? point : null;
+        _brushWas = screenPosition;
+        return spots;
+
+        // Two spots that are near in the view and far apart on the bone: the ones between them, in order, as far as there are any (over an edge there are none).
+        void Fill(List<(Vector3, Vector3)> into, Vector2 a, Vector3 onA, Vector2 b, Vector3 onB, int deep)
+        {
+            if (deep == 0 || onA.DistanceTo(onB) <= radius * 0.6) return;
+            Vector2 middle = (a + b) * 0.5f;
+            if (!TryPickSurface(middle, out Vector3 between, out Vector3 way)) return;
+            Fill(into, a, onA, middle, between, deep - 1);
+            into.Add((between, way));
+            Fill(into, middle, between, b, onB, deep - 1);
+        }
+
+        // From a spot on the bone toward a place beside it: the spots after it, in order, as far as the bone reaches in the view.
+        List<(Vector3, Vector3)> ToTheEdge(Vector2 on, Vector3 onBone, Vector2 beside)
+        {
+            List<(Vector3, Vector3)> way = new();
+            Vector2 edge = on;
+            (Vector3 Point, Vector3 Normal)? last = null;
+            for (int halving = 0; halving < 6; halving++)
+            {
+                Vector2 middle = (edge + beside) * 0.5f;
+                if (TryPickSurface(middle, out Vector3 there, out Vector3 facing)) (edge, last) = (middle, (there, facing));
+                else beside = middle;
+            }
+            if (last is not { } farthest) return way;
+            Fill(way, on, onBone, edge, farthest.Point, 6);
+            way.Add(farthest);
+            return way;
+        }
     }
 
     /// <summary>
@@ -1640,8 +1725,8 @@ public partial class Main
         // While something is being placed or painted, a click inside a region is part of that work.
         if (id.Length > 0 || _modelPanel.IsPicking || _modelPanel.IsPainting || PickingThreePoints) return id;
         int surfacePoint = -1;
-        if (_surface != null && TryPickSurface(screenPosition, out Vector3 point, out _))
-            surfacePoint = _surface.NearestPoint(point.X, point.Y, point.Z);
+        if (MarkSurface is { } surface && TryPickSurface(screenPosition, out Vector3 point, out _))
+            surfacePoint = surface.NearestPoint(point.X, point.Y, point.Z);
         return _annotationLayer.FeatureUnder(screenPosition, Eye, surfacePoint, _modelPanel.SelectedId);
     }
 
@@ -1916,6 +2001,8 @@ public partial class Main
             for (int t = 0; t + 2 < i3.Length; t += 3) (i3[t + 1], i3[t + 2]) = (i3[t + 2], i3[t + 1]);
         }
         SurfaceGraph graph = SurfaceStore.Get(folder, scanId, p3, i3, n3, out bool fromStore, cancel);
+        // Where its triangles are too large to lay marks on, the finer surface for them is worked out here too. It is quick, and is not kept on the computer.
+        graph.PrepareForMarks(cancel);
         step.Points = graph.PointCount;
         step.Triangles = graph.TriangleCount;
         step.End(fromStore ? "read from the computer" : "worked out");

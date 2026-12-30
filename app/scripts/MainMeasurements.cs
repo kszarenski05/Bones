@@ -525,7 +525,7 @@ public partial class Main
     };
 
     private List<MeasurementTable.Figure> FiguresFor(Annotation feature) =>
-        MeasurementTable.FiguresOf(feature, _surface, a => _annotationLayer.OutlineOf(a, _surface), a => AnnotationLayer.FitOf(a, _surface));
+        MeasurementTable.FiguresOf(feature, MarkSurface, a => _annotationLayer.OutlineOf(a, _surface), a => AnnotationLayer.FitOf(a, MarkSurface));
 
     /// <summary>One row's words, by column, and its main figure's value for sorting.</summary>
     private (string[] Cells, double Value, string Tip) TableCells(Annotation feature, ModelOrientation? orientation)
@@ -709,8 +709,8 @@ public partial class Main
     {
         string scan = _specimenOnShow != null ? ScanListName(_specimenOnShow) : "";
         ModelScale scale = _modelPanel.Model?.Product.Scale ?? new ModelScale();
-        return MeasurementTable.Csv(scan, (features ?? TableFeatures()).ToList(), _surface, _modelPanel.Model?.Views.Orientation, Measure.ModelScale, scale.Confirmed,
-            a => _annotationLayer.OutlineOf(a, _surface), a => AnnotationLayer.FitOf(a, _surface), separator);
+        return MeasurementTable.Csv(scan, (features ?? TableFeatures()).ToList(), MarkSurface, _modelPanel.Model?.Views.Orientation, Measure.ModelScale, scale.Confirmed,
+            a => _annotationLayer.OutlineOf(a, _surface), a => AnnotationLayer.FitOf(a, MarkSurface), separator);
     }
 
     private void AskWhereToSaveTable()

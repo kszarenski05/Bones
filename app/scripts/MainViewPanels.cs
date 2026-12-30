@@ -314,7 +314,7 @@ public partial class Main
             panel.Tapped += (p, at) => InPanel(p, () => OnTap(at));
             panel.DoubleTapped += (p, at) => InPanel(p, () => OnDoubleTap(at));
             panel.Painted += (p, at, shift) => InPanel(p, () => OnBrush(at, shift));
-            panel.PaintEnded += _ => _modelPanel.StrokeEnded();
+            panel.PaintEnded += _ => EndStroke();
             panel.BrushSized += (_, factor) => OnBrushSize(factor);
             panel.Labels.Chosen += id => _modelPanel.Select(id);
             panel.Labels.Moved += (id, place) => _modelPanel.SetLabel(id, place);

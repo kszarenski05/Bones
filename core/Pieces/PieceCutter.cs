@@ -153,7 +153,10 @@ public sealed class PieceCutter
     /// <summary>The area of the scan's whole surface.</summary>
     public double Area => _total;
 
-    public PieceCutter(SurfaceGraph surface) : this(surface.PointsForCutting, surface.TrianglesForCutting) { }
+    /// <summary>The surface the scan's marks are laid on, when the cutter was made from the scan's surface.</summary>
+    public SurfaceGraph? Marks { get; }
+
+    public PieceCutter(SurfaceGraph surface) : this(surface.PointsForCutting, surface.TrianglesForCutting) => Marks = surface.ForMarks;
 
     /// <param name="points">x y z of each point, those at one place already made one.</param>
     /// <param name="triangles">Three point numbers per triangle.</param>

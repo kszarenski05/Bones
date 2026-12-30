@@ -64,30 +64,17 @@ public partial class AnnotationLayer : Node3D
     {
         public string Id = "";
         public SurfaceGraph Graph = null!;
-        /// <summary>Either the triangles covered (an area) or the surface points covered (paint).</summary>
-        public List<int>? Triangles;
-        public IReadOnlyCollection<int>? Points;
+        /// <summary>The surface points covered.</summary>
+        public IReadOnlyCollection<int> Points = System.Array.Empty<int>();
         private HashSet<int>? _set;
 
-        /// <summary>The surface points covered, worked out the first time they are asked for.</summary>
-        private HashSet<int> Set()
-        {
-            if (_set != null) return _set;
-            if (Points is HashSet<int> ready) return _set = ready;
-            _set = Points != null ? new HashSet<int>(Points) : new HashSet<int>();
-            if (Triangles != null)
-                foreach (int triangle in Triangles)
-                {
-                    (int a, int b, int c) = Graph.CornersOf(triangle);
-                    _set.Add(a); _set.Add(b); _set.Add(c);
-                }
-            return _set;
-        }
+        /// <summary>The points as a set, made the first time it is asked for.</summary>
+        private HashSet<int> Set() => _set ??= Points as HashSet<int> ?? new HashSet<int>(Points);
 
         public bool Covers(int surfacePoint) => Set().Contains(surfacePoint);
 
         /// <summary>How much surface is covered, in the model's units squared; worked out once.</summary>
-        public double Size => _size ??= Graph.AreaOf(Triangles ?? Graph.TrianglesAmong(Set()));
+        public double Size => _size ??= Graph.AreaCovered(Points);
         private double? _size;
     }
     private SurfaceGraph? _patchesFor;
@@ -135,6 +122,8 @@ public partial class AnnotationLayer : Node3D
     public SectionOutline? OutlineOf(Annotation annotation, SurfaceGraph? graph)
     {
         if (annotation.Kind != AnnotationKind.Section || graph == null || SectionPlane.FromWord(annotation.Section) is not { } plane) return null;
+        // Cut from the scan's own surface, whichever is given.
+        graph = graph.OfScan;
         if (!ReferenceEquals(graph, _cutterFor))
         {
             _cutter = SectionCutter.Of(graph);
@@ -175,7 +164,7 @@ public partial class AnnotationLayer : Node3D
     {
         if (annotation.Kind != AnnotationKind.Fit || annotation.Fit == null) return null;
         if (!FitMeasure.FromPaint(annotation)) return FitMeasure.Of(annotation.Fit, annotation.Path, out _);
-        if (graph == null || annotation.PaintedOf != graph.PointCount) return null;
+        if (graph == null || !graph.IsPaintedOn(annotation)) return null;
         int hash = 17;
         foreach (int n in annotation.Painted) hash = unchecked(hash * 31 + n);
         string key = $"{annotation.Fit}|{annotation.PaintedOf}|{annotation.Painted.Count}|{hash}";
@@ -240,16 +229,16 @@ public partial class AnnotationLayer : Node3D
                     facing.Clear();
                     for (int i = 0; i < path.Count; i++)
                     {
-                        Vector3 away = normal;
+                        Vector3 away = normal, lifted = normal;
                         bool known = false;
                         if (graph != null)
                         {
                             int point = graph.NearestPoint(path[i].X, path[i].Y, path[i].Z);
-                            if (point >= 0) { away = V(graph.NormalOf(point)); known = true; }
+                            if (point >= 0) { away = V(graph.NormalOf(point)); lifted = V(graph.LiftOf(point)); known = true; }
                         }
                         // The name shows while any part of the line faces the viewer; without the surface it always shows.
                         if (known && (i == 0 || i == path.Count - 1 || i % 8 == 0)) facing.Add((path[i], away));
-                        path[i] += away * lift * 1.5f;
+                        path[i] += lifted * lift * 1.5f;
                     }
                     if (facing.Count < 2) facing.Clear();
                     AddCord(group, path, subjectRadius * (selected ? 0.006f : 0.004f), Flat(colour));
@@ -269,10 +258,10 @@ public partial class AnnotationLayer : Node3D
                         if (!_patches.TryGetValue(key, out List<int>? patch))
                         {
                             int centre = graph.NearestPoint(start.X, start.Y, start.Z);
-                            _patches[key] = patch = graph.Patch(centre, annotation.Radius);
+                            _patches[key] = patch = graph.Reach(centre, annotation.Radius);
                         }
-                        AddPatch(group, "patch", graph, patch, lift, colour, selected ? 0.62f : 0.45f);
-                        _regions.Add(new Region { Id = annotation.Id, Graph = graph, Triangles = patch });
+                        AddStretch(group, "patch", graph, patch, lift, colour, selected ? 0.62f : 0.45f);
+                        _regions.Add(new Region { Id = annotation.Id, Graph = graph, Points = patch });
                     }
                     AddBall(group, start + normal * lift, subjectRadius * 0.007f, Flat(colour));
                     break;
@@ -568,13 +557,13 @@ public partial class AnnotationLayer : Node3D
     {
         if (graph == null) return;
         IReadOnlyCollection<int>? points = LivePaintId == annotation.Id && LivePaint != null ? LivePaint
-            : annotation.PaintedOf == graph.PointCount ? Measure.FromRuns(annotation.Painted, graph.PointCount) : null;
+            : graph.PaintOf(annotation);
         // What the paint covers is kept, so that a right-click anywhere on it finds this feature.
         _regions.RemoveAll(r => r.Id == annotation.Id);
         if (points == null || points.Count == 0) return;
         // The brush's own set changes as it paints, so a copy is kept of how it stands now.
         _regions.Add(new Region { Id = annotation.Id, Graph = graph, Points = ReferenceEquals(points, LivePaint) ? new HashSet<int>(points) : points });
-        AddPatch(group, "paint", graph, graph.TrianglesAmong(points), _lift, ColourOf(annotation), selected ? 0.66f : 0.5f);
+        AddStretch(group, "paint", graph, points, _lift, ColourOf(annotation), selected ? 0.66f : 0.5f);
     }
 
     /// <summary>
@@ -756,28 +745,15 @@ public partial class AnnotationLayer : Node3D
         AddMesh(parent, "cord", vertices, indices, material);
     }
 
-    private static void AddPatch(Node3D parent, string name, SurfaceGraph graph, List<int> triangles, float lift, Color colour, float alpha)
+    /// <summary>The stretch of surface a set of points covers, lifted a hair off it.</summary>
+    private static void AddStretch(Node3D parent, string name, SurfaceGraph graph, IReadOnlyCollection<int> points, float lift, Color colour, float alpha)
     {
-        if (triangles.Count == 0) return;
-        Dictionary<int, int> used = new();
-        List<Vector3> vertices = new();
-        List<int> indices = new(triangles.Count * 3);
-        int Corner(int point)
-        {
-            if (!used.TryGetValue(point, out int index))
-            {
-                index = vertices.Count;
-                used[point] = index;
-                vertices.Add(V(graph.PositionOf(point)) + V(graph.NormalOf(point)) * lift);
-            }
-            return index;
-        }
-        foreach (int triangle in triangles)
-        {
-            (int a, int b, int c) = graph.CornersOf(triangle);
-            indices.Add(Corner(a)); indices.Add(Corner(b)); indices.Add(Corner(c));
-        }
-        AddMesh(parent, name, vertices, indices, Flat(colour, alpha));
+        (List<float> places, List<float> ways, List<int> corners) = graph.ShapeOf(points);
+        if (corners.Count == 0) return;
+        List<Vector3> vertices = new(places.Count / 3);
+        for (int i = 0; i < places.Count; i += 3)
+            vertices.Add(new Vector3(places[i] + ways[i] * lift, places[i + 1] + ways[i + 1] * lift, places[i + 2] + ways[i + 2] * lift));
+        AddMesh(parent, name, vertices, corners, Flat(colour, alpha));
     }
 
     /// <summary>Straight lines, one for each pair of points, a pixel wide.</summary>

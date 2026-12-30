@@ -3,6 +3,7 @@
 // Free for noncommercial use; not to be sold, in whole or in part. See LICENSE.txt.
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -14,7 +15,7 @@ namespace Bones.Core;
 /// picked point to another, and the patch of surface around a point.
 /// Nothing here changes the model.
 /// </summary>
-public sealed class SurfaceGraph
+public sealed partial class SurfaceGraph
 {
     private readonly float[] _positions;      // welded points, x y z
     private readonly int[] _weld;             // for each vertex of the model as given, the welded point it is
@@ -31,9 +32,9 @@ public sealed class SurfaceGraph
     private const int WeldGroups = 256;
 
     public int PointCount => _positions.Length / 3;
-    /// <summary>The points (x y z each, those at one place already made one) and the triangles' corners, for cutting sections of this surface.</summary>
-    internal float[] PointsForCutting => _positions;
-    internal int[] TrianglesForCutting => _triangles;
+    /// <summary>The points (x y z each, those at one place already made one) and the triangles' corners of the scan's own surface, for cutting sections of it and measuring across it: a surface divided for marks has the same shape, and only more to go through.</summary>
+    internal float[] PointsForCutting => OfScan._positions;
+    internal int[] TrianglesForCutting => OfScan._triangles;
     public int TriangleCount => _triangles.Length / 3;
 
     /// <summary>How many vertices the model was given with (before those at one place were made one).</summary>
@@ -173,7 +174,15 @@ public sealed class SurfaceGraph
         });
         _normals = pointNormals;
 
-        // Edges, each stored from both ends, without repeats: a point's neighbours in the order its edges first come in the triangles.
+        (_edgeStart, _edgeTo) = EdgesOf(triangles, pointCount, cornerStart, corners, options);
+        _edgeLength = new float[_edgeTo.Length];
+        FillEdgeLengths(options);
+        BuildGrid(options);
+    }
+
+    /// <summary>The edges, each stored from both ends, without repeats: a point's neighbours in the order its edges first come in the triangles.</summary>
+    private static (int[] Start, int[] To) EdgesOf(int[] triangles, int pointCount, int[] cornerStart, int[] corners, ParallelOptions options)
+    {
         int[] degree = new int[pointCount];
         ParallelSteps.Runs(pointCount, options, (from, to) =>
         {
@@ -192,11 +201,7 @@ public sealed class SurfaceGraph
                 for (int k = 0; k < count; k++) edgeTo[edgeStart[i] + k] = (int)(found[k] & 0xffffffff);
             }
         });
-        _edgeStart = edgeStart;
-        _edgeTo = edgeTo;
-        _edgeLength = new float[edgeTo.Length];
-        FillEdgeLengths(options);
-        BuildGrid(options);
+        return (edgeStart, edgeTo);
     }
 
     /// <summary>A surface read back from the computer (SurfaceStore): its parts as they were kept; the edges' lengths and the grid are worked out again.</summary>
@@ -362,7 +367,10 @@ public sealed class SurfaceGraph
     public double[] NormalOf(int point) => new double[] { _normals[point * 3], _normals[point * 3 + 1], _normals[point * 3 + 2] };
 
     /// <summary>The surface point nearest a position, or -1 for an empty model.</summary>
-    public int NearestPoint(double x, double y, double z)
+    public int NearestPoint(double x, double y, double z) => NearestPoint(x, y, z, null);
+
+    /// <summary>The surface point nearest a position of those that face a given way (null for any way), or -1 when there is none.</summary>
+    private int NearestPoint(double x, double y, double z, double[]? facing)
     {
         if (PointCount == 0) return -1;
         int cx = CellOf(x, 0), cy = CellOf(y, 1), cz = CellOf(z, 2);
@@ -379,12 +387,15 @@ public sealed class SurfaceGraph
                 if (!TryGetCell(CellKey(ix, iy, iz), out List<int>? list)) continue;
                 foreach (int point in list!)
                 {
+                    if (facing != null && _normals[point * 3] * facing[0] + _normals[point * 3 + 1] * facing[1] + _normals[point * 3 + 2] * facing[2] <= 0) continue;
                     double dx = _positions[point * 3] - x, dy = _positions[point * 3 + 1] - y, dz = _positions[point * 3 + 2] - z;
                     double squared = dx * dx + dy * dy + dz * dz;
                     if (squared < bestSquared) { bestSquared = squared; best = point; }
                 }
             }
             if (best >= 0 && Math.Sqrt(bestSquared) <= ring * _cell) break;
+            // Nothing near faces that way: the nearest whichever way it faces.
+            if (best < 0 && facing != null && ring >= 16) return NearestPoint(x, y, z);
         }
         return best;
     }
@@ -447,23 +458,7 @@ public sealed class SurfaceGraph
     {
         List<int> triangles = new();
         if (centre < 0 || centre >= PointCount || radius <= 0) return triangles;
-
-        Dictionary<int, double> reached = new() { [centre] = 0 };
-        PriorityQueue<int, double> open = new();
-        open.Enqueue(centre, 0);
-        while (open.TryDequeue(out int current, out double soFar))
-        {
-            if (soFar > reached[current] + 1e-9) continue;
-            for (int e = _edgeStart[current]; e < _edgeStart[current + 1]; e++)
-            {
-                int next = _edgeTo[e];
-                double candidate = soFar + _edgeLength[e];
-                if (candidate > radius) continue;
-                if (reached.TryGetValue(next, out double known) && known <= candidate) continue;
-                reached[next] = candidate;
-                open.Enqueue(next, candidate);
-            }
-        }
+        Dictionary<int, double> reached = Within(centre, radius);
         for (int t = 0; t < _triangles.Length; t += 3)
         {
             if (reached.ContainsKey(_triangles[t]) && reached.ContainsKey(_triangles[t + 1]) && reached.ContainsKey(_triangles[t + 2]))
@@ -473,10 +468,13 @@ public sealed class SurfaceGraph
     }
 
     /// <summary>Every surface point within a distance of a centre point, measured along the surface. The centre is included.</summary>
-    public List<int> Reach(int centre, double radius)
+    public List<int> Reach(int centre, double radius) =>
+        centre < 0 || centre >= PointCount ? new List<int>() : Within(centre, radius).Keys.ToList();
+
+    /// <summary>How far each point within a distance of a centre is from it: along the triangles' edges on a scan's own surface, straight over one divided for marks.</summary>
+    private Dictionary<int, double> Within(int centre, double radius)
     {
-        List<int> points = new();
-        if (centre < 0 || centre >= PointCount) return points;
+        if (_ofScan != null) return WithinStraight(centre, radius);
         Dictionary<int, double> reached = new() { [centre] = 0 };
         PriorityQueue<int, double> open = new();
         open.Enqueue(centre, 0);
@@ -493,8 +491,7 @@ public sealed class SurfaceGraph
                 open.Enqueue(next, candidate);
             }
         }
-        points.AddRange(reached.Keys);
-        return points;
+        return reached;
     }
 
     /// <summary>The triangles whose three corners are all among the given points.</summary>

@@ -171,6 +171,7 @@ public static class Program
 
         ImportTests.Run(pack);
         ModelTests.Run(pack);
+        MarkSurfaceTests.Run(pack);
         StudyTests.Run(pack);
         StudyPlanTests.Run(pack);
         StudyOnBoneTests.Run(pack);

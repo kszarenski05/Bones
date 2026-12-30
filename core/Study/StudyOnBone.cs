@@ -279,8 +279,8 @@ public static class StudyPaint
     /// <summary>
     /// The overlap weighted by area on the scan's surface, so that a finely
     /// meshed patch counts no more than a coarse one of the same size: the
-    /// area of the triangles painted in both, out of the area of those painted
-    /// in either. Where the paint covers no whole triangle, by the count of points.
+    /// area painted in both, out of the area painted in either. Where the
+    /// paint covers no whole triangle, by the count of points.
     /// </summary>
     public static double Overlap(SurfaceGraph surface, IReadOnlyCollection<int> right, IReadOnlyCollection<int> theirs)
     {
@@ -288,9 +288,9 @@ public static class StudyPaint
         HashSet<int> both = new(right), either = new(right);
         both.IntersectWith(theirs);
         either.UnionWith(theirs);
-        double all = surface.AreaOf(surface.TrianglesAmong(either));
+        double all = surface.AreaCovered(either);
         if (!(all > 0)) return Overlap(right, theirs);
-        return Math.Clamp(surface.AreaOf(surface.TrianglesAmong(both)) / all, 0, 1);
+        return Math.Clamp(surface.AreaCovered(both) / all, 0, 1);
     }
 
     /// <summary>
@@ -301,7 +301,7 @@ public static class StudyPaint
     public static HashSet<int> PointsOf(Annotation feature, SurfaceGraph surface)
     {
         if (feature.Kind == AnnotationKind.Brush)
-            return feature.PaintedOf == surface.PointCount ? Measure.FromRuns(feature.Painted, surface.PointCount) : new HashSet<int>();
+            return surface.PaintOf(feature) ?? new HashSet<int>();
         if (feature.Kind != AnnotationKind.Area || feature.Start.Length != 3) return new HashSet<int>();
         double radius = feature.Radius > 0 ? feature.Radius : feature.Stop.Length == 3 ? Measure.Distance(feature.Start, feature.Stop) : 0;
         int centre = surface.NearestPoint(feature.Start[0], feature.Start[1], feature.Start[2]);

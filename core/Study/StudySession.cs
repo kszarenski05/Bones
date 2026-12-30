@@ -869,9 +869,7 @@ public static class StudyHit
             }
             case AnnotationKind.Brush:
             {
-                if (surface == null || feature.PaintedOf != surface.PointCount) return double.PositiveInfinity;
-                HashSet<int> painted = Measure.FromRuns(feature.Painted, surface.PointCount);
-                if (painted.Count == 0) return double.PositiveInfinity;
+                if (surface?.PaintOf(feature) is not { Count: > 0 } painted) return double.PositiveInfinity;
                 int nearest = surface.NearestPoint(point[0], point[1], point[2]);
                 if (nearest >= 0 && painted.Contains(nearest)) return 0;
                 double best = double.PositiveInfinity;
@@ -885,7 +883,7 @@ public static class StudyHit
 
     /// <summary>Whether a brush feature's paint belongs to this version of the scan's surface, so that it can be shown and judged.</summary>
     public static bool CanBeShown(Annotation feature, SurfaceGraph? surface) =>
-        feature.Kind != AnnotationKind.Brush || (surface != null && feature.PaintedOf == surface.PointCount && feature.Painted.Count > 0);
+        feature.Kind != AnnotationKind.Brush || (feature.Painted.Count > 0 && surface != null && surface.IsPaintedOn(feature));
 
     /// <summary>True when the spot is on, or near enough to, any of the features.</summary>
     public static bool IsHit(IEnumerable<Annotation> features, double[] point, double modelRadius, SurfaceGraph? surface = null) =>

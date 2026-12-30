@@ -53,8 +53,10 @@ public static class FitMeasure
     {
         painted = 0;
         if (!FromPaint(annotation)) return annotation.Path;
-        if (surface == null || annotation.PaintedOf != surface.PointCount) return new List<double[]>();
-        List<int> points = Measure.FromRuns(annotation.Painted, surface.PointCount).OrderBy(p => p).ToList();
+        // Paint laid on the scan's own points before there were finer ones is fitted to as it was, so that a figure already taken does not change.
+        if (surface != null && annotation.PaintedOf == surface.OfScan.PointCount) surface = surface.OfScan;
+        if (surface?.PaintOf(annotation) is not { } on) return new List<double[]>();
+        List<int> points = on.OrderBy(p => p).ToList();
         painted = points.Count;
         int every = Math.Max(1, (points.Count + MostSpots - 1) / MostSpots);
         return points.Where((_, i) => i % every == 0).Select(surface.PositionOf).ToList();

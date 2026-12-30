@@ -122,19 +122,19 @@ public partial class Main
         if (plan.Areas.Count > 0 && _surface == null) EnsureSurface();
         List<AttachmentNames.Entry> names = new();
         float lift = _subjectRadius * 0.004f * 1.8f;
-        if (_surface is { } graph)
+        if (MarkSurface is { } graph)
         {
             foreach (AttachmentArea area in plan.Areas)
             {
                 if (marks.FirstOrDefault(m => m.Id == area.MarkId) is not { } mark) continue;
-                _attachmentLayer.AddArea(area, graph, AttachmentTriangles(mark, graph), lift);
+                _attachmentLayer.AddArea(area, graph, AttachmentPoints(mark, graph), lift);
             }
             // Where every mark of those shown lies and faces, drawn or not (one muscle alone draws only its own), for Facts' list.
             foreach (AttachmentLayer.Drawn drawn in _attachmentLayer.Areas) _attachmentSpots[drawn.MarkId] = (drawn.Anchor, drawn.Normal);
             foreach (string markId in plan.Shown.SelectMany(a => a.MarkIds).Distinct().ToList())
             {
                 if (_attachmentSpots.ContainsKey(markId) || marks.FirstOrDefault(m => m.Id == markId) is not { } other) continue;
-                if (AttachmentLayer.SpotOf(graph, AttachmentTriangles(other, graph), lift) is { } spot) _attachmentSpots[markId] = spot;
+                if (AttachmentLayer.SpotOf(graph, AttachmentPoints(other, graph), lift) is { } spot) _attachmentSpots[markId] = spot;
             }
         }
         foreach (AttachmentLayer.Drawn drawn in _attachmentLayer.Areas)
@@ -149,11 +149,11 @@ public partial class Main
     }
 
     /// <summary>
-    /// The surface an attachment is drawn on, for a mark: an area's round
-    /// patch, paint's painted triangles, a round patch about a point, a band
-    /// along a line (both sized by the scan).
+    /// The surface points an attachment covers, for a mark: an area's round
+    /// patch, what paint covers, a round patch about a point, a band along a
+    /// line (both sized by the scan).
     /// </summary>
-    private List<int> AttachmentTriangles(Annotation mark, SurfaceGraph graph)
+    private IReadOnlyCollection<int> AttachmentPoints(Annotation mark, SurfaceGraph graph)
     {
         int Nearest(double[] at) => at.Length == 3 ? graph.NearestPoint(at[0], at[1], at[2]) : -1;
         double pointRadius = _subjectRadius * AttachmentPointShare, band = _subjectRadius * AttachmentLineShare;
@@ -162,33 +162,30 @@ public partial class Main
             case AnnotationKind.Area:
             {
                 int centre = Nearest(mark.Start);
-                return centre < 0 ? new List<int>() : graph.Patch(centre, mark.Radius > 0 ? mark.Radius : pointRadius);
+                return centre < 0 ? new List<int>() : graph.Reach(centre, mark.Radius > 0 ? mark.Radius : pointRadius);
             }
             case AnnotationKind.Brush:
-                return mark.PaintedOf == graph.PointCount && mark.Painted.Count > 0 ? graph.TrianglesAmong(Measure.FromRuns(mark.Painted, graph.PointCount)) : new List<int>();
+                return mark.Painted.Count > 0 && graph.PaintOf(mark) is { } painted ? painted : new HashSet<int>();
             case AnnotationKind.Point:
             {
                 int centre = Nearest(mark.Start);
-                return centre < 0 ? new List<int>() : graph.Patch(centre, pointRadius);
+                return centre < 0 ? new List<int>() : graph.Reach(centre, pointRadius);
             }
             case AnnotationKind.Line:
             {
                 List<double[]> path = mark.Path.Count >= 2 ? mark.Path : new List<double[]> { mark.Start, mark.Stop.Length == 3 ? mark.Stop : mark.Start };
                 // About two dozen spots along it, each a small round patch; together a band.
                 int step = System.Math.Max(1, path.Count / 24);
-                HashSet<int> seen = new();
-                List<int> triangles = new();
+                HashSet<int> covered = new();
                 for (int i = 0; i < path.Count; i += step)
-                    AddPatch(path[i]);
-                AddPatch(path[^1]);
-                return triangles;
+                    AddSpot(path[i]);
+                AddSpot(path[^1]);
+                return covered;
 
-                void AddPatch(double[] at)
+                void AddSpot(double[] at)
                 {
                     int centre = Nearest(at);
-                    if (centre < 0) return;
-                    foreach (int triangle in graph.Patch(centre, band))
-                        if (seen.Add(triangle)) triangles.Add(triangle);
+                    if (centre >= 0) covered.UnionWith(graph.Reach(centre, band));
                 }
             }
             default:
